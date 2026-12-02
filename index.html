@@ -1390,7 +1390,7 @@
             <h1 id="splash-title">Algebraic Laboratory</h1>
             <h2 class="splash-sub">Basic Operations</h2>
             <p class="splash-desc">Interactive math laboratories and tutorials to learn algebra hands-on.</p>
-            <span class="splash-version">Version V1.0</span>
+            <span class="splash-version">Version v0.6.0</span>
             <div class="splash-actions">
                 <button id="splash-help" type="button" class="splash-btn secondary">Instructions</button>
                 <button id="splash-enter" type="button" class="splash-btn primary">Enter</button>
@@ -5915,7 +5915,7 @@
             algebra:   { title:'Algebraic Expression',     c1:'#0891b2', c2:'#2563eb', glow:'34,211,238',  points:['General Program Information','Parts of the Program','Operation Modes','Addition Mode','Multiplication Mode','Division Mode','Algebot, the Tutor Robot','Parts & Application of a Term'],
              apps:['Challenge 1 · The Fruit Stand','Challenge 2 · The Garden Planner','Challenge 3 · Fair Shares','Challenge 4 · The Bakery Order'] },
             equations: { title:'Equations and Inequations', c1:'#7c3aed', c2:'#c026d3', glow:'168,85,247', points:['General Information','Parts of the Program','Exploration Modes','Initial Explorer','Variable Exploration','Equation & Inequality Laboratory'], apps:['Challenge 1 · The Mystery Bags','Challenge 2 · The Gym Plans','Challenge 3 · The Party Budget','Challenge 4 · The Step Detective'] },
-            functions: { title:'Functions',                 c1:'#f59e0b', c2:'#ea580c', glow:'249,115,22', points:['General Information','Parts of the Program','Function Modes','Intuitive Function','Basic Function','Advanced Function'], apps:['Challenge 1 · The Sticker Factory','Challenge 2 · The Taxi Meter','Challenge 3 · The Phone Plans','Challenge 4 · The Rocket Launch'] }
+            functions: { title:'Functions',                 c1:'#f59e0b', c2:'#ea580c', glow:'249,115,22', points:['General Information','Parts of the Program','Function Modes','Intuitive Function','Basic Function','Advanced Function','Funcbot, the Tutor Robot'], apps:['Challenge 1 · The Sticker Factory','Challenge 2 · The Taxi Meter','Challenge 3 · The Phone Plans','Challenge 4 · The Rocket Launch'] }
         };
         const hubEl = document.getElementById('hub'),
               hubCards = [...document.querySelectorAll('.topic-card')],
@@ -7321,7 +7321,8 @@
             { name: 'Table', icon: h('span', { class: 'lg lg-sign eq-ic' }, '▦'), text: 'A list of pairs <b>x → y</b>. Easy to read exact values and spot patterns.', where: 'Table card on the board.' },
             { name: 'Graph', icon: h('span', { class: 'lg lg-sign eq-ic' }, '📈'), text: 'Each pair is a <b>point</b> on the Cartesian plane; joined, they draw the curve.', where: 'Cartesian plane card.' },
             { name: 'Expression', icon: h('span', { class: 'lg lg-sign eq-ic' }, 'ƒ'), text: 'The rule written with symbols, for example <i>y = 2x + 1</i>.', where: 'Machine screen.' }]));
-        pane.append(c1, c2); return pane;
+        const c3 = card('What is new in the laboratory', 3); c3.append(h('p', { html: 'The laboratory was redesigned. Here is what changed.' }), h('div', { class: 'fn-new' }, [['🎨', 'Orange theme', 'The lab now wears the orange color of its card in the laboratories panel.'], ['🔢', 'Cleaner Basic mode', 'The Basic machine no longer has tables: just numbers, operations and the lever.'], ['🤖', 'Funcbot', 'A tutor robot: hints, exercises, written form, quizzes and more.'], ['💬', 'Tooltips', 'Hold the pointer over a tool to read its name and description.'], ['🎯', 'Exercises', 'Funcbot creates challenges for every mode and checks them.'], ['🧮', 'Written form', 'See your machine as notation on paper, step by step.']].map(n => h('div', { class: 'fn-new-i' }, h('span', {}, n[0]), h('b', {}, n[1]), h('small', {}, n[2])))));
+        pane.append(c1, c2, c3); return pane;
     }
     const fnQuizGeneral = () => h('div', { class: 'tut-pane' }, quiz('Check what you learned', [
         { q: 'In a function machine, what comes out at the bottom?', o: ['The output.', 'The input.', 'The rule.', 'The graph.'], w: 'Input goes in at the top; the rule produces the output.' },
@@ -7330,12 +7331,12 @@
 
     /* ---------- 1 · parts ---------- */
     const FNP = {
-        panel: ['Tool panel', 'The dark panel on the right holds the <b>toolbox</b> of the current mode. Click the small arrow to <b>hide or show</b> it.'],
+        panel: ['Tool panel', 'The orange-and-brown panel on the right holds the <b>toolbox</b> of the current mode. Click the small arrow to <b>hide or show</b> it.'],
         tools: ['Tools', 'Inside the panel the tools are grouped (machine, table, plane, sliders, tiles, board). <b>Click</b> one to add it to the work area.'],
         machine: ['The machine', 'Drop an <b>input</b> at the top. Pull the <b>lever</b>: the rule on the screen works and the <b>output</b> comes out at the bottom.'],
         table: ['Table', 'Lists the inputs <b>x</b> and the outputs <b>y</b>. You can change the first value, the step and how many cells you see.'],
         plane: ['Cartesian plane', 'Draws the points of the function. In the header you can <b>hide the curve</b> (only the points), recenter the view or close it.'],
-        hint: ['Hint box', 'Under the panel, a small box explains each tool when you <b>hover</b> over it.'],
+        tutor: ['Funcbot, the tutor', 'The orange robot at the <b>bottom of the panel</b> (bottom-left corner of the work area in Advanced mode). Click it to chat. <b>Hold the pointer over any tool</b> to read its name and description.'],
         screen: ['Green screen', 'The terminal at the bottom of the panel writes a <b>log</b> of what you do, for example “cartesian plane on: M1 y = 3x + 1”.']
     };
     function makeFnMock(onPick) {
@@ -7346,35 +7347,35 @@
             sp('plane', 'top:90px;left:10px;width:30%;height:170px;align-items:center;justify-content:center', 'fnm-pl', '<span>📈</span>'),
             sp('panel', 'top:8px;right:8px;width:30%;height:226px;flex-direction:column;padding:10px;gap:8px', 'fnm-pan', '<b>Advanced Function</b>'),
             sp('tools', 'top:60px;right:16px;width:26%;height:110px;flex-direction:column;gap:5px;padding:6px', 'fnm-tools', '<small>MACHINE ▸</small><small>TABLE ▸</small><small>PLANE ▸</small><small>SLIDERS ▸</small><small>TILES ▸</small>'),
-            sp('hint', 'bottom:30px;right:8px;width:30%;height:26px;align-items:center;padding:0 8px', 'fnm-hint', 'Hover a tool to see what it does'),
+            sp('tutor', 'bottom:34px;right:12px;width:46px;height:56px;align-items:center;justify-content:center;font-size:1.6rem', 'fnm-bot', '🤖'),
             sp('screen', 'bottom:6px;right:8px;width:30%;height:22px;align-items:center;padding:0 8px', 'fnm-scr', '&gt; cartesian plane on: M1'));
     }
     function fnBuildParts() {
         const pane = h('div', { class: 'tut-pane' }), c1 = card('Explore the screen', 1), keys = Object.keys(FNP), info = h('div', { class: 'tour-info' }, h('p', { html: 'Click any part of the screen to learn what it is for.' })), seen = new Set(), cnt = h('small', { class: 'tour-n' }, '0 / ' + keys.length + ' parts explored');
         const m = makeFnMock((k, b) => { m.querySelectorAll('.hs').forEach(x => x.classList.remove('on')); b.classList.add('on'); seen.add(k); snd('pop'); info.innerHTML = '<h4>' + FNP[k][0] + '</h4><p>' + FNP[k][1] + '</p>'; cnt.textContent = seen.size + ' / ' + keys.length + ' parts explored' + (seen.size === keys.length ? ' ✓' : ''); if (seen.size === keys.length) snd('finish'); });
         c1.append(h('p', { html: 'The screen has a big <b>work area</b> on the left, where machines, tables and graphs appear, and a <b>panel</b> on the right with the tools of the current mode.' }), m, cnt, info);
-        const c2 = card('Find it!', 2), prompts = [['machine', 'Where do you drop the input and see the output?'], ['panel', 'Where is the toolbox of the mode?'], ['plane', 'Where are the points of the function drawn?'], ['table', 'Where do you read pairs of x and y?'], ['screen', 'Where does the lab write a log of your actions?'], ['hint', 'Where do you read what a tool does when you hover over it?']];
+        const c2 = card('Find it!', 2), prompts = [['machine', 'Where do you drop the input and see the output?'], ['panel', 'Where is the toolbox of the mode?'], ['plane', 'Where are the points of the function drawn?'], ['table', 'Where do you read pairs of x and y?'], ['screen', 'Where does the lab write a log of your actions?'], ['tutor', 'Where does the tutor robot that answers your questions live?']];
         const q = h('p', { class: 'find-q' }), f = fb(); let n = 0, ok = 0, lock = false;
         const m2 = makeFnMock((k, b) => { if (lock) return; const t = prompts[n][0]; if (k === t) { ok++; b.classList.add('good'); snd('correct'); say(f, 'ok', '✓ Correct: that is the <b>' + FNP[k][0] + '</b>.'); } else { b.classList.add('badp'); snd('wrong'); m2.querySelector('[data-p="' + t + '"]').classList.add('good'); say(f, 'bad', '✗ That is the ' + FNP[k][0] + '. The right place is highlighted in green.'); } lock = true; setTimeout(() => { m2.querySelectorAll('.hs').forEach(x => x.classList.remove('good', 'badp')); n++; lock = false; if (n >= prompts.length) { q.textContent = 'Done! You found ' + ok + ' of ' + prompts.length + ' parts at the first try.'; snd('finish'); lock = true; } else q.innerHTML = (n + 1) + '/' + prompts.length + ' · ' + prompts[n][1]; }, 1300); });
         q.innerHTML = '1/' + prompts.length + ' · ' + prompts[0][1]; c2.append(h('p', { html: 'Read the question and click the correct place.' }), q, m2, f);
         pane.append(c1, c2); return pane;
     }
     const fnQuizParts = () => h('div', { class: 'tut-pane' }, quiz('Check what you learned', [
-        { q: 'Where are the tools of the mode?', o: ['In the panel on the left.', 'Inside the table.', 'In the plane.', 'At the top of the machine.'], w: 'The left panel groups the tools of each mode.' },
+        { q: 'Where are the tools of the mode?', o: ['In the panel on the right.', 'Inside the table.', 'In the plane.', 'At the top of the machine.'], w: 'The right panel groups the tools of each mode.' },
         { q: 'What does the table show?', o: ['Inputs x and outputs y.', 'The log of your actions.', 'The tool names.', 'The mode.'], w: 'Each column is a pair x → y.' },
         { q: 'How can you hide the panel?', o: ['With the small arrow at its top.', 'Closing the machine.', 'Pressing the lever.', 'It cannot be hidden.'], w: 'The arrow button collapses and expands the panel.' }]));
 
     /* ---------- 2 · modes ---------- */
     const FNM = {
         int: ['Intuitive Function', 'Machines that transform <b>pictures</b>: put in a ball, a fish or a rocket and apply <b>mirror, rotation, photocopy, shrink or erase</b>. No numbers needed!', '🖼️', 'rocket → rocket flipped'],
-        bas: ['Basic Function', 'Machines that work with <b>numbers</b> and operations: add, subtract, multiply, divide, power and root, plus <b>tables</b> you can fill in.', '🔢', 'x → x × 3'],
+        bas: ['Basic Function', 'Machines that work with <b>numbers</b> and operations: add, subtract, multiply, divide, power and root. Type inputs, pull the lever and read <b>f(x)</b>.', '🔢', 'x → x × 3'],
         adv: ['Advanced Function', '<b>Expressions</b> such as <i>3x + 1</i>, tables, the <b>Cartesian plane</b>, sliders and tiles (0–10, real and variable).', 'ƒ', 'y = 3x + 1']
     };
     function fnBuildModes() {
         const pane = h('div', { class: 'tut-pane' }), c1 = card('Three modes, three toolboxes', 1), out = h('div', { class: 'mode-out' }, h('p', { html: 'Press one of the mode panels.' })), seen = new Set();
         const btns = Object.keys(FNM).map(k => { const b = h('button', { type: 'button', class: 'mode-b', title: FNM[k][0] }, h('span', { class: 'eq-mb' }, FNM[k][2])); b.addEventListener('click', () => { btns.forEach(x => x.classList.remove('on')); b.classList.add('on'); seen.add(k); snd('modeAdd'); const M0 = FNM[k]; out.innerHTML = ''; out.append(h('h4', {}, M0[0]), h('p', { html: M0[1] }), h('div', { class: 'hero-pill ex', html: '<small>Example</small>' + M0[3] })); if (seen.size === 3) snd('finish'); }); return b; });
         c1.append(h('p', { html: 'In the Functions laboratory you choose one of <b>three mode panels</b>. Press each one.' }), h('div', { class: 'mode-row' }, btns), out);
-        const c2 = card('Match the tool with its mode', 2), f = fb(), tools = [['Mirror, rotation, photocopy', 'int'], ['Shapes: ball, fish, rocket', 'int'], ['Add, subtract, multiply, divide', 'bas'], ['Fill the table', 'bas'], ['Cartesian plane', 'adv'], ['Slider and variable tile', 'adv']];
+        const c2 = card('Match the tool with its mode', 2), f = fb(), tools = [['Mirror, rotation, photocopy', 'int'], ['Shapes: ball, fish, rocket', 'int'], ['Add, subtract, multiply, divide', 'bas'], ['Power and root operations', 'bas'], ['Cartesian plane', 'adv'], ['Slider and variable tile', 'adv']];
         let sel = null, ok = 0; const chips = h('div', { class: 'chips' }), cols = h('div', { class: 'cols3' });
         tools.forEach(([t, k]) => { const c = h('button', { type: 'button', class: 'chip' }, t); c.addEventListener('click', () => { if (c.dataset.done) return; chips.querySelectorAll('.chip').forEach(x => x.classList.remove('is-sel')); c.classList.add('is-sel'); sel = { c, k }; snd('click'); }); chips.append(c); });
         Object.keys(FNM).forEach(k => { const col = h('button', { type: 'button', class: 'dz' }, h('span', { class: 'eq-mb' }, FNM[k][2]), h('b', {}, FNM[k][0]), h('span', { class: 'dz-in' })); col.addEventListener('click', () => { if (!sel) return say(f, 'info', 'First click a tool, then click the mode where it belongs.'); if (sel.k === k) { ok++; sel.c.dataset.done = 1; sel.c.classList.remove('is-sel'); sel.c.classList.add('is-good'); col.querySelector('.dz-in').append(sel.c); snd('correct'); say(f, 'ok', '✓ Right! ' + (ok === tools.length ? 'All tools are in place.' : 'Keep going.')); if (ok === tools.length) snd('finish'); sel = null; } else { const cc = sel.c; cc.classList.add('is-bad'); setTimeout(() => cc.classList.remove('is-bad'), 600); snd('wrong'); say(f, 'bad', '✗ That tool belongs to another mode. Think about what it does.'); } }); cols.append(col); });
@@ -7422,26 +7423,23 @@
             { name: 'Machines (1, 2, 3 inputs)', icon: ico('⚙️'), text: 'Choose how many numbers go in. A 2-input machine can add, multiply… two numbers together.', where: 'Panel, machine group.' },
             { name: 'Random numbers', icon: ico('🎲'), text: 'Creates random input numbers for you to feed the machine.', where: 'Panel.' },
             { name: 'Operations', icon: ico('+−×÷'), text: '<b>Add, Subtract, Multiply, Divide, Power and Root</b>: pick the rule of the machine and the number it uses.', where: 'Panel, operations.' },
-            { name: 'Table', icon: ico('▦'), text: 'Shows the inputs and outputs of the machine as pairs.', where: 'Panel, “Table” group.' },
-            { name: 'Fill the table', icon: ico('✍'), text: 'A table with <b>empty cells</b>: calculate the missing outputs and check them.', where: 'Panel, “Table” group.' }]));
+            { name: 'Hide the rule', icon: ico('👁'), text: 'The <b>eye</b> on the machine hides the operations. Feed it numbers and <b>guess f(x)</b>; press the eye again to check.', where: 'Buttons under the machine screen.' },
+            { name: 'Slow motion', icon: ico('⏱'), text: 'The <b>clock</b> slows the machine down so you can follow every step of a run.', where: 'Buttons under the machine screen.' }]));
         pane.append(c); return pane;
     }
     function fnBuildBasPractice() {
-        const pane = h('div', { class: 'tut-pane' }), c1 = card('Build a machine and its table', 1); let op = 'Multiply', k = 3, x = 4; const out = h('div'), tb = h('div');
-        const draw = () => { const [sy, fn] = FOPS[op], y = fn(x, k); out.innerHTML = '<div class="fn-flow"><div class="fn-box in">' + x + '<small>input</small></div><div class="fn-arrow">→</div><div class="fn-box fmach">x ' + sy + ' ' + k + '<small>' + op + '</small></div><div class="fn-arrow">→</div><div class="fn-box outb">' + rnd(y) + '<small>output</small></div></div>'; let t = '<table class="gt"><tr><th>x</th>' + [1, 2, 3, 4, 5].map(i => '<td>' + i + '</td>').join('') + '</tr><tr><th>y</th>' + [1, 2, 3, 4, 5].map(i => '<td>' + rnd(fn(i, k)) + '</td>').join('') + '</tr></table>'; tb.innerHTML = t; };
-        c1.append(h('p', { html: 'Pick an operation, a number and an input. The table updates by itself.' }), h('div', { class: 'chips' }, Object.keys(FOPS).map(o => { const b = h('button', { class: 'chip', type: 'button' }, FOPS[o][0] + ' ' + o); b.addEventListener('click', () => { op = o; snd('pop'); draw(); }); return b; })), slider('k', 1, 9, 3, v => { k = v; draw(); }), slider('x', 0, 12, 4, v => { x = v; draw(); }), out, tb); draw();
+        const pane = h('div', { class: 'tut-pane' }), c1 = card('Build a machine', 1); let op = 'Multiply', k = 3, x = 4; const out = h('div'), tb = h('div');
+        const draw = () => { const [sy, fn] = FOPS[op], y = fn(x, k); out.innerHTML = '<div class="fn-flow"><div class="fn-box in">' + x + '<small>input</small></div><div class="fn-arrow">→</div><div class="fn-box fmach">x ' + sy + ' ' + k + '<small>' + op + '</small></div><div class="fn-arrow">→</div><div class="fn-box outb">' + rnd(y) + '<small>output</small></div></div>'; };
+        c1.append(h('p', { html: 'Pick an operation, a number and an input. The machine shows the output by itself.' }), h('div', { class: 'chips' }, Object.keys(FOPS).map(o => { const b = h('button', { class: 'chip', type: 'button' }, FOPS[o][0] + ' ' + o); b.addEventListener('click', () => { op = o; snd('pop'); draw(); }); return b; })), slider('k', 1, 9, 3, v => { k = v; draw(); }), slider('x', 0, 12, 4, v => { x = v; draw(); }), out); draw();
         const c2 = card('Guess the rule', 2), f = fb(); let cur = null; const tg = h('div'); const kin = h('input', { type: 'number', class: 'tin sm', placeholder: 'k', style: 'width:70px' }); let pick = null;
-        const nw = () => { const o = ['Add', 'Subtract', 'Multiply'][fnI(0, 2)], kk = fnI(2, 9); cur = { o, k: kk }; const xs = [1, 2, 3, 4]; tg.innerHTML = '<table class="gt"><tr><th>x</th>' + xs.map(i => '<td>' + i + '</td>').join('') + '</tr><tr><th>y</th>' + xs.map(i => '<td>' + FOPS[o][1](i, kk) + '</td>').join('') + '</tr></table>'; kin.value = ''; pick = null; f.className = 'fb'; };
+        const nw = () => { const o = ['Add', 'Subtract', 'Multiply'][fnI(0, 2)], kk = fnI(2, 9); cur = { o, k: kk }; const xs = [1, 2, 3, 4]; tg.innerHTML = '<div class=\"fn-pairs\">' + xs.map(i => '<span class=\"fn-pair\"><b>' + i + '</b> → ' + FOPS[o][1](i, kk) + '</span>').join('') + '</div>'; kin.value = ''; pick = null; f.className = 'fb'; };
         const chk = () => { if (!pick || kin.value === '') return say(f, 'info', 'Choose the operation and type the number.'); const ok = pick === cur.o && +kin.value === cur.k; snd(ok ? 'correct' : 'wrong'); say(f, ok ? 'ok' : 'bad', ok ? '✓ Yes! y = x ' + FOPS[cur.o][0] + ' ' + cur.k + '.' : '✗ Not yet. Look at how y changes when x grows by 1.'); if (ok) setTimeout(nw, 1500); };
-        c2.append(h('p', { html: 'This table was made by a machine. <b>What is its rule?</b>' }), tg, h('div', { class: 'chips' }, ['Add', 'Subtract', 'Multiply'].map(o => { const b = h('button', { class: 'chip', type: 'button' }, FOPS[o][0] + ' ' + o); b.addEventListener('click', () => { pick = o; c2.querySelectorAll('.chips .chip').forEach(x => x.classList.remove('is-sel')); b.classList.add('is-sel'); }); return b; })), h('div', { class: 'in-row' }, h('span', {}, 'number:'), kin, h('button', { class: 'btn', type: 'button', onclick: chk }, 'Check')), f); nw();
-        const c3 = card('Fill the table', 3), f3 = fb(); let r3 = null; const t3 = h('div');
-        const nw3 = () => { const o = ['Add', 'Multiply', 'Subtract'][fnI(0, 2)], kk = fnI(2, 6), xs = [fnI(1, 3), fnI(4, 6), fnI(7, 9), fnI(10, 12)]; r3 = { o, k: kk, xs }; t3.innerHTML = ''; const row = h('div', { class: 'ft' }); xs.forEach(v => { const i = h('input', { type: 'number', class: 'tin sm', style: 'width:76px', placeholder: '?' }); row.append(h('div', { class: 'ft-c' }, h('b', {}, 'x = ' + v), i)); }); t3.append(h('p', { html: 'Rule: <b>y = x ' + FOPS[o][0] + ' ' + kk + '</b>' }), row, h('button', { class: 'btn', type: 'button', onclick: () => { const ins = [...row.querySelectorAll('input')]; const ok = ins.every((i, j) => +i.value === FOPS[o][1](xs[j], kk) && i.value !== ''); snd(ok ? 'correct' : 'wrong'); say(f3, ok ? 'ok' : 'bad', ok ? '✓ All the outputs are right!' : '✗ Some outputs are wrong or empty. Apply the rule to each x.'); if (ok) setTimeout(nw3, 1400); } }, 'Check')); f3.className = 'fb'; };
-        c3.append(h('p', { html: 'Calculate the missing outputs with the rule.' }), t3, f3); nw3();
-        pane.append(c1, c2, c3); return pane;
+        c2.append(h('p', { html: 'A machine turned these inputs into these outputs. <b>What is its rule?</b>' }), tg, h('div', { class: 'chips' }, ['Add', 'Subtract', 'Multiply'].map(o => { const b = h('button', { class: 'chip', type: 'button' }, FOPS[o][0] + ' ' + o); b.addEventListener('click', () => { pick = o; c2.querySelectorAll('.chips .chip').forEach(x => x.classList.remove('is-sel')); b.classList.add('is-sel'); }); return b; })), h('div', { class: 'in-row' }, h('span', {}, 'number:'), kin, h('button', { class: 'btn', type: 'button', onclick: chk }, 'Check')), f); nw();
+        pane.append(c1, c2); return pane;
     }
     const fnQuizBas = () => h('div', { class: 'tut-pane' }, quiz('Check what you learned', [
         { q: 'Rule y = x × 4. If x = 3, what is y?', o: ['12', '7', '34', '1'], w: '3 × 4 = 12.' },
-        { q: 'A table has (1→5) (2→6) (3→7). What is the rule?', o: ['x + 4', 'x × 5', 'x − 4', 'x ÷ 4'], w: 'The output is always 4 more than the input.' },
+        { q: 'A machine turns 1→5, 2→6 and 3→7. What is its rule?', o: ['x + 4', 'x × 5', 'x − 4', 'x ÷ 4'], w: 'The output is always 4 more than the input.' },
         { q: 'Which operation undoes “+ 3”?', o: ['− 3', '× 3', '÷ 3', '+ 3'], w: 'Subtracting 3 returns to the original number.' }]));
 
     /* ---------- 5 · advanced ---------- */
@@ -7477,12 +7475,64 @@
         { q: 'The graph of y = x² is…', o: ['A curve (parabola).', 'A straight line.', 'A single point.', 'A circle.'], w: 'Squaring makes the graph curve.' },
         { q: 'What does the round button in the plane header do (the curve icon)?', o: ['Shows or hides the curve: only the points remain.', 'Deletes the function.', 'Changes the mode.', 'Opens the table.'], w: 'With the curve hidden you only see the plotted points.' },
         { q: 'Where does y = 2x + 1 cross the y-axis?', o: ['At y = 1.', 'At y = 2.', 'At y = 0.', 'At y = −1.'], w: 'For x = 0, y = 2·0 + 1 = 1.' }]));
+    /* ---------- 6 · Funcbot, the tutor robot ---------- */
+    function fnBuildBot() {
+        const pane = h('div', { class: 'tut-pane' });
+        pane.append(h('section', { class: 'tc tc-hero fn-hero' }, h('div', { class: 'kick' }, 'Functions · Laboratory'), h('h2', {}, 'Funcbot, the Tutor Robot'),
+            h('p', { class: 'lead', html: '<b>Funcbot</b> is the offline tutor of the Functions laboratory. In <b>Intuitive</b> and <b>Basic</b> modes it lives at the <b>bottom of the right panel</b>; in <b>Advanced</b> mode it moves to the <b>bottom-left corner of the work area</b>. It watches your machines, gives <b>hints</b>, checks your work and <b>creates exercises</b> for every mode.' }),
+            h('ul', {}, h('li', { html: '<b>Click the robot</b> to chat. The <b>bulb</b> opens the quick options (drag them sideways).' }), h('li', { html: 'The <b>switch</b> folds it into two orange tiles <b>f</b> and <b>(x)</b>; <b>double-click</b> one to bring it back.' }), h('li', { html: 'After <b>30 seconds</b> of silence it falls asleep (zZz): click it to wake it up.' }))));
+        const c1 = card('Discover what Funcbot can do', 1), f1 = fb(), seen = new Set(), F = [
+            ['💡', 'Hint', 'Reads the machine and tells you the <b>next move</b>: insert a machine, add a figure or an operation, type an input, pull the lever… It can <b>point at the tool</b> with a spotlight.'],
+            ['✅', 'Check my work', 'Compares your machine with the exercise it proposed. When it matches, Funcbot celebrates with confetti.'],
+            ['📋', 'Explain the machine', 'Describes the processes, the function <i>f(x)</i> and the last results of your machine.'],
+            ['🎲', 'New exercise', 'Exercises for each mode: <b>transform a figure</b>, <b>mystery machine</b>, <b>build f(x)</b>, <b>evaluate</b>, <b>find the input</b>, <b>graph a line</b>, <b>sliders</b>, <b>move a vertex</b>, <b>record a table</b>. A button sets the board up for you.'],
+            ['🧑‍🏫', 'Guide me', 'Step-by-step help for the current exercise or mode. Say <b>next</b> (or press ➡) to move on.'],
+            ['🧮', 'Written form', 'Translates your machine into notation: composition of processes, <i>f(x) = …</i>, substitution and evaluation, step by step. Then it gives you exercises to solve <b>without the machine</b>.'],
+            ['📍', 'Where is…?', 'Ask <i>where is the plane tool?</i>: Funcbot dims the screen and <b>highlights that part</b>, even opening the tool group for you.'],
+            ['🔍', 'Why am I stuck?', 'Reads the board and explains what blocks you. It also warns you <b>by itself</b> when a result is <b>∄</b> (undefined) or when an expression cannot be read.'],
+            ['🧠', 'Evaluate & table', 'Type <i>evaluate 3x+1 at x=4</i> or <i>table of x^2</i>. Or <i>put y=x^2-4 on the machine</i> and Funcbot loads it for you.'],
+            ['🎮', 'Quizzes', 'Questions about composition, undoing operations, intercepts, slopes and more.'],
+            ['💬', 'Chat with me', 'Say thanks or goodbye, ask for a joke or a fun fact, tell it your name. <b>Clear chat</b> cleans the conversation (try typing <i>clear the chat</i>).'],
+            ['↕', 'Resize the chat', 'Hold the top edge of the chat and drag it; double-click to enlarge or restore it.']];
+        const n1 = h('small', { class: 'tour-n' }, '0 / ' + F.length + ' discovered');
+        c1.append(h('p', { html: 'Click each feature to discover it.' }), h('div', { class: 'tour' }, F.map((f, i) => { const b = h('button', { type: 'button', class: 'tour-b' }, h('span', { class: 'lg lg-sign' }, f[0]), h('span', {}, f[1])); b.addEventListener('click', () => { snd('pop'); seen.add(i); b.classList.add('on'); say(f1, 'info', f[2]); n1.textContent = seen.size + ' / ' + F.length + ' discovered' + (seen.size === F.length ? ' ✓' : ''); if (seen.size === F.length) snd('finish'); }); return b; })), n1, f1);
+        pane.append(c1); return pane;
+    }
+    function fnBuildBotPractice() {
+        const pane = h('div', { class: 'tut-pane' });
+        const c0 = card('Where does Funcbot live?', 1), f0 = fb(), mock = h('div', { class: 'fbm' }), bot = h('span', { class: 'fbm-bot side' }, '🤖'), cap = h('div', { class: 'fbm-cap' }, 'Work area');
+        mock.append(cap, h('div', { class: 'fbm-side', html: '<i></i><i></i><i></i>' }), bot);
+        const place = k => { const adv = k === 'adv'; bot.className = 'fbm-bot ' + (adv ? 'work' : 'side'); };
+        const row = h('div', { class: 'chips' }, [['int', 'Intuitive'], ['bas', 'Basic'], ['adv', 'Advanced']].map(([k, t]) => { const b = h('button', { class: 'chip', type: 'button' }, t); b.addEventListener('click', () => { place(k); snd('pop'); say(f0, 'info', k === 'adv' ? 'In <b>Advanced</b> mode Funcbot sits in the <b>bottom-left corner of the work area</b>, so it never covers the tools.' : 'In <b>' + t + '</b> mode Funcbot sits at the <b>bottom of the right panel</b>, where the old hint box used to be.'); }); return b; }));
+        c0.append(h('p', { html: 'Choose a mode and watch where the robot goes.' }), row, mock, f0);
+        const c1 = card('Ask Funcbot', 2), f1 = fb(), Q = [
+            ['Who are you?', '<b>Funcbot</b>: I am the offline tutor of the Functions laboratory. I can give hints, check your work and create exercises.'],
+            ['What is a function?', 'A rule that gives <b>exactly one output</b> for every input. In the lab it is a <b>machine</b>.'],
+            ['evaluate 3x+1 at x=4', 'f(4) = 3·(4) + 1 = <b>13</b>. Funcbot shows the substitution step by step.'],
+            ['put y=x^2-4 on the machine', 'Funcbot opens Advanced mode, inserts a machine and types the function for you.'],
+            ['what is the capital of France?', 'That is outside the lab. Funcbot answers with a shrug: “I only know function-lab topics”.']];
+        c1.append(h('p', { html: 'Type questions in the chat box. <b>Click one</b> to see the kind of answer you get.' }), h('div', { class: 'tour' }, Q.map(q => { const b = h('button', { type: 'button', class: 'tour-b' }, h('span', { class: 'lg lg-sign' }, '💬'), h('span', {}, q[0])); b.addEventListener('click', () => { snd('pop'); b.classList.add('on'); say(f1, 'info', q[1]); }); return b; })), f1);
+        const c2 = card('Practice exercises on demand', 3), f2 = fb(), E = [
+            ['Intuitive', 'Make the 🚀 come out <i>mirrored · turned 90°</i>', 'Ask: <i>figure exercise</i> or <i>mystery figure exercise</i>. The order of the processes matters.'],
+            ['Basic', 'Build <i>f(x) = 3x + 2</i> with operations', 'Ask: <i>build exercise</i>, <i>evaluate exercise</i>, <i>inverse exercise</i> or <i>mystery function</i>.'],
+            ['Advanced', 'Graph <i>y = 2x − 1</i> or move a parabola’s vertex', 'Ask: <i>graph a line exercise</i>, <i>slider exercise</i>, <i>vertex exercise</i> or <i>table exercise</i>.']];
+        c2.append(h('p', { html: 'Funcbot builds random exercises for every mode. Each one has a <b>Set it up</b> button and an offer to <b>guide you step by step</b>.' }), h('div', { class: 'tour' }, E.map(e => { const b = h('button', { type: 'button', class: 'tour-b' }, h('span', { class: 'lg lg-sign' }, '🎲'), h('span', { html: e[0] + ': ' + e[1] })); b.addEventListener('click', () => { snd('pop'); b.classList.add('on'); say(f2, 'info', e[2]); }); return b; })), f2);
+        pane.append(c0, c1, c2); return pane;
+    }
+    const fnQuizBot = () => h('div', { class: 'tut-pane' }, quiz('Check what you learned', [
+        { q: 'Where does Funcbot live in Advanced mode?', o: ['Bottom-left corner of the work area.', 'Bottom of the right panel.', 'Inside the machine.', 'On the green screen.'], w: 'In Advanced mode it moves to the work area so it never covers the tools.' },
+        { q: 'How do you open Funcbot’s quick options?', o: ['Press the bulb button in the chat.', 'Press the trash button.', 'Drag the top edge.', 'Pull the lever.'], w: 'The bulb unfolds Hint, Check my work, Explain the machine and more.' },
+        { q: 'What does the switch button do?', o: ['Folds Funcbot into two orange tiles, f and (x).', 'Clears the board.', 'Closes the lab.', 'Hides the machine.'], w: 'Double-click one of the tiles to bring the robot back.' },
+        { q: 'Which message makes Funcbot load a function on a machine?', o: ['“put y=x^2-4 on the machine”', '“clear the chat”', '“who are you?”', '“tell me a joke”'], w: 'Funcbot opens Advanced mode, inserts a machine and types the function.' },
+        { q: 'How can you read what a tool does now that the hint box is gone?', o: ['Hold the pointer over the tool (tooltip).', 'Pull the lever.', 'Open the table.', 'It cannot be read.'], w: 'Every tool shows its name and description as a tooltip.' }]));
+
     REG['functions:0'] = { sections: [sec('Discover', fnBuildGeneral), sec('Assessment', fnQuizGeneral)] };
     REG['functions:1'] = { sections: [sec('Explore', fnBuildParts), sec('Assessment', fnQuizParts)] };
     REG['functions:2'] = { sections: [sec('Explore', fnBuildModes), sec('Assessment', fnQuizModes)] };
     REG['functions:3'] = { sections: [sec('Tools', fnBuildIntTools), sec('Practice', fnBuildIntPractice), sec('Assessment', fnQuizInt)] };
     REG['functions:4'] = { sections: [sec('Tools', fnBuildBasTools), sec('Practice', fnBuildBasPractice), sec('Assessment', fnQuizBas)] };
     REG['functions:5'] = { sections: [sec('Tools', fnBuildAdvTools), sec('Practice', fnBuildAdvPractice), sec('Assessment', fnQuizAdv)] };
+    REG['functions:6'] = { sections: [sec('Meet Funcbot', fnBuildBot), sec('Practice', fnBuildBotPractice), sec('Assessment', fnQuizBot)] };
 
 
     /* ======================================================================
@@ -8750,6 +8800,52 @@ window.EqLab={open,close,_S:S,_api:()=>({ps,polyT,analyzeSolve,planSolve,planCom
 .mp-sl .sl button.on{background:#7c3aed;color:#fff;border-color:#fff}
 @media(max-width:900px){#fn-side{flex-basis:260px;width:260px}.tray{width:130px}}
 </style>
+<style id="fn-theme">
+/* ===== Functions laboratory · orange theme taken from its card in the laboratories panel ===== */
+#fn-lab{--fa:#f97316;--fo1:#f59e0b;--fo2:#ea580c;background:#1a0c05}
+#fn-work{background-color:#fffaf3;background-image:linear-gradient(rgba(194,120,50,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(194,120,50,.2) 1px,transparent 1px),linear-gradient(rgba(194,120,50,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,120,50,.08) 1px,transparent 1px)}
+#fn-work::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 18% 0,rgba(251,191,36,.18),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(234,88,12,.12),transparent 50%);pointer-events:none}
+#fn-welcome b{color:#7c2d12}#fn-welcome svg{color:#fdba74}#fn-welcome span{color:#b45309}
+#fn-side{background:linear-gradient(180deg,#1f1008,#2b1408 55%,#3a1a09);border-left:1px solid rgba(251,146,60,.5);box-shadow:-12px 0 38px rgba(124,45,18,.55)}
+#fn-side::before{content:'ƒ  FUNCTIONS · LABORATORY';display:block;flex:0 0 auto;margin:0 auto 4px;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:linear-gradient(135deg,var(--fo1),var(--fo2));color:#fff;font:800 .62rem Inter,system-ui,sans-serif;letter-spacing:.2em;box-shadow:0 6px 18px rgba(234,88,12,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.mp{border-color:color-mix(in srgb,var(--ac) 70%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 42%,#2b1408),#2b1408 84%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.mp:hover:not(.open){box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 26px color-mix(in srgb,var(--ac) 55%,transparent)}
+.mp-ic{background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 80%,#fff 0%),color-mix(in srgb,var(--ac) 55%,#431407));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),0 4px 10px rgba(0,0,0,.3)}
+.mp-t i{color:#fed7aa}.tg h4{color:#fb923c}
+.tb{border-color:rgba(253,186,116,.45);background:rgba(255,237,213,.07)}.tb:hover{background:rgba(255,237,213,.16)}
+.tb.pf{background:rgba(255,251,245,.94)}
+.mp-shrink{border-color:rgba(255,237,213,.55)}
+.mp-sl .sl-h{color:#fdba74}.mp-sl .sl b{color:#fed7aa}.mp-sl .sl input[type=range]{accent-color:#fb923c}.mp-sl .sl button.on{background:#ea580c}
+.mp-sl .sl{border-color:rgba(253,186,116,.4)}
+.sl b{color:#c2410c}.sl input[type=range]{accent-color:#ea580c}.sl button.on{background:#ea580c;border-color:#ea580c}
+#fn-foot .tb{border-color:rgba(253,186,116,.6);background:rgba(255,237,213,.1)}
+/* the green digital screen keeps its phosphor but sits in an orange frame */
+#fn-screen{border-color:#9a3412;box-shadow:0 0 0 4px #431407,0 14px 32px rgba(67,20,7,.55),inset 0 0 44px rgba(34,197,94,.2)}
+/* machines: warm orange metal */
+.m-rim{background:linear-gradient(180deg,#c2410c,#7c2d12)}
+.m-ft,.m-fb{background:linear-gradient(90deg,#c2410c 49.5%,#7c2d12 49.5%)}
+.m-body{background:linear-gradient(180deg,#ea580c,#9a3412);border-color:#431407;box-shadow:0 10px 20px rgba(67,20,7,.45),inset 0 2px 0 rgba(255,255,255,.22)}
+.m-hub{background:linear-gradient(90deg,#7c2d12,#c2410c);border-color:#431407}
+.m-base{background:#7c2d12 radial-gradient(circle,#fdba74 2px,transparent 2.6px) 8px 50%/16px 100% repeat-x;border-color:#431407}
+.m-screen{border-color:#431407}
+.m-btns button{border-color:#431407;background:linear-gradient(#ffedd5,#fdba74);color:#7c2d12}
+.m-lever .st{background:linear-gradient(90deg,#fde68a,#b45309)}
+.m-lever .bl{background:radial-gradient(circle at 35% 30%,#fde047,#ca8a04 70%)}
+.tray{border-color:#fdba74;background:rgba(255,251,245,.82)}.tray-t{color:#9a3412}
+.divider{border-top-color:#d6a77a}.divider::after{border-color:#b45309}
+.add-div{border-color:#b45309;color:#7c2d12}.add-div:hover{background:#ffedd5}
+.lane.sel .fchip{outline-color:#ea580c}
+.card{border-color:#fed7aa}
+.as-plane{border:3px solid #ea580c!important}
+.as-lc .as-tiles{border:3px solid #f97316}
+.as-ph button.as-gt.on{background:#ea580c;border-color:#9a3412;box-shadow:0 0 0 3px rgba(234,88,12,.25)}
+.as-note{color:#9a3412}
+.fpop{background:#2b1408;border-color:#c2410c}.fpop button{background:#431407;border-color:#9a3412}.fpop button:hover{background:#7c2d12}.fpop input{border-color:#9a3412;background:#1a0c05}.fpop input:focus{border-color:#fb923c}.fpop .t{color:#fdba74}
+.fpop button.on{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+#fn-lab .am{--mc:#f97316}
+.at-h .bd{letter-spacing:.06em}
+@media(prefers-reduced-motion:no-preference){.mp-ic{transition:transform .25s}.mp:hover .mp-ic{transform:rotate(-6deg) scale(1.06)}}
+</style>
 <script id="fn-script">
 (function(){
 'use strict';
@@ -8835,7 +8931,7 @@ let curKey='hub',typer=null;
 const body=()=>$('#fn-sbody'),resEl=()=>$('#fn-sres');
 let ledN=0;function scrBusy(d){ledN=Math.max(0,ledN+d);const l=$('.fs-led');if(l)l.classList.toggle('busy',ledN>0)}
 let lastT=null;function typeInto(el,text){if(lastT){lastT.el.textContent=lastT.text;lastT.el.classList.remove('cur')}lastT={el,text};el.textContent='';el.classList.add('cur');let i=0;clearInterval(typer);typer=setInterval(()=>{el.textContent=text.slice(0,++i);if(el.parentNode)el.parentNode.scrollTop=1e6;if(i>=text.length){clearInterval(typer);el.classList.remove('cur')}},9)}
-function say(key,text,cls){const L=LOGS[key];L.push({t:text,c:cls||''});if(L.length>(key==='adv'?300:40))L.shift();if(key===curKey&&body()){const d=h('div',cls||'');body().appendChild(d);while(key!=='adv'&&body().children.length>4)body().firstChild.remove();typeInto(d,text)}}
+function say(key,text,cls){if(cls==='e'||cls==='w'){try{window.FnBot&&FnBot.react('warn',{k:key,t:text,c:cls})}catch(_){}}const L=LOGS[key];L.push({t:text,c:cls||''});if(L.length>(key==='adv'?300:40))L.shift();if(key===curKey&&body()){const d=h('div',cls||'');body().appendChild(d);while(key!=='adv'&&body().children.length>4)body().firstChild.remove();typeInto(d,text)}}
 function setRes(key,text){RES[key]=text;if(key===curKey&&resEl())resEl().textContent=text?'► '+text:''}
 function showLog(key){curKey=key;clearInterval(typer);const b=body();b.innerHTML='';LOGS[key].slice(key==='adv'?-300:-4).forEach(l=>b.appendChild(h('div',l.c,esc(l.t))));b.scrollTop=1e6;resEl().textContent=RES[key]?'► '+RES[key]:'';$('#fn-stitle').textContent={hub:'FUNCTION LAB',int:'INTUITIVE FUNCTION',bas:'BASIC FUNCTION',adv:'ADVANCED FUNCTION'}[key]}
 
@@ -8981,8 +9077,8 @@ function PipeScene(kind){
   else setRes(key,'f(x) = '+exprNow()+'   →   '+act.map(i=>'f('+fmt(S.lanes[i].v)+') = '+(S.outs[i].u?'∄':fmt(S.outs[i].v))).join(', '));
   beep('exercise')}
  /* ---- table (basic) ---- */
- function addRow(x,f){if(S.rows.some(r=>r.x===x))return;S.rows.push({x,y:f.v,u:!!f.u});updTable(true)}
- function openTable(){if(isFig)return;ensure();S.tableOpen=true;buildTable();say(key,'> table opened: it records every value of f(x)','m');beep('select')}
+ function addRow(x,f){}
+ function openTable(){}
  function closeTable(){S.tableOpen=false;if(tabEl){tabEl.remove();tabEl=null}}
  function toggleTable(){S.tableOpen?(closeTable(),say(key,'> table closed','m')):openTable();return S.tableOpen}
  function buildTable(){if(tabEl)tabEl.remove();tabEl=h('div','ftab');
@@ -9001,12 +9097,12 @@ function PipeScene(kind){
  function updTable(down){if(!tabEl)return;const R=$('.ftab-rows',tabEl);R.innerHTML='<div class="ftab-r hd"><span>x</span><span>f(x)</span></div>'+S.rows.map(r=>`<div class="ftab-r${r.u?' u':''}"><span>${fmt(r.x)}</span><span>${r.u?'∄':fmt(r.y)}</span></div>`).join('');
   $('.ftab-f',tabEl).textContent=S.rows.length?S.rows.length+' value'+(S.rows.length>1?'s':'')+' · f(x) = '+exprNow():'f(x) = '+exprNow()+' · run the machine to fill the table';
   const tt=$('.ftab-t',tabEl);if(down)tt.scrollTop=tt.scrollHeight;tabEl._sync()}
- async function fillTable(){if(isFig)return;ensure();if(!bl().length){say(key,'> add at least one operation first','w');return}if(S.busy)return;S.tableOpen||openTable();S.rows=[];
+ async function fillTable(){return;if(isFig)return;ensure();if(!bl().length){say(key,'> add at least one operation first','w');return}if(S.busy)return;S.tableOpen||openTable();S.rows=[];
   say(key,'> filling the table for x = −5 … 5','m');for(let x=-5;x<=5;x++){let v=x,u=false;for(const b of bl()){if(u)break;const r=nApply(v,b);if(Number.isFinite(r))v=Math.abs(r)<1e-12?0:r;else u=true}S.rows.push({x,y:u?NaN:v,u});updTable(true);await sleep(110)}
   setRes(key,'f(x) = '+exprNow()+'  ·  11 values tabulated');say(key,'> table complete','')}
  function show(on){root.classList.toggle('show',on)}
  render();
- return{root,key,S,show,render,addMachine,setInputs,addFigure,addBlock,toggleHidden,clearElements,reset,randomNums,toggleTable,fillTable,run,drop,isFig,announce,closePop}
+ return{root,key,S,show,render,addMachine,setInputs,addFigure,addBlock,removeBlock,toggleHidden,clearElements,reset,randomNums,toggleTable,fillTable,run,drop,isFig,announce,closePop,invalidate}
 }
 
 /* ---------------- expression parser (implicit multiplication, functions, parameters) ---------------- */
@@ -9232,22 +9328,22 @@ function ev(m,x){const env=paramEnv();env.x=x;return evalAst(m.ast,env)}
  const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{fitMachines();fitAllExprs();drawPlane()}):null;ro&&ro.observe(root);
  function show(on){root.classList.toggle('show',on);if(on)requestAnimationFrame(()=>{fitMachines();fitAllExprs();drawPlane()})}
  render(false);
- return{root,key,S,show,render,addMachine,addTable,cells,togglePlane,addSlider:()=>addSlider(),addTile,clearBoard,closePop,sliderNames:()=>S.sliders.map(q=>q.name),addVarTile}
+ return{root,key,S,show,render,addMachine,addTable,cells,togglePlane,addSlider:()=>addSlider(),addSliderNamed:addSlider,addTile,clearBoard,closePop,sliderNames:()=>S.sliders.map(q=>q.name),addVarTile,setExpr,runMachine,setIn,mById,recalc,refresh,evalM,paramEnv,removeMachine}
 }
 
 /* ---------------- shell: work zone, green screen and the three-mode panel ---------------- */
 const lab=h('div');lab.id='fn-lab';lab.className='fn-off fn-gone';
-lab.innerHTML='<main id="fn-work"><div id="fn-screen"><div class="fs-bar"><i class="fs-led"></i><span id="fn-stitle">FUNCTION LAB</span><button id="fn-smin" type="button" title="Minimize / maximize the screen" aria-label="Minimize or maximize the screen">'+IC.smin+'</button><button id="fn-sclr" type="button" title="Clear the screen" aria-label="Clear the screen">'+IC.broom+'</button><span>ONLINE</span></div><div class="fs-body" id="fn-sbody"></div><div class="fs-res" id="fn-sres"></div></div><div id="fn-welcome">'+IC.lab+'<b>Functions Laboratory</b><span>Choose a mode in the panel on the right</span></div></main><aside id="fn-side"><div id="fn-modes"></div><div id="fn-hint"></div><div id="fn-foot"></div></aside>';
+lab.innerHTML='<main id="fn-work"><div id="fn-screen"><div class="fs-bar"><i class="fs-led"></i><span id="fn-stitle">FUNCTION LAB</span><button id="fn-smin" type="button" title="Minimize / maximize the screen" aria-label="Minimize or maximize the screen">'+IC.smin+'</button><button id="fn-sclr" type="button" title="Clear the screen" aria-label="Clear the screen">'+IC.broom+'</button><span>ONLINE</span></div><div class="fs-body" id="fn-sbody"></div><div class="fs-res" id="fn-sres"></div></div><div id="fn-welcome">'+IC.lab+'<b>Functions Laboratory</b><span>Choose a mode in the panel on the right</span></div></main><aside id="fn-side"><div id="fn-modes"></div><div id="fn-foot"></div></aside>';
 document.body.appendChild(lab);
 $('#fn-side',lab).appendChild($('#fn-screen',lab));
 const scrEl=$('#fn-screen',lab),sminB=$('#fn-smin',lab);scrEl.classList.add('mini');sminB.innerHTML=IC.smax;
 sminB.onclick=()=>{const m=scrEl.classList.toggle('mini');sminB.innerHTML=m?IC.smax:IC.smin;sminB.title=m?'Maximize the screen':'Minimize the screen';beep('toggle');const b=$('#fn-sbody',lab);b.scrollTop=1e6};
 $('#fn-sclr',lab).onclick=()=>{LOGS.adv.length=0;RES.adv='';showLog('adv');say('adv','> screen cleared · ready for new actions','m');beep('deselect')};
-const work=$('#fn-work',lab),modesEl=$('#fn-modes',lab),hintEl=$('#fn-hint',lab);
+const work=$('#fn-work',lab),modesEl=$('#fn-modes',lab),hintEl=h('div');
 const intS=PipeScene('fig'),basS=PipeScene('num'),advS=AdvScene(lab);
 [intS,basS,advS].forEach(s=>work.appendChild(s.root));
 let cur=null,exitCb=null;const built={};
-const HINT0='Hover a tool to see what it does. Tools are icons: look at the description here.';
+const HINT0='';
 const setHint=t=>{hintEl.innerHTML=t?'<b>'+esc(t.tip)+'</b> — '+esc(t.hint):HINT0};
 const home=()=>FnLab.close();
 
@@ -9270,8 +9366,6 @@ const M_BAS=()=>{const S=basS;return[
  {t:'Inputs',g:[1,2,3].map(n=>({icon:IC['in'+n],tip:n+(n>1?' inputs':' input'),hint:'The machine works with '+n+' number'+(n>1?'s':'')+' at the same time.',on:()=>S.setInputs(n),active:()=>S.S.n===n}))},
  {t:'Numbers',g:[{icon:IC.dice,tip:'Random numbers',hint:'Writes random integers from −10 to 10 in the INPUT tray.',on:()=>S.randomNums()}]},
  {t:'Operations',g:Object.keys(NOPS).map(k=>({icon:IC[k],tip:NOPS[k].n,hint:NOPS[k].n+' (the value can be changed: click the block in the machine). Real results only: a negative number has no even root and you cannot divide by 0.',cls:'pb',bg:NOPS[k].col,drag:{kind:'slot',k},ghost:'<b style="font:800 1.3rem monospace;color:#fff">'+NOPS[k].g+'</b>',gbg:NOPS[k].col,on:()=>S.addBlock(k)}))},
- {t:'Table',g:[{icon:IC.table,tip:'Table',hint:'Shows a vertical table with the values of f(x). It grows with every run; use the slider to scroll down.',on:()=>S.toggleTable(),active:()=>S.S.tableOpen},
-  {icon:IC.fill,tip:'Fill the table',hint:'Fills the table automatically with x from −5 to 5.',on:()=>S.fillTable()}]},
  {t:'Lab',g:[{icon:IC.home,tip:'Home',hint:'Go back to the menu of laboratories.',on:home}]}]};
 const M_ADV=()=>{const S=advS;return[
  {t:'Machine',g:[{icon:IC.mach1,tip:'Machine with one input',hint:'Evaluates an expression with one unknown (x). Click its blue screen to change the function.',on:()=>S.addMachine(1)},
@@ -9284,12 +9378,12 @@ const M_ADV=()=>{const S=advS;return[
  {t:'Tiles',g:[{icon:IC.tile,tip:'Tile 0 – 10',hint:'Creates a tile with a whole number from 0 to 10. Drag it onto an input of a machine.',on:null,pop:'i'},{icon:IC.tilex,tip:'Real tile',hint:'Creates a tile with any real number (negative, decimal or fraction).',on:null,pop:'r'},{icon:IC.tilev,tip:'Variable tile',hint:'Creates a tile with the letter of a slider (a, b, c…). Drag it to an input: it uses the current value of that slider.',on:null,pop:'v'}]},
  {t:'Board',g:[{icon:IC.broom,tip:'Clear board',hint:'Removes every machine, table, slider and tile.',on:()=>S.clearBoard(),cls:'danger'},{icon:IC.home,tip:'Home',hint:'Go back to the menu of laboratories.',on:home}]}]};
 const MODES=[
- {k:'int',title:'Intuitive Function',sub:'Shapes go through a machine',ac:'#06b6d4',icon:IC.machine,scene:intS,groups:M_INT,intro:['> INTUITIVE FUNCTION · input → process → output','> insert a machine, add figures and processes, then pull the lever']},
- {k:'bas',title:'Basic Function',sub:'Numbers go through a machine',ac:'#f59e0b',icon:txt('f(x)',9),scene:basS,groups:M_BAS,intro:['> BASIC FUNCTION · numbers and operations','> build f(x) with up to 3 operations and watch the table fill']},
- {k:'adv',title:'Advanced Function',sub:'Expressions, tables and graphs',ac:'#8b5cf6',icon:IC.plane,scene:advS,groups:M_ADV,intro:['> ADVANCED FUNCTION · algebraic machines','> insert a machine, type y = f(x), drop tiles, graph it']}];
+ {k:'int',title:'Intuitive Function',sub:'Shapes go through a machine',ac:'#f59e0b',icon:IC.machine,scene:intS,groups:M_INT,intro:['> INTUITIVE FUNCTION · input → process → output','> insert a machine, add figures and processes, then pull the lever']},
+ {k:'bas',title:'Basic Function',sub:'Numbers go through a machine',ac:'#f97316',icon:txt('f(x)',9),scene:basS,groups:M_BAS,intro:['> BASIC FUNCTION · numbers and operations','> build f(x) with up to 3 operations, type numbers in INPUT and pull the lever']},
+ {k:'adv',title:'Advanced Function',sub:'Expressions, tables and graphs',ac:'#dc4a14',icon:IC.plane,scene:advS,groups:M_ADV,intro:['> ADVANCED FUNCTION · algebraic machines','> insert a machine, type y = f(x), drop tiles, graph it']}];
 const tools=[];
 function buildBody(m,mp){const B=$('.mp-body',mp);B.innerHTML='';m.groups().forEach(G=>{const tg=h('div','tg');const h4=h('h4','',G.t);tg.appendChild(h4);tg.classList.add('shut');h4.style.cursor='pointer';h4.title='Click to unfold / fold this category';h4.onclick=()=>tg.classList.toggle('shut');const row=h('div','row');
- G.g.forEach(t=>{const b=h('button','tb'+(t.cls?' '+t.cls:''));b.type='button';b.innerHTML=t.icon;b.title=t.tip;b.setAttribute('aria-label',t.tip);if(t.bg)b.style.background=t.bg;
+ G.g.forEach(t=>{const b=h('button','tb'+(t.cls?' '+t.cls:''));b.type='button';b.innerHTML=t.icon;b.title=t.tip+' — '+t.hint;b.setAttribute('aria-label',t.tip);if(t.bg)b.style.background=t.bg;
   b.onmouseenter=b.onfocus=()=>setHint(t);b.onmouseleave=b.onblur=()=>setHint(null);
   if(t.drag){b.onpointerdown=e=>{beep('click');dragStart(e,t.drag,t.ghost,t.gbg,el=>{m.scene.drop(t.drag,el);refreshTools()},()=>{t.on();refreshTools()})}}
   else if(t.pop){b.onclick=()=>{tilePop(b,t.pop);beep('click')}}
@@ -9300,7 +9394,7 @@ MODES.forEach(m=>{const mp=h('div','mp');mp.dataset.k=m.k;mp.style.setProperty('
  mp.innerHTML='<div class="mp-head"><div class="mp-ic">'+m.icon+'</div><div class="mp-t"><b>'+m.title+'</b><i>'+m.sub+'</i></div><button class="mp-shrink" type="button" title="Collapse" aria-label="Collapse">'+IC.shr+'</button></div><div class="mp-body"></div>'+(m.k==='adv'?'<div class="mp-sl"></div>':'');
  mp.onclick=e=>{if(!mp.classList.contains('open')){openMode(m.k);beep('select')}};
  $('.mp-shrink',mp).onclick=e=>{e.stopPropagation();collapse();beep('deselect')};modesEl.appendChild(mp)});
-const foot=$('#fn-foot',lab);const hb=h('button','tb','');hb.type='button';hb.innerHTML=IC.home;hb.title='Home';hb.setAttribute('aria-label','Home');hb.onclick=home;hb.onmouseenter=()=>setHint({tip:'Home',hint:'Go back to the menu of laboratories.'});hb.onmouseleave=()=>setHint(null);foot.appendChild(hb);
+const foot=$('#fn-foot',lab);const hb=h('button','tb','');hb.type='button';hb.innerHTML=IC.home;hb.title='Home';hb.setAttribute('aria-label','Home');hb.onclick=home;hb.title='Home — go back to the menu of laboratories.';foot.appendChild(hb);
 
 function openMode(k){closePop();const m=MODES.find(x=>x.k===k);cur=k;lab.dataset.mode=k;lab.style.setProperty('--fa',m.ac);lab.classList.add('opened');
  $$('.mp',lab).forEach(mp=>{const on=mp.dataset.k===k;mp.classList.toggle('open',on);mp.classList.toggle('gone',!on)});
@@ -9314,7 +9408,8 @@ window.addEventListener('keydown',e=>{if(lab.classList.contains('fn-gone'))retur
 say('hub','> FUNCTION LAB online','m');say('hub','> choose a mode in the panel on the right','');setHint(null);
 
 window.FnLab={open(cb){exitCb=cb||null;lab.classList.remove('fn-gone');void lab.offsetWidth;lab.classList.remove('fn-off');if(cur)openMode(cur);else collapse();setTimeout(()=>{advS.show(cur==='adv')},60)},
- close(){closePop();lab.classList.add('fn-off');beep('home');setTimeout(()=>lab.classList.add('fn-gone'),460);const cb=exitCb;exitCb=null;cb&&cb()},_S:{int:intS,bas:basS,adv:advS}};
+ _api:{fmt,nExpr,nApply,nLabel,compileExpr,evalAst,astVars,prettyHTML,NOPS,FOPS,FNAME,FORDER,describeFig,newFig,FIG,openMode:k=>openMode(k),collapse:()=>collapse(),PNAMES,FUNCS,esc,ic:IC},
+close(){closePop();lab.classList.add('fn-off');beep('home');setTimeout(()=>lab.classList.add('fn-gone'),460);const cb=exitCb;exitCb=null;cb&&cb()},_S:{int:intS,bas:basS,adv:advS}};
 })();
 </script>
 <style>
@@ -12497,6 +12592,40 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){clearSpot();pan.cla
 </script>
 
 
+<style id="fn-tut-css">
+/* ===== Functions tutorial v2 · orange theme + new pieces ===== */
+.fn-hero{background:radial-gradient(circle at 86% 18%,rgba(255,255,255,.26),transparent 42%),linear-gradient(135deg,#9a3412,#ea580c 48%,#f59e0b 88%)!important;position:relative;overflow:hidden}
+.fn-hero::after{content:'⚙';position:absolute;right:16px;top:2px;font-size:5.8rem;opacity:.2;animation:fnspin 16s linear infinite}
+.fn-hero::before{content:'⚙';position:absolute;right:92px;top:58px;font-size:2.6rem;opacity:.16;animation:fnspin 9s linear infinite reverse}
+@keyframes fnspin{to{transform:rotate(360deg)}}
+.fn-new{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fn-new-i{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;background:linear-gradient(160deg,#fff7ed,#ffedd5);border:1.5px solid #fed7aa;transition:transform .2s,box-shadow .2s}
+.fn-new-i:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(234,88,12,.2)}.fn-new-i span{font-size:1.7rem}.fn-new-i b{color:#9a3412}.fn-new-i small{color:#6b7280;line-height:1.3}
+.fn-box.fmach{background:linear-gradient(145deg,#ea580c,#9a3412)!important}.fn-box.outb{background:linear-gradient(145deg,#fbbf24,#f59e0b)!important;color:#431407}
+table.gt th{background:#ea580c!important}table.gt td{background:#ffedd5!important}
+.fn-pairs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.fn-pair{padding:8px 14px;border-radius:12px;background:#ffedd5;border:1.5px solid #fdba74;font:800 1rem ui-monospace,monospace;color:#7c2d12}
+.hs.fnm-pan{background:linear-gradient(160deg,#2b1408,#431407)!important;color:#fff;border:1.5px solid #ea580c!important}.fnm-tools small{color:#fdba74!important}
+.hs.fnm-bot{background:linear-gradient(145deg,#fb923c,#ea580c)!important;border:2px solid #fff!important;border-radius:16px;box-shadow:0 6px 14px rgba(234,88,12,.4)}
+.hs.fnm-mach .fnm-m{background:linear-gradient(180deg,#ea580c,#9a3412)}
+.hs.fnm-scr{border-color:#9a3412!important}
+.fbm{position:relative;height:150px;border-radius:16px;overflow:hidden;border:2px solid #fed7aa;background:linear-gradient(#fffaf3,#ffedd5);margin:10px 0}
+.fbm-side{position:absolute;right:0;top:0;bottom:0;width:32%;background:linear-gradient(180deg,#1f1008,#3a1a09);border-left:2px solid #ea580c;transition:opacity .3s}
+.fbm-side i{display:block;margin:12px;height:14px;border-radius:7px;background:rgba(251,146,60,.5)}.fbm-side i:nth-child(2){width:70%}.fbm-side i:nth-child(3){width:50%}
+.fbm-adv .fbm-side{opacity:1}
+.fbm-bot{position:absolute;font-size:2.1rem;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transition:all .55s cubic-bezier(.3,1.3,.5,1)}
+.fbm-bot.side{right:3.5%;bottom:6px}.fbm-bot.work{right:calc(100% - 14% );bottom:6px;left:3%;right:auto}
+.fbm-cap{position:absolute;left:38%;top:12px;font:800 .72rem Inter,system-ui,sans-serif;color:#9a3412}
+.fn-hero b,.fn-hero strong{color:#fff7ed!important}.fn-hero .lead{color:#ffedd5!important}.fn-hero .kick{color:#fde68a!important}
+#sub-view.fn-th .lg-sign{background:linear-gradient(145deg,#fb923c,#c2410c)!important;box-shadow:0 4px 0 #7c2d12!important;color:#fff}
+#sub-view.fn-th .tour-b.on{border-color:#ea580c!important;background:#fff7ed!important}
+#sub-view.fn-th .chip.is-sel,#sub-view.fn-th .chip:hover{border-color:#ea580c!important;background:#ffedd5!important}
+#sub-view.fn-th .btn:not(.alt){background:linear-gradient(135deg,#f59e0b,#ea580c)!important;color:#fff!important}
+#sub-view.fn-th input[type=range]{accent-color:#ea580c}
+#sub-view.fn-th .tc-callout.ok{border-color:#fdba74!important;background:#fff7ed!important}
+</style>
+<script id="fn-th-js">
+(()=>{const sv=document.getElementById('sub-view');if(!sv)return;const upd=()=>{const t=(sv.querySelector('header')||sv).textContent.slice(0,240);sv.classList.toggle('fn-th',/FUNCTIONS\s*·/i.test(t))};new MutationObserver(upd).observe(sv,{childList:true,subtree:true,characterData:true});upd()})();
+</script>
 <style id="eq-tut-css">
 /* ===== Equations tutorial v3 ===== */
 .eq-hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.22),transparent 40%),linear-gradient(135deg,#4c1d95,#7c3aed 45%,#c026d3 80%,#be185d)!important;position:relative;overflow:hidden}
@@ -12519,6 +12648,556 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){clearSpot();pan.cla
 .eqm-beam,.eqm-post{background:linear-gradient(#fde68a,#b45309)!important}
 .eqm-pan{background:linear-gradient(#fde68a,#b45309)!important}
 </style>
+<style id="fb-css">
+
+
+#fb>*{pointer-events:auto}
+#fb-btn{position:absolute;left:14px;bottom:8px;width:84px;height:104px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(2,6,23,.4))}
+#fb-btn svg{width:100%;height:100%;overflow:visible}
+#fb-btn .rb{animation:fb-float 3s ease-in-out infinite;transform-origin:50% 90%}
+#fb-btn .eye{transform-box:fill-box;transform-origin:center;animation:fb-blink 4.2s infinite}
+#fb-btn .arm{transform-box:fill-box;transform-origin:50% 8%}
+#fb-btn .hop{transform-box:fill-box;transform-origin:50% 50%;animation:fb-bal 3.6s ease-in-out infinite}
+#fb-btn .zz,#fb-btn .qm{display:none}
+@keyframes fb-float{50%{transform:translateY(-5px)}}
+@keyframes fb-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes fb-bal{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes fb-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-150deg)}50%{transform:rotate(-110deg)}75%{transform:rotate(-150deg)}}
+@keyframes fb-jump{0%,100%{transform:translateY(0)}30%{transform:translateY(-22px) rotate(-4deg)}60%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes fb-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes fb-tilt{50%{transform:rotate(-9deg)}}
+@keyframes fb-talk{50%{transform:scaleY(.35)}}
+@keyframes fb-up{to{transform:rotate(-170deg)}}
+@keyframes fb-cheer{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-28px) rotate(360deg)}100%{transform:translateY(0) rotate(360deg)}}
+@keyframes fb-qm{50%{transform:translateY(-5px);opacity:.55}}
+#fb-btn.st-wave .arm.r{animation:fb-wave 1.1s 2}
+#fb-btn.st-happy .rb{animation:fb-jump .7s 3}#fb-btn.st-happy .arm{animation:fb-up .3s forwards}#fb-btn.st-happy .eye{animation:none;transform:scaleY(.45)}
+#fb-btn.st-cheer .rb{animation:fb-cheer .9s 2}#fb-btn.st-cheer .arm{animation:fb-up .3s forwards}#fb-btn.st-cheer .eye{animation:none;transform:scaleY(.45)}
+#fb-btn.st-oops .rb{animation:fb-shake .5s 2}#fb-btn.st-oops .eye{fill:#fb7185}
+#fb-btn.st-think .rb{animation:fb-tilt 1.2s 3}
+#fb-btn.st-talk .mouth{animation:fb-talk .25s infinite;transform-box:fill-box;transform-origin:center}
+#fb-btn.st-sleep .eye{animation:none;transform:scaleY(.12)}#fb-btn.st-sleep .zz{display:block}
+#fb-btn.st-idk .qm{display:block;animation:fb-qm .9s infinite}
+#fb-bubble{position:absolute;left:104px;bottom:60px;width:max-content;min-width:200px;max-width:300px;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#0f172a;color:#e2e8f0;border:1px solid var(--f2);font:600 .8rem/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 26px rgba(2,6,23,.45);animation:fb-pop .3s both}
+#fb-bubble b{color:var(--f2)}#fb-bubble.fb-off,#fb-panel.fb-off{display:none}
+@keyframes fb-pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
+#fb-panel{position:absolute;left:14px;bottom:122px;width:340px;max-height:min(460px,calc(100vh - 220px));display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(170deg,#1c0d05,#32160a);border:1px solid var(--f2);box-shadow:0 24px 60px rgba(2,6,23,.6);color:#e2e8f0;font:500 .82rem/1.45 Inter,system-ui,sans-serif}
+#fb-panel header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:color-mix(in srgb,var(--f1) 35%,transparent);font-weight:900;color:#fff}
+#fb-panel header small{display:block;color:var(--f2);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase}
+#fb-panel header button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}
+#fb-log{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:110px}
+#fb-log div{padding:8px 11px;border-radius:12px;max-width:92%}
+#fb-log .bot{background:rgba(255,255,255,.08);align-self:flex-start}#fb-log .me{background:var(--f1);color:#fff;align-self:flex-end}
+#fb-log b{color:var(--f2)}#fb-log .me b{color:#fff}
+#fb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}
+#fb-chips button{padding:4px 10px;border-radius:999px;border:1px solid var(--f2);background:rgba(255,255,255,.08);color:#e0f2fe;font-weight:700;font-size:.72rem;cursor:pointer}
+#fb-chips button:hover{background:rgba(255,255,255,.22)}
+#fb-form{display:flex;gap:6px;padding:8px 10px 10px}
+#fb-in{flex:1;min-width:0;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;outline:0}
+#fb-form button{padding:0 14px;border-radius:12px;border:0;background:var(--f2);color:#06222b;font-weight:900;cursor:pointer}
+.fb-conf{position:fixed;z-index:99990;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:fb-conf 1.2s ease-out forwards}
+@keyframes fb-conf{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#fb-btn *{animation:none!important}}
+@media(max-width:700px){#fb-panel{width:calc(100vw - 28px)}#fb-bubble{max-width:200px}}
+
+/* ===== Equabot v2: Algebot-style mechanics with its own look ===== */
+#fb-bubble{width:max-content;min-width:210px;max-width:min(320px,calc(100vw - 140px));box-sizing:border-box}
+#fb-bubble .fb-q{pointer-events:auto}
+#fb-panel{z-index:2;max-height:calc(100vh - 235px)}
+#fb-panel header,#fb-chips,#fb-form{flex:none}#fb-log{min-height:0}
+#fb-hd{display:flex;gap:6px;align-items:center}#fb-hd svg{width:16px;height:16px;display:block;margin:auto}
+#fb-grip{flex:none;height:14px;cursor:ns-resize;display:grid;place-items:center;touch-action:none;background:color-mix(in srgb,var(--f2) 12%,transparent)}
+#fb-grip i{width:44px;height:4px;border-radius:3px;background:rgba(255,255,255,.4)}
+#fb-bulb{transition:background .3s,color .3s}
+#fb-bulb.on{background:#fde047!important;color:#713f12!important;box-shadow:0 0 14px #fde047,0 0 30px rgba(253,224,71,.6);animation:fb-bon .9s ease-out}
+#fb-bulb.off{animation:fb-boff .5s}
+@keyframes fb-bon{0%{filter:brightness(.3)}35%{filter:brightness(1.8)}60%{filter:brightness(.7)}100%{filter:none}}
+@keyframes fb-boff{0%{box-shadow:0 0 20px #fde047;filter:brightness(1.5)}100%{box-shadow:none;filter:none}}
+#fb-chips{flex-wrap:nowrap;overflow:hidden;max-height:0;opacity:0;padding:0 10px;transform:scaleX(.15);transform-origin:right center;transition:transform .4s cubic-bezier(.2,.9,.2,1),opacity .3s,max-height .3s,padding .3s;scrollbar-width:none;cursor:grab;touch-action:pan-x;user-select:none}
+#fb-chips.open{max-height:60px;opacity:1;padding:8px 10px;transform:none;overflow-x:auto;overflow-y:hidden}
+#fb-chips::-webkit-scrollbar{display:none}#fb-chips.drag{cursor:grabbing}
+#fb-chips button{white-space:nowrap;flex:none}
+#fb-btn.lit .hop{animation:none;filter:drop-shadow(0 0 7px #fde047)}
+#fb-log .typing{display:flex;gap:5px;padding:11px 14px}
+#fb-log .typing i{width:7px;height:7px;border-radius:50%;background:var(--f2);animation:fb-dot 1s infinite}
+#fb-log .typing i:nth-child(2){animation-delay:.18s}#fb-log .typing i:nth-child(3){animation-delay:.36s}
+@keyframes fb-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+#fb-log i{font-family:'Times New Roman',serif}
+.fb-q{display:inline-block;margin:6px 4px 0 0;padding:4px 10px;border-radius:999px;border:1px solid var(--f2);background:rgba(255,255,255,.1);color:#e0f2fe;font-weight:800;font-size:.72rem;cursor:pointer;font-family:inherit}.fb-q:hover{background:rgba(255,255,255,.28)}
+.fb-ins{margin:6px 0 2px;padding:6px 12px;border-radius:12px;border:1px solid #fbbf24;background:rgba(251,191,36,.15);color:#fde68a;font-weight:800;cursor:pointer;font-size:.76rem}.fb-ins:hover{background:rgba(251,191,36,.32)}
+#fb-btn.morph-out{animation:fb-mout .6s forwards}#fb-btn.morph-in{animation:fb-min .7s}
+@keyframes fb-mout{to{transform:scale(.1) rotate(360deg);opacity:0}}@keyframes fb-min{from{transform:scale(.1) rotate(-360deg);opacity:0}}
+#fb-btn.fb-off,#fb-tiles.fb-off{display:none!important}
+#fb-tiles{position:absolute;left:14px;bottom:14px;display:flex;gap:10px}
+.fb-t2{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--f2),var(--f1));border:3px solid #fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.2),0 8px 16px rgba(0,0,0,.35);color:#fff;font:900 1.7rem ui-monospace,monospace;text-shadow:0 1px 3px rgba(0,0,0,.5);cursor:pointer;user-select:none;animation:fb-tin .6s both}
+.fb-t2:nth-child(2){animation-delay:.12s}.fb-t2:hover{filter:brightness(1.12)}.fb-t2.out{animation:fb-tout .5s forwards}
+@keyframes fb-tin{from{transform:scale(0) rotate(-270deg);opacity:0}60%{transform:scale(1.2) rotate(15deg)}}@keyframes fb-tout{to{transform:scale(0) rotate(270deg);opacity:0}}
+.fb-fx{position:fixed;z-index:29600;pointer-events:none;opacity:0;animation:fb-fx 1.6s ease-out forwards}
+@keyframes fb-fx{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(20deg)}}
+.fb-spot{position:fixed;z-index:29500;border:3px solid var(--c,#fbbf24);border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(2,6,23,.42),0 0 28px 6px var(--c,#fbbf24);animation:fb-sin .35s ease both,fb-spulse 1s .35s infinite}
+@keyframes fb-sin{from{opacity:0;transform:scale(1.15)}}@keyframes fb-spulse{50%{box-shadow:0 0 0 9999px rgba(2,6,23,.42),0 0 44px 14px var(--c,#fbbf24)}}
+.fb-spot-tag{position:fixed;z-index:29501;pointer-events:none;background:var(--c,#fbbf24);color:#111827;font:800 .78rem Inter,system-ui,sans-serif;padding:5px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:fb-pop .3s both;white-space:nowrap}
+@keyframes fb-sweep{to{transform:translateX(130%) rotate(8deg);opacity:0}}
+.eqt.fb-hl{outline:3px solid #fbbf24;outline-offset:4px;border-radius:14px;animation:fb-hlp .9s infinite}@keyframes fb-hlp{50%{outline-color:#f97316;outline-offset:7px}}
+#fb-btn.st-thanks .rb{animation:fb-bow 1.4s 1}@keyframes fb-bow{0%,100%{transform:rotate(0) translateY(0)}35%,65%{transform:rotate(14deg) translateY(6px)}}
+#fb-btn.st-thanks .arm.l{animation:fb-hug 1.4s 1}#fb-btn.st-thanks .arm.r{animation:fb-hug2 1.4s 1}
+@keyframes fb-hug{40%,60%{transform:rotate(-50deg)}}@keyframes fb-hug2{40%,60%{transform:rotate(50deg)}}
+#fb-btn.st-thanks .eye{fill:#f472b6;animation:none;transform:scaleY(.5)}
+#fb-btn.st-bye .arm.r{animation:fb-wave .55s 6}#fb-btn.st-bye .rb{animation:fb-sway 1s 3}@keyframes fb-sway{50%{transform:rotate(5deg)}}
+#fb-btn.st-create .rb{animation:fb-gear 1s 3}@keyframes fb-gear{0%,100%{transform:scale(1)}25%{transform:scale(1.07) rotate(-3deg)}75%{transform:scale(.97) rotate(3deg)}}
+#fb-btn.st-create .hop{animation:fb-bal .3s infinite}#fb-btn.st-create .arm.r{animation:fb-up .4s forwards}
+#fb-btn.st-teach .arm.l{animation:fb-shl .7s 3}#fb-btn.st-teach .rb{animation:fb-tilt 1.4s 2}
+@keyframes fb-shl{50%{transform:rotate(-40deg)}}@keyframes fb-shr{50%{transform:rotate(40deg)}}
+#fb-btn.st-point .arm.l{animation:fb-point .6s forwards}@keyframes fb-point{to{transform:rotate(105deg)}}
+#fb-btn.st-point .rb{animation:fb-lean 1s infinite alternate}@keyframes fb-lean{to{transform:rotate(-6deg)}}
+#fb-btn.st-sweep .arm.r{animation:fb-swarm .3s 8 alternate}@keyframes fb-swarm{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}#fb-btn.st-sweep .rb{animation:fb-sway .5s 4}
+#fb-btn.st-laugh .rb{animation:fb-laugh .25s 8}@keyframes fb-laugh{50%{transform:translateY(-6px) rotate(3deg)}}#fb-btn.st-laugh .eye{animation:none;transform:scaleY(.3)}
+#fb-btn.st-heart .rb{animation:fb-float 1s 2}#fb-btn.st-heart .eye{fill:#f472b6}
+#fb-btn.st-dance .rb{animation:fb-dance .45s 10 alternate}@keyframes fb-dance{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-10px)}}
+#fb-btn.st-dance .arm.l,#fb-btn.st-dance .arm.r{animation:fb-up .3s forwards}
+#fb-btn.st-wow .rb{animation:fb-wow .5s 2}@keyframes fb-wow{50%{transform:scale(1.12) translateY(-8px)}}#fb-btn.st-wow .eye{transform:scale(1.35);animation:none}
+#fb-btn.st-wake .rb{animation:fb-wake .9s}@keyframes fb-wake{0%{transform:scaleY(.9) rotate(-6deg)}40%{transform:scaleY(1.12) translateY(-12px)}100%{transform:none}}
+#fb-btn.asleep .eye{animation:none;transform:scaleY(.1)}
+#fb-btn.asleep .rb{animation:fb-snooze 3.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes fb-snooze{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-5deg) scale(1.02,.98)}}
+#fb-btn.asleep .hop{animation:none;opacity:.35}
+#fb-btn.asleep .zz{display:block!important;animation:fb-zz 2.6s ease-in-out infinite}@keyframes fb-zz{0%{transform:translate(0,6px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-16px);opacity:0}}
+#fb-btn.st-idk .rb{animation:fb-idkr 1.1s 2}@keyframes fb-idkr{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+#fb-btn.st-idk .arm.l{animation:fb-shl .55s 4}#fb-btn.st-idk .arm.r{animation:fb-shr .55s 4}
+@media(prefers-reduced-motion:reduce){#fb-btn *,.fb-spot{animation:none!important}}
+
+
+#fb{position:absolute;inset:0;z-index:200;pointer-events:none;--f1:#ea580c;--f2:#fbbf24}
+#fb>*{pointer-events:auto}
+#fb-btn{position:absolute;left:auto;right:14px;bottom:10px}
+#fb-bubble{left:auto;right:112px;bottom:58px;border-radius:16px 16px 4px 16px;border-color:var(--f2)}
+#fb-panel{left:auto;right:338px;bottom:14px;width:350px;max-height:calc(100vh - 40px);border-color:var(--f2)}
+#fb-tiles{left:auto;right:14px;bottom:14px}
+#fn-lab:not([data-mode=adv]) #fn-side{padding-bottom:122px}
+#fn-lab[data-mode=adv] #fb-btn{right:auto;left:14px}
+#fn-lab[data-mode=adv] #fb-bubble{right:auto;left:112px;border-radius:16px 16px 16px 4px}
+#fn-lab[data-mode=adv] #fb-panel{right:auto;left:14px;bottom:122px;max-height:calc(100vh - 150px)}
+#fn-lab[data-mode=adv] #fb-tiles{right:auto;left:14px}
+#fb-log .me{background:linear-gradient(135deg,#ea580c,#c2410c)}
+#fb-panel header{background:linear-gradient(135deg,rgba(234,88,12,.55),rgba(245,158,11,.3))}
+#fb-form button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#431407}
+#fb-bubble{background:#1c0d05;color:#ffedd5}
+#fb-bubble b,#fb-log b{color:#fcd34d}
+.fb-t2{background:linear-gradient(180deg,#fbbf24,#ea580c)!important;font-size:1.15rem!important}
+.fb-hl{outline:3px solid #fbbf24;outline-offset:3px;border-radius:12px;animation:fb-hlp .9s infinite}@keyframes fb-hlp{50%{outline-color:#fff;outline-offset:6px}}
+#fb-btn .drop{animation:fb-drop 2.2s ease-in infinite;transform-box:fill-box}
+@keyframes fb-drop{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}75%{transform:translateY(16px) scale(.6);opacity:1}100%{opacity:0}}
+#fb-btn.st-create .hop,#fb-btn.lit .hop{filter:drop-shadow(0 0 7px #fde047)}
+@media(max-width:900px){#fb-panel{right:276px;width:min(350px,calc(100vw - 300px))}}
+</style>
+<script id="funcbot">
+(function(){try{
+const LAB=document.getElementById('fn-lab');if(!LAB||!window.FnLab)return;
+const FL=window.FnLab,ST=()=>FL._S,A=()=>FL._api;
+const old=document.getElementById('fb');if(old)old.remove();
+const wrap=document.createElement('div');wrap.id='fb';
+wrap.innerHTML=`<div id="fb-bubble" class="fb-off" role="status" aria-live="polite"></div>
+<section id="fb-panel" class="fb-off" aria-label="Funcbot tutor"><div id="fb-grip" title="Hold and drag to resize the chat (double-click to enlarge or restore)"><i></i></div>
+<header><div><small>Offline tutor · functions</small>Funcbot</div><div id="fb-hd"><button type="button" id="fb-switch" aria-label="Switch Funcbot off (fold into two tiles)" title="Switch off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="8" cy="12" r="2.5" fill="currentColor"/></svg></button><button type="button" id="fb-clear" aria-label="Clear chat" title="Clear chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button><button type="button" id="fb-bulb" aria-label="Quick options" title="Quick options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button><button type="button" id="fb-x" aria-label="Close">✕</button></div></header>
+<div id="fb-chips"><button data-q="hint">💡 Hint</button><button data-q="check">✅ Check my work</button><button data-q="explain">📋 Explain the machine</button><button data-q="mode">🧭 This mode</button><button data-q="tour">🔎 What can I do?</button><button data-q="newex">🎲 New exercise</button><button data-q="guide">🧑‍🏫 Guide me</button><button data-q="analytic">🧮 Written form</button><button data-q="next">➡ Next step</button><button data-q="why">🔍 Why am I stuck?</button><button data-q="where">📍 Where is…?</button><button data-q="rules">📐 Function rules</button><button data-q="play">🎮 Quiz me</button><button data-q="joke">😄 Joke</button><button data-q="fact">🧠 Fun fact</button><button data-q="clear">🧹 Clear chat</button></div>
+<div id="fb-log"></div>
+<form id="fb-form" autocomplete="off"><input id="fb-in" placeholder="Ask me, or try: evaluate 3x+1 at x=4" maxlength="160"><button>Send</button></form></section>
+<div id="fb-tiles" class="fb-off"><div class="fb-t2" title="Double-click to bring Funcbot back">f</div><div class="fb-t2" title="Double-click to bring Funcbot back">(x)</div></div>
+<button id="fb-btn" type="button" aria-label="Open Funcbot, your functions tutor" title="Funcbot · your tutor"><svg viewBox="0 0 84 104"><g class="rb">
+<g class="hop"><path d="M18 3h48l-11 15H29z" fill="#fb923c" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/><circle class="drop" cx="42" cy="9" r="3.4" fill="#fde68a"/><rect x="37" y="16" width="10" height="8" fill="#c2410c"/></g>
+<g class="arm l"><rect x="4" y="62" width="9" height="26" rx="4.5" fill="#92400e"/></g><g class="arm r"><rect x="71" y="62" width="9" height="26" rx="4.5" fill="#92400e"/></g>
+<rect x="14" y="24" width="56" height="42" rx="13" fill="#ffedd5" style="stroke:var(--f1)" stroke-width="3"/><rect x="20" y="30" width="44" height="26" rx="9" fill="#431407"/>
+<circle class="eye" cx="33" cy="43" r="5" style="fill:var(--f2)"/><circle class="eye" cx="51" cy="43" r="5" style="fill:var(--f2)"/><rect class="mouth" x="36" y="50" width="12" height="3.5" rx="1.7" style="fill:var(--f2)"/>
+<rect x="22" y="68" width="40" height="28" rx="10" style="fill:var(--f1)" stroke="#ffedd5" stroke-width="2"/><text x="42" y="88" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="16" fill="#fff">f(x)</text>
+<rect x="28" y="96" width="10" height="7" rx="3" fill="#92400e"/><rect x="46" y="96" width="10" height="7" rx="3" fill="#92400e"/>
+<text class="qm" x="30" y="-4" font-size="26" fill="#fbbf24" font-weight="900">?</text><text class="zz" x="62" y="14" font-size="14" fill="#fde68a" font-weight="900">z z</text></g></svg></button>`;
+LAB.appendChild(wrap);
+const $=s=>wrap.querySelector(s),btn=$('#fb-btn'),pan=$('#fb-panel'),bub=$('#fb-bubble'),log=$('#fb-log'),inp=$('#fb-in'),chips=$('#fb-chips'),tiles=$('#fb-tiles'),grip=$('#fb-grip'),bulb=$('#fb-bulb');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sfx=n=>{try{uiSound(n)}catch(e){}};let stT,bT,lastIdk=-1;
+function st(s,ms=2600){btn.className=btn.className.replace(/\bst-\w+/g,'').trim()+' st-'+s;clearTimeout(stT);stT=setTimeout(()=>{btn.className=btn.className.replace(/\bst-\w+/g,'').trim()},ms)}
+let D=0,mini=false,goal=null,asleep=false,uname='',solvedN=0,quiz=null,quizN=0,lastAdv=0,topic=null,rm=null,lastAsk=Date.now(),spotT=0,spotEls=[];
+let cur=null,gs=null,pend=null,pendT=0,lastSpec=null,offerKind=null,anS=null,anKind=null,inMulti=false,multiI=0;
+try{uname=localStorage.getItem('equabot-name')||''}catch(_){}
+const pick=a=>{let i;do{i=Math.floor(Math.random()*a.length)}while(i===lastIdk&&a.length>1);lastIdk=i;return a[i]},pick2=a=>a[Math.floor(Math.random()*a.length)];
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),nz=(a,b)=>{let v;do{v=RI(a,b)}while(!v);return v};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const NM=()=>uname?', '+uname:'';
+const active=()=>!LAB.classList.contains('fn-gone')&&!LAB.classList.contains('fn-off');
+const popQ=(label,say_)=>`<button class="fb-q" type="button" data-say="${say_||label}">${label}</button>`;
+const D2=s=>String(s).replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/-/g,'−');
+function typeInto(el){const w=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())w.push([n,n.nodeValue]);w.forEach(a=>a[0].nodeValue='');let i=0,j=0;(function tick(){if(!el.isConnected||i>=w.length)return;const f=w[i][1];j=Math.min(f.length,j+2);w[i][0].nodeValue=f.slice(0,j);log.scrollTop=log.scrollHeight;if(j>=f.length){i++;j=0}setTimeout(tick,24)})()}
+function say(h,s,o={}){if(mini)return;if(asleep&&!o.quiet)wake();lastAsk=o.quiet?lastAsk:lastAsk;const dl=D,pnl=!pan.classList.contains('fb-off');D=0;
+ const fin=()=>{const d=document.createElement('div');d.className='bot';d.innerHTML=h;log.appendChild(d);while(log.children.length>60)log.firstChild.remove();if(pnl)typeInto(d);log.scrollTop=log.scrollHeight;
+  if(s){st(s);if(s==='happy'||s==='cheer')sfx('correct');if(s==='oops')sfx('wrong')}if(o.fx)fx(o.fx,o.n||7);
+  if(!pnl&&!o.quiet){bub.innerHTML=h;bub.classList.remove('fb-off');bub.style.animation='none';void bub.offsetWidth;bub.style.animation='';clearTimeout(bT);bT=setTimeout(()=>bub.classList.add('fb-off'),o.ms||6500)}};
+ if(pnl&&dl){const t=document.createElement('div');t.className='bot typing';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);log.scrollTop=log.scrollHeight;st('think',dl+150);setTimeout(()=>{t.remove();fin()},dl)}else fin()}
+const me=t=>{const d=document.createElement('div');d.className='me';d.textContent=t;log.appendChild(d)};
+function fx(list,n=8,dx=120){if(mini)return;const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+22;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='fb-fx';e.textContent=list[i%list.length];e.style.cssText=`left:${cx+(Math.random()-.5)*60}px;top:${cy}px;--dx:${(Math.random()-.5)*dx*2}px;--dy:${-80-Math.random()*120}px;animation-delay:${i*70}ms;font-size:${16+Math.random()*12}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}}
+function confetti(){const r=btn.getBoundingClientRect(),cols=['#fbbf24','#34d399','#60a5fa','#f472b6','#a78bfa'];for(let i=0;i<22;i++){const c=document.createElement('i');c.className='fb-conf';const a=Math.random()*Math.PI*2,d=60+Math.random()*120;c.style.cssText=`left:${r.left+42}px;top:${r.top+30}px;background:${cols[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-70}px`;document.body.appendChild(c);setTimeout(()=>c.remove(),1300)}}
+const party=()=>{st('cheer',2200);sfx('exercise');confetti()};
+const WIN=['You did exactly what I suggested. Fantastic! 🎉','Yes! That is the move I had in mind. Great job! ⭐','Perfect! You followed the idea and it worked. Keep going! 🚀','Bravo! You nailed it. I am proud of you! 🤖💙'];
+const G=g=>{goal=g;goalT=Date.now()};let goalT=0;
+function achieved(g){if(!mini&&goal&&goal===g&&Date.now()-goalT<180000){goal=null;party();say(pick2(WIN),null,{ms:5000});return true}return false}
+/* ---------- sleep / wake ---------- */
+const WK=['Oh! I dozed off for a moment. 😴 I am awake now!','Yawn… I am back! What do you need?','Beep! Rebooting… ready to help! ☕','You woke me up! No problem, I love helping. 😄'];
+function wake(){if(!asleep)return false;asleep=false;btn.classList.remove('asleep');st('wake',1200);fx(['❗','✨','💡'],6,70);sfx('open');return true}
+function sleepTick(a){if(!a||mini||asleep)return;if(Date.now()-lastAsk>30000){asleep=true;clearTimeout(bT);bub.classList.add('fb-off');btn.classList.add('asleep');fx(['💤'],3,30)}}
+/* ---------- spotlight ---------- */
+const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'};
+function clearSpot(){spotEls.forEach(e=>e.remove());spotEls=[];clearTimeout(spotT);btn.classList.remove('st-point')}
+function spot(els,label,col){els=[].concat(els).filter(vis);if(!els.length)return false;clearSpot();let L=1e9,T=1e9,R=-1,B=-1;
+ els.forEach(e=>{const r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)});
+ const pad=7,s=document.createElement('div');s.className='fb-spot';s.style.cssText=`--c:${col};left:${L-pad}px;top:${T-pad}px;width:${R-L+pad*2}px;height:${B-T+pad*2}px`;
+ const tg=document.createElement('div'),up=T-pad-38>8;tg.className='fb-spot-tag';tg.textContent=(up?'▼ ':'▲ ')+label;tg.style.cssText=`--c:${col};left:${Math.max(8,Math.min(innerWidth-260,L-pad))}px;top:${up?T-pad-38:Math.min(innerHeight-40,B+pad+8)}px`;
+ document.body.append(s,tg);spotEls=[s,tg];st('point',7000);sfx('open');spotT=setTimeout(clearSpot,7500);return true}
+function hl(els){els.filter(Boolean).forEach(e=>e.classList.add('fb-hl'));setTimeout(()=>els.forEach(e=>e&&e.classList.remove('fb-hl')),4500)}
+/* ---------- reading the laboratory ---------- */
+const MODE=()=>LAB.dataset.mode||null;
+const MN={int:'Intuitive Function',bas:'Basic Function',adv:'Advanced Function'};
+const fm=v=>A().fmt(v),fgs=()=>A().FOPS,FN=()=>A().FNAME;
+const nOf=bl=>{let e='x';return A().nExpr(bl)};
+const fnOf=bl=>x=>{let v=x;for(const b of bl){v=A().nApply(v,b);if(!Number.isFinite(v))return NaN}return v};
+const intI=()=>{const S=ST().int.S;return{S,machine:S.machine,figs:S.lanes.slice(0,S.n).map((f,i)=>f?{i,f}:null).filter(Boolean),procs:S.blocks.filter(Boolean),hidden:S.hidden,runs:S.runs,outs:S.outs.slice(0,S.n)}};
+const basI=()=>{const S=ST().bas.S,bl=S.blocks.filter(Boolean);return{S,machine:S.machine,bl,expr:nOf(bl),ins:S.lanes.slice(0,S.n).map((v,i)=>v?{i,v:v.v}:null).filter(Boolean),outs:S.outs.slice(0,S.n),runs:S.runs,hidden:S.hidden}};
+const advI=()=>{const S=ST().adv.S;return{S,ms:S.machines}};
+const procName=k=>fgs()[k].n;
+function toolBtn(re){const op=LAB.querySelector('.mp.open');if(!op)return null;const b=[...op.querySelectorAll('.tb')].find(x=>re.test(x.getAttribute('aria-label')||x.title||''));if(b){const g=b.closest('.tg');if(g&&g.classList.contains('shut'))g.classList.remove('shut')}return b}
+const vis2=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4};
+function pointTool(re,label,col){const b=toolBtn(re);if(!b)return false;setTimeout(()=>{if(!spot(b,label,col||'#fbbf24'))hl([b])},320);return true}
+/* ---------- numbers ---------- */
+const fr=s=>{const m=String(s).trim().replace(/[−–]/g,'-').match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+))?$/);return m?(+m[1])/(m[2]?+m[2]:1):NaN};
+const num=v=>String(Math.round(v*1e4)/1e4).replace('-','−');
+function evalSrc(src,env){const c=A().compileExpr(src);if(c.err)return{err:c.err};const e={...env};for(const v of c.vars){if(e[v]===undefined&&v!=='x')e[v]=1}const v=A().evalAst(c.ast,e);return{v,c,env:e}}
+function subst(src,env){return src.replace(/asin|acos|atan|sinh|cosh|tanh|sqrt|cbrt|floor|ceil|round|sign|sin|cos|tan|abs|exp|ln|log|pi|[a-z]/g,t=>env[t]!==undefined?'('+fm(env[t])+')':t)}
+/* ---------- hint / check / explain ---------- */
+function hint(){st('think');const m=MODE();
+ if(!m){return say('Pick a mode in the panel on the right: <b>Intuitive</b> (pictures), <b>Basic</b> (numbers) or <b>Advanced</b> (expressions, tables and graphs).')}
+ if(cur&&!cur.done&&cur.hintFn){const t=cur.hintFn();if(t)return say(t)}
+ if(m==='int'){const I=intI();
+  if(!I.machine){G('machine');pointTool(/^Machine/,'Machine');return say('Start by <b>inserting a machine</b>: press the machine icon in the <b>Machine</b> group of the panel.')}
+  if(!I.figs.length){G('fig');pointTool(/^(Rectangle|Ball|Chick|Kite|Notebook|Pencil|Tablet|Worm|Apple|Fish|Star|Rocket)/i,'Figures');return say('The INPUT tray is empty. <b>Click a figure</b> (or drag it onto a section of the INPUT tray).')}
+  if(!I.procs.length){G('proc');pointTool(/^Mirror/i,'Processes');return say('Now teach the machine something: add <b>processes</b> (mirror, rotation, photocopy, shrink, erase or random). Drag one onto a slot of the machine, or click it. The machine takes up to <b>3</b>.')}
+  if(!I.runs){G('run');spot(LAB.querySelector('.m-lever'),'Pull the lever','#fbbf24');return say('Everything is ready: <b>pull the lever</b> (click it) and watch the figure travel through the machine.')}
+  return say(I.hidden?'The processes are hidden. Feed the machine with different figures and <b>guess the rules</b> from what comes out. Use the eye button on the machine to reveal them.':'Try changing the order of the processes: <b>mirror then rotate</b> is not always the same as <b>rotate then mirror</b>. Run it again to compare!')}
+ if(m==='bas'){const I=basI();
+  if(!I.machine){G('machine');pointTool(/^Machine/,'Machine');return say('Start by <b>inserting a machine</b> (Machine group of the panel).')}
+  if(!I.bl.length){G('op');pointTool(/^Add/,'Operations','#fbbf24');return say('Add <b>operations</b> to build the rule: click one (or drag it onto a slot). The machine accepts up to <b>3</b>. Click a block later to change its number.')}
+  if(!I.ins.length){G('input');spot(LAB.querySelector('.tray.in'),'Type a number here','#fbbf24');return say('Type a <b>number in the INPUT tray</b> (or use the dice for random numbers).')}
+  if(!I.runs){G('run');spot(LAB.querySelector('.m-lever'),'Pull the lever','#fbbf24');return say(`Your rule is <b>f(x) = ${I.expr}</b>. <b>Pull the lever</b> to see f(${fm(I.ins[0].v)}).`)}
+  return say('Try a <b>second input</b> with the "2" or "3" in the Inputs group, or click a block to change its value. Careful: no division by 0 and no even root of a negative number!')}
+ const I=advI();
+ if(!I.ms.length){G('machine');pointTool(/^Machine with one input/i,'Machine','#fbbf24');return say('Insert a <b>machine</b>: one input (x) or two inputs (x and y). Then click its blue screen to type a function.')}
+ if(!I.ms.some(x=>x.ins.some(v=>v!=null))){G('tile');pointTool(/^Tile 0/i,'Tiles','#fbbf24');return say('Create a <b>tile</b> (Tiles group) and <b>drag it onto the input arrow</b> of the machine. Then pull the lever.')}
+ if(!I.S.plane){G('plane');pointTool(/^Cartesian plane/i,'Plane','#fbbf24');return say('Open the <b>Cartesian plane</b>: it graphs y = f(x). You can drag the colored points to reshape the function.')}
+ if(!I.S.sliders.length){G('slider');pointTool(/^Slider/i,'Sliders','#fbbf24');return say('Add a <b>slider</b> and type a function with a parameter, like <b>a*x+1</b>. Move the slider and watch the graph change.')}
+ say('Try a quadratic like <b>x^2-4</b>: the plane shows its <b>vertex</b> and <b>roots</b>; drag them. You can also use <b>sin(x)</b>, <b>sqrt(x)</b> or <b>abs(x)</b>.')}
+function check(){const m=MODE();if(!m)return say('Open a mode first, then I can look at your work.','think');
+ if(cur&&!cur.done&&cur.check){const r=cur.check();if(r&&r.ok)return doSolved();return say(r&&r.msg?r.msg:'Not yet. Press <b>Hint</b> or <b>Guide me</b>.','think')}
+ if(m==='int'){const I=intI();if(!I.machine)return say('There is no machine yet.','think');if(!I.figs.length)return say('The machine has no figure to process.','think');if(!I.procs.length)return say('The machine has no processes: it would return the same figure.','think');if(!I.runs)return say('Looks ready. Pull the lever to test it!','happy');
+  return say('Your machine works: '+I.procs.map(b=>procName(b.k)).join(' → ')+'. ✅','happy')}
+ if(m==='bas'){const I=basI();if(!I.machine)return say('There is no machine yet.','think');if(!I.bl.length)return say('Add at least one operation.','think');if(!I.ins.length)return say('Type a number in INPUT.','think');if(!I.runs)return say(`Rule <b>f(x) = ${I.expr}</b>. Pull the lever to test it.`,'happy');
+  const bad=I.outs.some(o=>o&&o.u);return say(bad?'One result is <b>undefined (∄)</b>: check for a division by 0 or an even root of a negative number.':`Great! <b>f(x) = ${I.expr}</b> works. ✅`,bad?'oops':'happy')}
+ const I=advI();if(!I.ms.length)return say('Insert a machine first.','think');const bad=I.ms.find(x=>x.outs.some(o=>typeof o==='number'&&Number.isNaN(o)));
+ if(bad)return say('A result is <b>undefined (∄)</b>: the function is not defined at that input (like √ of a negative or division by 0).','oops');say('Your board looks consistent. ✅ Use <b>Explain the machine</b> to read it with me.','happy')}
+function explain(){const m=MODE();if(!m)return say('You are in the lab menu. Choose <b>Intuitive</b>, <b>Basic</b> or <b>Advanced</b> and I will explain what you build.');
+ if(m==='int'){const I=intI();if(!I.machine)return say('No machine yet.');const f=I.figs.map(x=>`<b>${'ABC'[x.i]}</b>: ${FN()[x.f.t]}`).join(', ')||'none';
+  return say(`Machine with <b>${I.S.n}</b> input${I.S.n>1?'s':''}. Figures: ${f}. Processes: ${I.procs.length?I.procs.map(b=>I.hidden?'?':procName(b.k)).join(' → '):'none'}.${I.runs?' Last results: '+I.outs.map((o,i)=>o?'<b>'+'ABC'[i]+'</b> → '+A().describeFig(o):'').filter(Boolean).join('; ')+'.':''}`,'think')}
+ if(m==='bas'){const I=basI();if(!I.machine)return say('No machine yet.');return say(`The machine computes <b>f(x) = ${I.expr}</b>${I.hidden?' (hidden)':''}. Inputs: ${I.ins.map(x=>fm(x.v)).join(', ')||'none yet'}.${I.runs?' Outputs: '+I.outs.map((o,i)=>o?`f(${I.S.lanes[i]?fm(I.S.lanes[i].v):'?'}) = ${o.u?'∄':fm(o.v)}`:'').filter(Boolean).join(', ')+'.':''}`,'think')}
+ const I=advI();if(!I.ms.length)return say('No machines yet.');
+ say(I.ms.map((x,i)=>`<b>M${i+1}</b> ${x.kind===1?'y':'f(x,y)'} = ${A().prettyHTML(x.src)}`+(x.ins.some(v=>v!=null)?` · inputs ${x.ins.filter(v=>v!=null).map(fm).join(', ')} → ${x.outs.filter(v=>v!=null).map(fm).join(', ')||'?'}`:'')).join('<br>')+(I.S.sliders.length?'<br>Sliders: '+I.S.sliders.map(s=>s.name+' = '+fm(s.v)).join(', '):'')+(I.S.plane?'<br>The plane is on.':''),'think')}
+function modeHelp(){const m=MODE();const T={int:'<b>Intuitive Function</b>: a machine that transforms <b>pictures</b>. Choose 1, 2 or 3 inputs, click figures, add up to 3 <b>processes</b> (mirror, rotation, photocopy, shrink, erase, random), then pull the lever. The eye hides the processes so you can guess them; the clock slows everything down; the eraser cleans the machine.',bas:'<b>Basic Function</b>: a machine that works with <b>numbers</b>. Type numbers in INPUT, add up to 3 operations (+ − × ÷ xⁿ ⁿ√) and pull the lever. Click a block to change its number. Results that are not real numbers appear as <b>∄</b>.',adv:'<b>Advanced Function</b>: type real <b>expressions</b> on the blue screen (<i>3x+1</i>, <i>x^2-4</i>, <i>sin(x)</i>, <i>a*x+b</i>), use one or two inputs (x, y), tables (also empty ones that record your runs), the <b>Cartesian plane</b> (drag the points to reshape the function), up to 3 sliders and tiles (0–10, real, variable).'};
+ say(m?T[m]:'The lab has <b>three modes</b>: <b>Intuitive</b> (pictures through a machine), <b>Basic</b> (numbers and operations) and <b>Advanced</b> (expressions, tables and graphs). Choose one in the panel on the right.','talk',{ms:11000})}
+/* ---------- knowledge base ---------- */
+const KB=[
+[['what is a function','function definition','define function','funcion'],'A <b>function</b> is a rule that gives <b>exactly one output</b> for every input. In the lab the rule lives inside a <b>machine</b>: input goes in at the top, the rule works, the output comes out at the bottom.'],
+[['machine','insert a machine','how do i start','how to start'],'The <b>machine</b> is the heart of every mode. Insert it from the <b>Machine</b> group of the panel. It has an INPUT arrow at the top, a <b>screen</b> with the rule, a <b>lever</b> that runs it and an OUTPUT arrow at the bottom.'],
+[['input','output','domain','range','dominio','rango'],'The <b>input</b> (domain) is what you feed in; the <b>output</b> (range) is what comes out. Some inputs are not allowed: dividing by 0 or taking an even root of a negative number gives <b>∄</b> (undefined).'],
+[['lever','run','pull'],'Pull the <b>lever</b> (the orange knob on the left of the machine) to run it. Three LEDs show the trip: input inserted, processing, output coming out. The clock button slows it down.'],
+[['process','mirror','rotation','rotate','photocopy','shrink','erase','random'],'<b>Processes</b> (Intuitive mode): <b>Mirror</b> flips left-right · <b>Rotation</b> turns 90° clockwise · <b>Photocopy</b> turns the picture black and white · <b>Shrink</b> makes it smaller · <b>Erase</b> returns nothing (∅) · <b>Random</b> picks one of the others each run. Their <b>order</b> matters!'],
+[['hide','hidden','eye','guess the rule','mystery'],'The <b>eye</b> button on the machine hides the processes (or the function). Feed it several inputs and <b>guess the rule</b>! Press the eye again to reveal it and check.'],
+[['slow','speed','slow motion','clock'],'The <b>clock</b> button on the machine switches <b>slow motion</b> on and off, so you can follow every step of a run.'],
+[['inputs','sections','1 input','2 inputs','3 inputs','divider'],'In Intuitive and Basic modes you can use <b>1, 2 or 3 inputs</b> at once (the Inputs group, or the <b>+</b> and the dashed dividers in the trays). Each input travels through the same machine.'],
+[['operation','add','subtract','multiply','divide','power','root','block','operations'],'<b>Operations</b> (Basic mode): + − × ÷ xⁿ ⁿ√. Drag one onto a slot of the machine or click it; click the block to change its value. They apply <b>in order</b>, from the first slot to the last. Example: ×3 then +2 means <b>f(x) = 3x + 2</b>.'],
+[['undefined','not a real number','∄','error','divide by zero','division by zero','even root'],'<b>∄</b> means the output is <b>not a real number</b> or does not exist: you cannot divide by 0, a negative number has no even root (√−4), and 0 has no negative power.'],
+[['composition','order of operations','order matters','compose'],'A machine with several operations is a <b>composition</b>: the output of one block is the input of the next. <b>×3 then +2</b> gives 3x + 2, but <b>+2 then ×3</b> gives 3(x + 2). The order changes the function!'],
+[['inverse','undo','undoes','opposite operation'],'To <b>undo</b> a machine run the steps backwards with the opposite operations: if f(x) = 3x + 2, then x = (y − 2) ÷ 3. Subtraction undoes addition, division undoes multiplication, roots undo powers.'],
+[['expression','type a function','syntax','write a function','parser','implicit'],'In Advanced mode click the machine screen and type a function: <b>3x+1</b>, <b>x^2-4</b>, <b>2(x+1)</b>, <b>sqrt(x)</b>, <b>abs(x)</b>, <b>sin(x)</b>, <b>ln(x)</b>, <b>pi</b>, <b>e</b>. Multiplication can be implicit (3x, 2(x+1)). Press Enter to apply.'],
+[['parameter','slider','sliders','a*x','letters'],'A <b>slider</b> is a parameter (a, b, c, d, k, m, n, p, q, r, s, t). Type a function using the letter, like <b>a*x+b</b>, and the lab creates the slider for you (max 3). Move it, or press play to animate, and watch the graph change.'],
+[['two inputs','x and y','two input','f(x,y)'],'A machine with <b>two inputs</b> evaluates a function of two variables, like <b>x+2y</b>. Drop one tile for x and another for y, then pull the lever.'],
+[['table','tables','empty table','record'],'In Advanced mode a <b>table</b> lists x and f(x) for the machine you choose (edit the first value x₀, the step Δ and the cells). An <b>empty table</b> records the x values you run through the machine and also plots them as points.'],
+[['plane','cartesian','graph','plot','curve','handle'],'The <b>Cartesian plane</b> graphs y = f(x) for one-input machines. Drag to move, scroll to zoom, double-click to recenter. Drag the <b>colored points</b> (intercepts, slope, vertex) to <b>reshape the function</b>; the round button hides the curve and leaves only the points.'],
+[['tile','tiles','variable tile','real tile'],'<b>Tiles</b> carry values: <b>0–10</b> whole numbers, <b>real</b> numbers (decimals or fractions) and <b>variable tiles</b> that follow a slider. Drag a tile onto the machine input (or double-click it).'],
+[['slope','intercept','linear','line','y=mx+b','pendiente'],'A <b>linear</b> function y = mx + b draws a straight line: <b>m</b> is the slope (how much y rises when x grows by 1) and <b>b</b> the y-intercept (value at x = 0). In the plane, drag the points to change them.'],
+[['quadratic','parabola','vertex','root','zero','roots','parábola'],'A <b>quadratic</b> like y = x² − 4 draws a parabola. Its <b>vertex</b> is the turning point and its <b>roots</b> (zeros) are where it crosses the x-axis. Try dragging them on the plane.'],
+[['green screen','terminal','log','screen'],'The <b>green screen</b> is the lab log: it writes what you do and, in Advanced mode, explains each step of a run. In Advanced mode you can minimize it or clear it with its buttons.'],
+[['clear','erase board','clean','remove everything'],'<b>Erase</b> on a machine removes its values and processes. In Advanced mode, the <b>Board</b> group clears everything (machines, tables, sliders, tiles). <b>Home</b> returns to the laboratories menu.'],
+[['limit','maximum','max'],'Limits: <b>3 processes / operations</b> per machine in Intuitive and Basic, <b>3 machines</b>, <b>3 tables</b>, <b>3 sliders</b> and <b>14 tiles</b> in Advanced.'],
+[['mode','modes','difference between','which mode'],'<b>Intuitive</b>: pictures and transformations. <b>Basic</b>: numbers and operations. <b>Advanced</b>: expressions, tables, graphs, sliders. Pick one in the right panel; press the small arrows button to go back to the three cards.'],
+[['hover','tooltip','what does this button','description of a tool','tools are icons'],'The description box is gone, but every tool still shows its <b>name and description as a tooltip</b> when you hold the pointer over it. You can also ask me: <b>where is the slider tool?</b>'],
+[['help','instruction','how do i use','what can','tour','ayuda'],'I can give <b>hints</b>, <b>check your work</b>, <b>explain the machine</b>, <b>evaluate functions</b> (try <b>evaluate 3x+1 at x=4</b>), <b>put a function on the machine</b> (<b>put y=x^2-4 on the machine</b>), <b>create exercises</b> for every mode, <b>guide you step by step</b>, write the <b>written form</b> of what you build, point at tools (<b>where is the plane tool?</b>), quiz you, tell jokes and chat. I warn you when something is undefined, I fall asleep after 30 s of silence and I can <b>clear the chat</b> on request.'],
+[['who are you','your name','robot','funcbot','quien eres'],'I am <b>Funcbot</b>, the offline tutor of the Functions laboratory. I work without internet and watch the machines you build.']];
+/* ---------- typed requests: evaluate / table / put on the machine ---------- */
+function evalReq(raw){const t=raw.replace(/[−–]/g,'-').replace(/\s+/g,' ');
+ let m=t.match(/(?:evaluate|compute|calculate|find|what is|what's|value of)\s+(?:f\(x\)\s*=\s*|y\s*=\s*)?(.+?)\s+(?:when|at|for|if|with)\s+x\s*=\s*(-?[\d./]+)/i)||t.match(/^(?:f\(\s*(-?[\d./]+)\s*\)|y)\s*(?:for|if|with|when)\s+(?:f\(x\)\s*=\s*|y\s*=\s*)?(.+)$/i);
+ if(m){let src,x;if(m[2]!==undefined&&/^-?[\d./]+$/.test(m[2])&&!/^-?[\d./]+$/.test(m[1]||'')){src=m[1];x=fr(m[2])}else if(/^-?[\d./]+$/.test(m[1])){x=fr(m[1]);src=m[2]}else{src=m[1];x=fr(m[2])}
+  if(isNaN(x))return false;const r=evalSrc(src,{x});if(r.err){say('I could not read that function: <b>'+r.err+'</b>. Try something like <b>3x+1</b> or <b>x^2-4</b>.','idk');return true}
+  const extra=[...r.c.vars].filter(v=>v!=='x');const sb=subst(r.c.src,r.env);
+  say(`<b>f(x) = ${A().prettyHTML(r.c.src)}</b><br>Replace x by ${fm(x)}: f(${fm(x)}) = ${A().prettyHTML(sb)}<br>${Number.isNaN(r.v)?'Result: <b>∄</b> (not a real number).':'Result: <b>f('+fm(x)+') = '+fm(r.v)+'</b>'}${extra.length?'<br><small>(I used '+extra.map(v=>v+' = 1').join(', ')+')</small>':''}`,Number.isNaN(r.v)?'oops':'happy',{fx:['🧮','✨'],n:4});return true}
+ m=t.match(/(?:table|values)\s+(?:of|for)\s+(?:f\(x\)\s*=\s*|y\s*=\s*)?(.+)$/i);
+ if(m){const src=m[1].trim(),c=A().compileExpr(src);if(c.err){say('I could not read that function: <b>'+c.err+'</b>.','idk');return true}const xs=[-3,-2,-1,0,1,2,3],ys=xs.map(x=>evalSrc(src,{x}).v);
+  say(`Table for <b>y = ${A().prettyHTML(c.src)}</b><table style="border-collapse:collapse;margin-top:6px"><tr><td style="padding:2px 8px;border:1px solid #fb923c"><b>x</b></td>${xs.map(x=>`<td style="padding:2px 8px;border:1px solid #fb923c">${fm(x)}</td>`).join('')}</tr><tr><td style="padding:2px 8px;border:1px solid #fb923c"><b>y</b></td>${ys.map(y=>`<td style="padding:2px 8px;border:1px solid #fb923c">${Number.isNaN(y)?'∄':fm(y)}</td>`).join('')}</tr></table><button class="fb-ins" data-t="${c.src.replace(/"/g,'')}">⬇ Put it on a machine</button>`,'happy');return true}
+ m=t.match(/(?:put|set|type|load|insert|graph|plot|draw|use)\s+(?:the\s+)?(?:function\s+)?(?:f\(x\)\s*=\s*|y\s*=\s*)?(.+?)(?:\s+(?:on|in|into|onto)\s+(?:the\s+|a\s+)?(?:machine|plane|graph))?$/i);
+ if(m&&/[x]/i.test(m[1])&&/[\dx+\-*/^()]/.test(m[1])&&!/\b(a|an|the|me|exercise|problem|machine|tile|slider|table|plane)\b/i.test(m[1])){const src=m[1].trim(),c=A().compileExpr(src);if(c.err){say('I could not read that function: <b>'+c.err+'</b>.','idk');return true}insertFn(c.src,/graph|plot|draw/i.test(t));return true}
+ return false}
+async function insertFn(src,plane){const a=A();if(MODE()!=='adv'){a.openMode('adv');await sleep(800)}const sc=ST().adv;let m=sc.S.machines.find(x=>x.kind===1);if(!m){sc.addMachine(1);await sleep(300);m=sc.S.machines.find(x=>x.kind===1)}
+ if(!m)return say('The board is full of machines: remove one first.','oops');const ok=sc.setExpr(m,src);if(!ok)return say('The machine could not accept that function (see the green screen).','oops');if(plane&&!sc.S.plane)sc.togglePlane();
+ say(`Done! The machine now computes <b>y = ${A().prettyHTML(src)}</b>.${plane?' The plane shows its graph.':''} Drop a tile on its input and pull the lever.`,'happy',{fx:['⚙️','✨'],n:5})}
+/* ---------- written (algebraic) form ---------- */
+const ROW=['Rule','Substitute','Evaluate'];
+function wInt(){const I=intI();if(!I.machine||!I.procs.length)return null;const names=I.procs.map(b=>procName(b.k)),fig=I.figs[0]?FN()[I.figs[0].f.t]:'figure';
+ return[`Name the machine <b>T</b>. It applies ${I.procs.length} process${I.procs.length>1?'es':''} <b>in order</b>: ${names.join(' → ')}.`,`Write it as a <b>composition</b>: <b>T(F) = ${names.slice().reverse().reduce((s,n)=>n.toLowerCase()+'('+s+')','F')}</b> (the last process is written outside).`,`Example with the <b>${fig}</b>: ${names.map((n,i)=>`step ${i+1}: ${n.toLowerCase()}`).join(', then ')}.`,I.runs?'Result of the last run: '+I.outs.map(o=>o?A().describeFig(o):'').filter(Boolean).join(' | '):'Pull the lever to compare your written form with the machine.']}
+function wBas(inp){const I=basI();if(!I.machine||!I.bl.length)return null;const out=[`The machine applies ${I.bl.length} operation${I.bl.length>1?'s':''} <b>in order</b>: ${I.bl.map(b=>A().nLabel(b)).join(' → ')}.`];
+ let pre=[];I.bl.forEach(b=>{pre.push(b);out.push(`After <b>${A().nLabel(b)}</b>: <b>${nOf(pre)}</b>`)});
+ out.push(`So the function is <b>f(x) = ${I.expr}</b>.`);
+ const x=inp!=null?inp:(I.ins[0]?I.ins[0].v:4);let v=x;const trail=[fm(x)];I.bl.forEach(b=>{v=A().nApply(v,b);trail.push(Number.isFinite(v)?`${A().nLabel(b)} → ${fm(v)}`:`${A().nLabel(b)} → ∄`)});
+ out.push(`Evaluate f(${fm(x)}): ${trail.join(' ; ')}. So <b>f(${fm(x)}) = ${Number.isFinite(v)?fm(v):'∄'}</b>.`);return out}
+function wAdv(){const I=advI(),m=I.ms.find(x=>x.kind===1)||I.ms[0];if(!m)return null;const xs=m.ins.filter(v=>v!=null);const x=xs.length?xs[0]:2,env={x,...Object.fromEntries(I.S.sliders.map(s=>[s.name,s.v]))};if(m.kind===2){env.y=m.ins[1]!=null?m.ins[1]:1;env.x=m.ins[0]!=null?m.ins[0]:2}
+ const r=evalSrc(m.src,env);return[`The rule is <b>${m.kind===1?'f(x)':'f(x, y)'} = ${A().prettyHTML(m.src)}</b>.`,`Replace the letters by the values (${Object.entries(env).filter(([k])=>new RegExp('\\b'+k+'\\b').test(m.src.replace(/sin|cos|tan|sqrt|abs|exp|ln|log|pi|asin|acos|atan|floor|ceil|round|sign/g,''))).map(([k,v])=>k+' = '+fm(v)).join(', ')}): <b>${A().prettyHTML(subst(m.src,env))}</b>.`,`Evaluate following the <b>order of operations</b> (parentheses, powers and roots, × ÷, then + −): <b>${Number.isNaN(r.v)?'∄':fm(r.v)}</b>.`,`Table form: ${[-2,-1,0,1,2].map(t=>`f(${t}) = ${fm(evalSrc(m.src,{...env,x:t}).v)}`).join(' · ')}.`]}
+function analytic(){gs=null;rm=null;anS=null;const m=MODE();let steps=null,title='';
+ if(!m)return say('Open a mode and build something first; then I will write it on paper step by step.','think');
+ if(m==='int'){steps=wInt();title='composition of processes'}else if(m==='bas'){steps=wBas();title='function notation'}else{steps=wAdv();title='substitution and evaluation'}
+ if(!steps)return say(`There is nothing to write yet${NM()}. Build a machine first (I can <b>give you an exercise</b>) and then press <b>Written form</b>.<br>`+popQ('🎲 Give me an exercise','give me an exercise')+popQ('✍️ Practise on paper','written practice'),'think');
+ anS={steps,i:0};say(`🧮 <b>Written form</b> (${title})${NM()}: the machine is a program, and this is how it reads on paper.<br>`+stepHtml(0),'teach',{fx:['🧮','✏️','📐'],n:6,ms:9000})}
+function stepHtml(i){const n=anS.steps.length;return `<b>Step ${i+1}/${n}.</b> ${anS.steps[i]}<br><small>${i<n-1?'Say <b>next</b> or press ➡ Next step.':'Last step!'}</small>`}
+function anNext(){if(!anS)return;if(anS.i<anS.steps.length-1){anS.i++;return say(stepHtml(anS.i),'talk')}anS=null;pend='anprac';pendT=Date.now();say('That is the whole written form! 🎯 Want to practise it <b>without the machine</b>? Say <b>yes</b>.<br>'+popQ('✍️ Yes, practise','written practice'),'happy')}
+/* ---------- exercises ---------- */
+const T2=[()=>[{k:'mul',n:RI(2,5)},{k:'add',n:RI(1,9)}],()=>[{k:'mul',n:RI(2,5)},{k:'sub',n:RI(1,9)}],()=>[{k:'add',n:RI(1,6)},{k:'mul',n:RI(2,4)}],()=>[{k:'pow',n:2},{k:'add',n:RI(1,9)}],()=>[{k:'pow',n:2},{k:'sub',n:RI(1,9)}]];
+const T1=[()=>[{k:'add',n:RI(2,9)}],()=>[{k:'sub',n:RI(2,9)}],()=>[{k:'mul',n:RI(2,6)}]];
+const sameFn=(bl,tg)=>{const f=fnOf(bl),g=fnOf(tg);return[-3,-2,-1,0,1,2,3,5].every(x=>{const p=f(x),q=g(x);return(Number.isNaN(p)&&Number.isNaN(q))||Math.abs(p-q)<1e-9})};
+const lastNum=Q=>{const m=Q.replace(/[−–]/g,'-').match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g);return m?fr(m[m.length-1]):NaN};
+const EXN={int_t:'transform a figure',int_m:'mystery machine',bas_b:'build a function',bas_e:'evaluate a function',bas_m:'mystery function',bas_i:'find the input',adv_l:'graph a line',adv_e:'evaluate an expression',adv_s:'sliders and parameters',adv_v:'move a vertex',adv_t:'record a table'};
+const KM={int:['int_t','int_m'],bas:['bas_b','bas_e','bas_m','bas_i'],adv:['adv_l','adv_e','adv_s','adv_v','adv_t']};
+function evAt(m,x,extra){const env={x,...Object.fromEntries(ST().adv.S.sliders.map(s=>[s.name,s.v])),...(extra||{})};const v=A().evalAst(m.ast,env);return v}
+const nearly=(a,b)=>(Number.isNaN(a)&&Number.isNaN(b))||Math.abs(a-b)<1e-6;
+const advM=()=>ST().adv.S.machines;
+async function openM(k){if(MODE()!==k){A().openMode(k);await sleep(850)}}
+function basSetup(bl,lane,hidden){const sc=ST().bas,S=sc.S;if(!S.machine)sc.addMachine();S.blocks=[null,null,null];bl.forEach((b,i)=>S.blocks[i]={...b});S.lanes=[null,null,null];if(lane!=null)S.lanes[0]={v:lane};S.hidden=!!hidden;S.outs=[null,null,null];S.rnd=[null,null,null];sc.render()}
+function gen(kind){const a=A(),o={kind,mode:kind.slice(0,3),title:EXN[kind],done:false};
+ if(kind==='int_t'||kind==='int_m'){const f=pick2(Object.keys(a.FNAME)),pool=['mirror','rotate','photo','shrink'].sort(()=>Math.random()-.5),seq=pool.slice(0,kind==='int_m'?2:RI(2,3));let fig=a.newFig(f);seq.forEach(k=>{fig=a.FOPS[k].fn(fig)});const desc=a.describeFig(fig);o.f=f;o.seq=seq;o.desc=desc;
+  if(kind==='int_t'){o.text=`Make the <b>${a.FNAME[f]}</b> come out of the machine as: <b>${desc}</b>. Build the machine, pull the lever and press <b>Check my work</b>.`;
+   o.steps=[{text:'Insert a machine (Machine group).',pt:[/^Machine/,'Machine']},{text:`Put the <b>${a.FNAME[f]}</b> in the INPUT tray: click it in the Figures group.`,pt:[new RegExp('^'+a.FNAME[f],'i'),'Figure']},...seq.map(k=>({text:`Add the process <b>${a.FOPS[k].n}</b> (click it or drag it onto a slot).`,pt:[new RegExp('^'+a.FOPS[k].n,'i'),a.FOPS[k].n]})),{text:'Pull the lever and compare the output with the goal.'},{text:'Press <b>Check my work</b>.'}];
+   o.check=()=>{const I=intI();if(!I.runs)return{msg:'Pull the lever first, then I can compare.'};if(I.outs.some(x=>x&&a.describeFig(x)===desc))return{ok:true};const got=I.outs.filter(Boolean).map(a.describeFig).join(' | ')||'nothing';return{msg:`The output is <b>${got}</b> but the goal is <b>${desc}</b>. Remember that the <b>order</b> of the processes matters.`}};
+   o.hintFn=()=>{const I=intI();if(!I.machine)return'Insert a machine first.';if(!I.figs.some(x=>x.f.t===f))return`Put the <b>${a.FNAME[f]}</b> in the INPUT tray.`;const have=I.procs.map(b=>b.k).join(',');if(have!==seq.join(','))return`The goal needs these processes, in this order: <b>${seq.map(k=>a.FOPS[k].n).join(' → ')}</b>.`;return'Pull the lever!'}}
+  else{o.text=`A <b>mystery machine</b> with <b>2 hidden processes</b> turns the <b>${a.FNAME[f]}</b> into something new. Pull the lever, look at the output and tell me the processes <b>in order</b>, for example <i>"mirror then rotation"</i>.`;
+   o.setup=async()=>{await openM('int');const sc=ST().int,S=sc.S;if(!S.machine)sc.addMachine();S.lanes=[a.newFig(f),null,null];S.blocks=[null,null,null];seq.forEach((k,i)=>S.blocks[i]={k});S.hidden=true;S.outs=[null,null,null];S.rnd=[null,null,null];sc.render()};
+   o.steps=[{text:'Press <b>Set it up</b> (or the button in my message): the machine appears with its hidden processes.'},{text:'Pull the lever. Look at the output: is it mirrored? turned? smaller? black and white?'},{text:'Change the input figure and run again: the same processes act on every figure.'},{text:'Tell me your guess, in order. The eye button reveals the machine.'}];
+   o.ans=Q=>{const t=norm(Q),map=[['mirror','mirror'],['rotat','rotate'],['turn','rotate'],['photo','photo'],['black','photo'],['shrink','shrink'],['smaller','shrink']],found=[];const re=/mirror|rotat|turn|photo|black|shrink|smaller/g;let m;while((m=re.exec(t))){found.push(map.find(p=>m[0]===p[0]||m[0].startsWith(p[0]))[1])}if(!found.length)return null;return found.join()===seq.join()};
+   o.reveal=()=>seq.map(k=>a.FOPS[k].n).join(' → ');o.hintFn=()=>'Run it and compare with the original: look for a <b>flip</b>, a <b>turn</b>, <b>colors</b> or <b>size</b>. If the picture is turned and mirrored, the <b>order</b> matters: try both.'}}
+ else if(kind==='bas_b'){const tg=pick2([...T2,...T2,...T1])();o.tg=tg;o.text=`Build the function <b>f(x) = ${nOf(tg)}</b> on a Basic machine.`;o.auto=true;
+  o.steps=[{text:'Insert a machine (Machine group).',pt:[/^Machine/,'Machine']},...tg.map(b=>({text:`Add the operation <b>${a.NOPS[b.k].n}</b> and click its block to set the value <b>${b.n}</b>.`,pt:[new RegExp('^'+a.NOPS[b.k].n,'i'),a.NOPS[b.k].n]})),{text:'Type a number in INPUT, pull the lever and check that the output follows your rule.'}];
+  o.check=()=>{const I=basI();if(!I.bl.length)return{msg:'The machine has no operations yet.'};return sameFn(I.bl,tg)?{ok:true}:{msg:`Your machine computes <b>f(x) = ${I.expr}</b>; the goal is <b>${nOf(tg)}</b>. Check the <b>order</b> and the values of the blocks.`}};
+  o.hintFn=()=>{const I=basI();if(!I.machine)return'Insert a machine first.';return`The goal has ${tg.length} operation${tg.length>1?'s':''}: <b>${tg.map(b=>a.nLabel(b)).join(' → ')}</b>, in this order.`}}
+ else if(kind==='bas_e'||kind==='bas_i'||kind==='bas_m'){const tg=pick2(kind==='bas_e'?T2:[...T2.slice(0,3),...T1])();let x0=RI(-4,6);const f=fnOf(tg);let tries=0;while(!Number.isFinite(f(x0))&&tries++<20)x0=RI(1,6);o.tg=tg;o.x0=x0;o.exp=f(x0);
+  if(kind==='bas_e'){o.text=`The machine computes <b>f(x) = ${nOf(tg)}</b>. What is <b>f(${x0})</b>? Type <b>${x0}</b> in INPUT, pull the lever and tell me the result.`;o.setup=async()=>{await openM('bas');basSetup(tg,null,false)};
+   o.steps=[{text:'Press <b>Set it up</b>: the machine appears with its operations.'},{text:`Type <b>${x0}</b> in the INPUT tray.`,pt:null},{text:'Pull the lever.'},{text:'Read the output and tell me (or press Check my work).'}];
+   o.ans=Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:Math.abs(v-o.exp)<1e-6};o.check=()=>{const I=basI();const i=I.S.lanes.findIndex(l=>l&&l.v===x0);if(i<0)return{msg:`Type <b>${x0}</b> in INPUT first.`};const out=I.S.outs[i];if(!out)return{msg:'Pull the lever to run it.'};return Math.abs(out.v-o.exp)<1e-6?{ok:true}:{msg:'Something is off with the machine: reset it with the Set it up button.'}};o.hintFn=()=>`Apply the operations in order to ${x0}: ${nOf(tg)}. ${tg.map(b=>a.nLabel(b)).join(' → ')}.`}
+  else if(kind==='bas_i'){o.text=`The machine <b>f(x) = ${nOf(tg)}</b> returned <b>${fm(o.exp)}</b>. Which <b>input</b> produced it? Experiment with the machine, or <b>undo the operations in reverse order</b>.`;o.setup=async()=>{await openM('bas');basSetup(tg,null,false)};
+   o.steps=[{text:'Press <b>Set it up</b>.'},{text:`Think backwards: start from <b>${fm(o.exp)}</b> and apply the <b>opposite</b> operation of the <b>last</b> block first.`},{text:'Check your guess by typing it in INPUT and pulling the lever.'},{text:'Tell me the input.'}];
+   o.ans=Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:Math.abs(v-x0)<1e-6};o.check=()=>{const I=basI();const i=I.S.lanes.findIndex(l=>l&&l.v===x0);return i>=0&&I.S.outs[i]?{ok:true}:{msg:`Test your answer: type it in INPUT and pull the lever; the output must be <b>${fm(o.exp)}</b>.`}};o.hintFn=()=>`Undo from the end: ${tg.slice().reverse().map(b=>({add:'subtract '+b.n,sub:'add '+b.n,mul:'divide by '+b.n,div:'multiply by '+b.n,pow:'take the square root'})[b.k]).join(', then ')}.`}
+  else{o.text=`The operations of this machine are <b>hidden</b>. Type several numbers, pull the lever and <b>tell me the rule</b>, like <i>f(x) = 2x + 1</i>.`;o.setup=async()=>{await openM('bas');basSetup(tg,null,true)};
+   o.steps=[{text:'Press <b>Set it up</b>: the hidden machine appears.'},{text:'Use <b>2 or 3 inputs</b> (Inputs group): try 0, 1 and 2 at once.'},{text:'Look at the outputs: f(0) tells you the constant; f(1) − f(0) tells you the slope.'},{text:'Tell me your rule. The eye button reveals the machine.'}];
+   o.ans=Q=>{const c=A().compileExpr(Q.replace(/^.*?=\s*/,m=>/f\s*\(\s*x\s*\)\s*=|y\s*=/.test(m)?m:'').replace(/^\s*(the rule is|it is|i think|rule)\s*/i,''));if(c.err||![...c.vars].every(v=>v==='x'))return null;const g=fnOf(tg);return[-3,-1,0,2,4].every(x=>nearly(A().evalAst(c.ast,{x}),g(x)))};
+   o.hintFn=()=>'Use inputs <b>0</b> and <b>1</b>: f(0) is the number added or subtracted, and f(1) − f(0) shows the multiplier. A square shows when f(2) − f(0) is 4 times the f(1) − f(0) pattern.';o.reveal=()=>'f(x) = '+nOf(tg)}}
+ else if(kind==='adv_l'){const m=pick2([-3,-2,-1,1,2,3]),b=RI(-4,5);o.src=(m===1?'':m===-1?'-':m)+'x'+(b?(b>0?'+':'')+b:'');const tg=x=>m*x+b;o.text=`Graph the line <b>y = ${o.src.replace('-','−')}</b>: insert a one-input machine, type the function on its blue screen and open the Cartesian plane.`;o.auto=true;
+  o.steps=[{text:'Open Advanced Function if it is not open.'},{text:'Insert a machine with <b>one input</b>.',pt:[/^Machine with one input/i,'Machine']},{text:`Click the blue screen and type <b>${o.src}</b>, then press Enter.`},{text:'Open the <b>Cartesian plane</b> in the Plane group.',pt:[/^Cartesian plane/i,'Plane']},{text:'Press <b>Check my work</b>.'}];
+  o.setup=async()=>{await openM('adv')};o.check=()=>{const ms=advM().filter(x=>x.kind===1&&x.ast);if(!ms.some(x=>[-2,0,1,3].every(t=>nearly(evAt(x,t),tg(t)))))return{msg:`No machine computes <b>y = ${o.src}</b> yet. Click the blue screen and type it.`};if(!ST().adv.S.plane)return{msg:'Right function! Now open the <b>Cartesian plane</b> to see the line.'};return{ok:true}};
+  o.hintFn=()=>`The slope is <b>${m}</b> and the y-intercept is <b>${b}</b>: at x = 0, y = ${b}.`}
+ else if(kind==='adv_e'){const src=pick2(['2x+3','x^2-4','3x-5','x^2+2x','2(x+1)','x^2/2']);let x0=RI(-3,4);const r=evalSrc(src,{x:x0});o.src=src;o.x0=x0;o.exp=r.v;o.text=`The machine computes <b>y = ${A().prettyHTML(src)}</b>. Create the tile <b>${fm(x0)}</b>, drag it onto the machine input and pull the lever. What comes out?`;
+  o.setup=async()=>{await insertFn(src,false)};o.steps=[{text:'Press <b>Set it up</b>: the machine appears with its function.'},{text:`Create a tile with <b>${fm(x0)}</b> (Tiles group: 0–10 for whole numbers, ℝ for negatives).`,pt:[x0>=0&&x0<=10?/^Tile 0/i:/^Real tile/i,'Tiles']},{text:'Drag the tile onto the input arrow of the machine.'},{text:'Pull the lever and read the output.'}];
+  o.ans=Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:Math.abs(v-o.exp)<1e-6};o.check=()=>{const m=advM().find(x=>x.kind===1&&x.ins.includes(x0)&&x.outs.some(y=>typeof y==='number'&&Math.abs(y-o.exp)<1e-6));return m?{ok:true}:{msg:`Drop the tile <b>${fm(x0)}</b> on the input and pull the lever.`}};o.hintFn=()=>`Replace x by ${fm(x0)}: <b>${A().prettyHTML(subst(src,{x:x0}))}</b> and use the order of operations.`}
+ else if(kind==='adv_s'){const a_=RI(2,4),b_=nz(-4,4);o.text=`Type <b>a*x+b</b> on a machine. Then set the sliders so that <b>a = ${a_}</b> and <b>b = ${fm(b_)}</b>: the function becomes <b>y = ${a_}x ${b_<0?'−':'+'} ${Math.abs(b_)}</b>.`;o.auto=true;
+  o.steps=[{text:'Insert a machine with one input.',pt:[/^Machine with one input/i,'Machine']},{text:'Click its blue screen and type <b>a*x+b</b> + Enter: two sliders appear in the panel.'},{text:`Set the slider <b>a</b> to ${a_} and <b>b</b> to ${fm(b_)} (you can type the numbers in the little boxes).`},{text:'Open the plane to see the line.',pt:[/^Cartesian plane/i,'Plane']}];o.setup=async()=>{await openM('adv')};
+  const nz2=Q=>Q;o.check=()=>{const S=ST().adv.S,m=S.machines.find(x=>x.kind===1&&x.ast&&A().astVars(x.ast).has('a')&&A().astVars(x.ast).has('b'));if(!m)return{msg:'Type a function that uses <b>a</b> and <b>b</b>, like <b>a*x+b</b>.'};const ok=[-1,0,2].every(t=>nearly(evAt(m,t),a_*t+b_));return ok?{ok:true}:{msg:`The sliders give <b>a = ${fm((S.sliders.find(s=>s.name==='a')||{v:'?'}).v)}</b> and <b>b = ${fm((S.sliders.find(s=>s.name==='b')||{v:'?'}).v)}</b>. The goal is a = ${a_}, b = ${fm(b_)}.`}};o.hintFn=()=>`Slider a is the <b>slope</b> and b the <b>y-intercept</b>. You need a = ${a_} and b = ${fm(b_)}.`}
+ else if(kind==='adv_v'){const h=RI(-3,3),k=RI(-4,4);o.text=`Insert <b>y = x²</b> on a machine, open the plane and <b>drag the vertex</b> until it sits at <b>(${fm(h)}, ${fm(k)})</b>.`;o.auto=true;o.setup=async()=>{await insertFn('x^2',true)};
+  o.steps=[{text:'Press <b>Set it up</b>: the machine and the plane appear.'},{text:`The vertex is the turning point. Drag the big colored point at the bottom of the parabola toward <b>(${fm(h)}, ${fm(k)})</b>.`},{text:'Watch the expression change on the machine screen.'},{text:'Press <b>Check my work</b>.'}];
+  o.check=()=>{const ms=advM().filter(x=>x.kind===1&&x.ast);if(!ms.length)return{msg:'You need a machine with a quadratic function.'};const good=ms.find(m=>nearly(evAt(m,h),k)&&nearly(evAt(m,h-1),evAt(m,h+1))&&Math.abs(evAt(m,h+1)-k)>1e-6);return good?{ok:true}:{msg:`The vertex is not at (${fm(h)}, ${fm(k)}) yet. Drag the point at the turning point of the parabola.`}};o.hintFn=()=>`A parabola with vertex (h, k) is <b>y = (x − h)² + k</b>, so here <b>y = (x ${h<0?'+':'−'} ${Math.abs(h)})² ${k<0?'−':'+'} ${Math.abs(k)}</b>.`}
+ else{o.text='Add an <b>empty table</b> (Table group) that records the x values you run through a machine. Run at least <b>3 different numbers</b> and watch them appear as points on the plane.';o.auto=true;o.setup=async()=>{await insertFn('2x+1',true)};
+  o.steps=[{text:'Press <b>Set it up</b>: a machine y = 2x+1 and the plane appear.'},{text:'Add an <b>empty table</b>.',pt:[/^Empty table/i,'Empty table']},{text:'Create a tile (0–10), drag it to the machine and pull the lever. Repeat with 2 more numbers.'},{text:'The table records every x and f(x); the plane plots the points.'}];
+  o.check=()=>{const t=ST().adv.S.tables.find(x=>x.rec);if(!t)return{msg:'Add an <b>empty table</b> first.'};return t.xs.length>=3?{ok:true}:{msg:`The table has <b>${t.xs.length}</b> value${t.xs.length===1?'':'s'}. Run at least 3 different numbers.`}};o.hintFn=()=>'Empty table button: the dashed table icon in the Table group. Then drag a tile onto the machine and pull the lever.'}
+ return o}
+const kindFromQ=Q=>{if(/mystery|hidden|secret|guess/.test(Q))return/figure|picture|process|intuitive/.test(Q)?'int_m':'bas_m';if(/inverse|which input|undo/.test(Q))return'bas_i';if(/evaluate|what is f|find f|value/.test(Q))return/advanced|express|tile/.test(Q)?'adv_e':'bas_e';if(/build|program|operations/.test(Q))return'bas_b';if(/graph|line|plot/.test(Q))return'adv_l';if(/slider|parameter/.test(Q))return'adv_s';if(/vertex|parabola/.test(Q))return'adv_v';if(/table|record/.test(Q))return'adv_t';if(/figure|picture|transform|intuitive/.test(Q))return'int_t';return null};
+function propose(Q,rnd){Q=norm(Q||'');let k=kindFromQ(Q);if(!k){const m=/advanced|express/.test(Q)?'adv':/basic|number/.test(Q)?'bas':/intuitive|picture|figure/.test(Q)?'int':MODE()||pick2(['int','bas','adv']);k=pick2(KM[m])}
+ const ex=gen(k);cur=ex;gs=null;anS=null;pend='guide';pendT=Date.now();offerKind=k;
+ say(`Here is your <b>${ex.title}</b> exercise (${MN[ex.mode]}):<br>${ex.text}<br><button class="fb-ins" data-ex="1">⬇ ${ex.setup?'Set it up':'Open '+MN[ex.mode]}</button><br>Would you like me to <b>guide you step by step</b>? Say <b>yes</b> or press <b>🧑‍🏫 Guide me</b>.`,'create',{fx:['⚙️','✏️','📐'],n:7})}
+async function exSetup(){if(!cur)return;skipAdv=Date.now()+4000;if(cur.setup)await cur.setup();else await openM(cur.mode);say(cur.setup?'Done! The board is ready. Press <b>Guide me</b> if you want my help.':`Ready: you are in <b>${MN[cur.mode]}</b>. Press <b>Guide me</b> if you want my help.`,'happy')}
+/* ---------- guide ---------- */
+function genericSteps(){const m=MODE();if(m==='int')return[{text:'Insert a machine (Machine group).',pt:[/^Machine/,'Machine']},{text:'Click a figure to put it in the INPUT tray.'},{text:'Add up to 3 processes (Processes group).',pt:[/^Mirror/i,'Processes']},{text:'Pull the lever.'},{text:'Compare input and output. Use the eye to hide the processes and play a guessing game.'}];
+ if(m==='bas')return[{text:'Insert a machine (Machine group).',pt:[/^Machine/,'Machine']},{text:'Add up to 3 operations (Operations group); click a block to set its value.',pt:[/^Add/i,'Operations']},{text:'Type a number in INPUT (or use the dice).'},{text:'Pull the lever and read f(x).'},{text:'Use 2 or 3 inputs to compare several values at once.'}];
+ if(m==='adv')return[{text:'Insert a machine with one input.',pt:[/^Machine with one input/i,'Machine']},{text:'Click its blue screen and type a function, like <b>x^2-4</b>.'},{text:'Create a tile and drag it to the input; pull the lever.'},{text:'Open the Cartesian plane and drag the colored points.',pt:[/^Cartesian plane/i,'Plane']},{text:'Add a slider and use a parameter: <b>a*x+b</b>.'}];return null}
+function stepMsg(){const s=gs.steps[gs.i];say(`<b>Step ${gs.i+1}/${gs.steps.length}.</b> ${s.text}<br><small>Do it in the lab, then say <b>next</b> or press ➡ Next step.</small>`,'talk');if(s.pt)pointTool(s.pt[0],s.pt[1])}
+async function startGuide(){let steps=null;if(cur&&!cur.done&&cur.steps){steps=cur.steps;if(MODE()!==cur.mode&&!MODE()){await openM(cur.mode)}}else steps=genericSteps();if(!steps)return say('Open a mode first and I will guide you, or ask me for an <b>exercise</b>.','think');gs={steps,i:0};anS=null;G('act');stepMsg()}
+function nextStep(){if(!gs)return startGuide();if(gs.i<gs.steps.length-1){gs.i++;return stepMsg()}gs=null;pend='offer';pendT=Date.now();say('That was the last step! 🎯 Press <b>Check my work</b> when your machine is ready. Want another exercise? Say <b>yes</b>.','happy')}
+function why(){const m=MODE();if(!m)return say('You are in the laboratories menu: choose a mode first.','think');
+ if(m==='int'){const I=intI();if(!I.machine)return say('There is no machine on the board. Insert one from the <b>Machine</b> group.','think');if(!I.figs.length)return say('The machine has nothing to process: add a <b>figure</b>.','think');if(!I.procs.length)return say('The machine has no <b>processes</b>, so it returns the same figure.','think');return say('Everything is in place. Pull the lever and compare input and output.','think')}
+ if(m==='bas'){const I=basI();if(!I.machine)return say('There is no machine on the board.','think');if(!I.bl.length)return say('The machine has no operations.','think');if(!I.ins.length)return say('INPUT is empty or the text is not a number (use a dot for decimals).','think');if(I.outs.some(o=>o&&o.u))return say('A result is <b>∄</b>: you divided by 0, took an even root of a negative number or raised 0 to a negative power.','think');return say(`Your rule is <b>f(x) = ${I.expr}</b>. Pull the lever to run it.`,'think')}
+ const I=advI();if(!I.ms.length)return say('Insert a machine first.','think');const m0=I.ms.find(x=>x.ins.every(v=>v==null));if(m0)return say('A machine has no input value: create a <b>tile</b> and drag it onto the input arrow.','think');return say('The board looks fine. If a graph looks wrong, check the function on the blue screen; click it to edit.','think')}
+function doSolved(){if(!cur||cur.done)return;cur.done=true;solvedN++;party();pend='offer';pendT=Date.now();offerKind=cur.kind;say(`🎉 <b>Correct${NM()}!</b> Exercise complete (${cur.title}). Do you want another one? Say <b>yes</b>.<br>`+popQ('🎲 Another one','another exercise')+popQ('🧮 Written form','written form'),'cheer',{fx:['🎉','⭐','🏆'],n:8,ms:9000})}
+/* ---------- written practice (without the machine) ---------- */
+function anPractice(){anS=null;gs=null;pend=null;const k=pick2(['ev','ev','comp','inv']);let q;
+ if(k==='ev'){const a=pick2([2,3,4,-2,5]),b=nz(-6,8),x=RI(-3,5);q={q:`✍️ <b>Written practice</b>: f(x) = ${a}x ${b<0?'−':'+'} ${Math.abs(b)}. Find <b>f(${x})</b>.`,exp:a*x+b,w:`f(${x}) = ${a}·${x<0?'('+x+')':x} ${b<0?'−':'+'} ${Math.abs(b)} = ${a*x} ${b<0?'−':'+'} ${Math.abs(b)} = ${a*x+b}.`}}
+ else if(k==='comp'){const a=RI(2,5),b=RI(1,7),x=RI(1,5);q={q:`✍️ <b>Written practice</b>: a machine applies <b>×${a}</b> and then <b>+${b}</b>. What does it return for <b>x = ${x}</b>?`,exp:a*x+b,w:`${x} × ${a} = ${a*x}, then + ${b} = ${a*x+b}.`}}
+ else{const a=pick2([2,3,4,5]),b=RI(1,9),x=RI(-2,6);q={q:`✍️ <b>Written practice</b>: f(x) = ${a}x + ${b} returned <b>${a*x+b}</b>. Which <b>x</b> gave that output?`,exp:x,w:`${a*x+b} − ${b} = ${a*x}, and ${a*x} ÷ ${a} = ${x}.`}}
+ quiz={kind:'anal',t:Date.now(),tries:0,q:q.q,ok:Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:Math.abs(v-q.exp)<1e-6},exp:q.w};D=600;say(`${q.q}<br><small>Type your answer. Say <b>stop</b> to finish.</small>`,'teach',{fx:['🎯'],n:3})}
+/* ---------- quizzes ---------- */
+const yn=Q=>/^(y|yes|yeah|yep|true|correct|sure|si)/.test(Q.trim())?true:/^(n|no|nope|false|not)/.test(Q.trim())?false:null;
+const QZ=[
+ ()=>{const a=RI(2,5),b=RI(1,6),x=RI(1,5);return{q:`🧮 f(x) = ${a}x + ${b}. What is <b>f(${x})</b>?`,ok:Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:v===a*x+b},exp:`${a}·${x} + ${b} = ${a*x+b}.`}},
+ ()=>{const a=RI(2,4),b=RI(1,5),x=RI(1,5);return{q:`🔁 A machine applies <b>×${a}</b> and then <b>+${b}</b>. Input <b>${x}</b>. Output?`,ok:Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:v===a*x+b},exp:`${x}×${a} = ${a*x}, then +${b} = ${a*x+b}.`}},
+ ()=>{const a=RI(2,4),b=RI(1,5),x=RI(1,5);return{q:`↔️ Now the order changes: <b>+${b}</b> first and then <b>×${a}</b>. Input <b>${x}</b>. Output?`,ok:Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:v===(x+b)*a},exp:`${x}+${b} = ${x+b}, then ×${a} = ${(x+b)*a}. The order matters!`}},
+ ()=>{const k=RI(2,9);return{q:`↩️ Which operation <b>undoes</b> “+ ${k}”? (add, subtract, multiply, divide)`,ok:Q=>{const t=norm(Q);return/subtract|minus|^-|−/.test(t)?true:/add|plus|multipl|divid/.test(t)?false:null},exp:`Subtracting ${k} brings you back.`}},
+ ()=>({q:'🤔 In a function, can one input have <b>two different outputs</b>? (yes / no)',ok:Q=>{const v=yn(norm(Q));return v===null?null:v===false},exp:'No: a function gives exactly one output for each input.'}),
+ ()=>({q:'🚫 Is √(−9) a real number? (yes / no)',ok:Q=>{const v=yn(norm(Q));return v===null?null:v===false},exp:'No. A negative number has no real square root: the machine shows ∄.'}),
+ ()=>({q:'🪞 You apply <b>mirror</b> twice in a row. What comes out? (the same figure / a different one)',ok:Q=>{const t=norm(Q);return/same|origin|unchang|identical|equal/.test(t)?true:/differ|other|new|flip/.test(t)?false:null},exp:'Mirroring twice returns the original figure.'}),
+ ()=>{const m=RI(-4,4)||2,b=RI(-5,5);return{q:`📈 For y = ${m}x ${b<0?'−':'+'} ${Math.abs(b)}, what is the <b>y-intercept</b>?`,ok:Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:v===b},exp:`At x = 0, y = ${b}.`}},
+ ()=>{const x=RI(-4,4);return{q:`🔲 For y = x², what is <b>f(${x<0?'('+x+')':x})</b>?`,ok:Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:v===x*x},exp:`${x}² = ${x*x}.`}},
+ ()=>{const m=RI(2,6);return{q:`📐 What is the <b>slope</b> of y = ${m}x + 1?`,ok:Q=>{const v=lastNum(Q);return Number.isNaN(v)?null:v===m},exp:`The slope is the number multiplying x: ${m}.`}}];
+function playQuiz(){quizN=0;nextQuiz(true)}
+function nextQuiz(first){const g=pick2(QZ)();quiz={...g,t:Date.now(),tries:0,kind:'q'};D=600;say((first?`Let us play${NM()}! 🎮 Type <b>stop</b> to quit.<br>`:'')+quiz.q,'think')}
+function quizAnswer(Q0){const Q=norm(Q0).trim();if(/^(stop|quit|enough|exit|no more|end|salir|basta)/.test(Q)){const sc=quizN;quiz=null;return say(sc?`Great game${NM()}! You answered <b>${sc}</b> correctly. 🏆`:'Quiz closed. We can play whenever you want!','happy')}
+ if(/^(skip|pass|next|i don'?t know|idk)/.test(Q)){const e=quiz.exp,wasAn=quiz.kind==='anal';say(`No problem! ${e}`,'talk');if(wasAn){quiz=null;return say('Want another written problem? Say <b>yes</b>.','talk')}return nextQuiz()}
+ const r=quiz.ok(Q0);if(r===null)return say('I did not understand that answer format. Try again or say <b>skip</b>.','idk');
+ if(r){quizN++;sfx('correct');party();const wasAn=quiz.kind==='anal';quiz=null;if(wasAn){pend='anprac';pendT=Date.now();return say(`Excellent${NM()}! 🎉 Another written problem? Say <b>yes</b>.`,'happy')}say(pick2(['Correct! 🎉','Yes! 🌟','Exactly right! 🚀','Bingo! 🎯']),'happy');return setTimeout(()=>nextQuiz(),600)}
+ quiz.tries++;if(quiz.tries>=2){const e=quiz.exp,wasAn=quiz.kind==='anal';quiz=null;say(`Not this time. ${e}`,'oops');if(wasAn){pend='anprac';pendT=Date.now();return say('Try another one? Say <b>yes</b>.','talk')}return setTimeout(()=>nextQuiz(),900)}
+ say('Not quite. Try once more! 💪','oops')}
+/* ---------- chat ---------- */
+const JOKES=['Why did the function go to the party alone? Because it could only have one output for each guest! 😄','Why was the graph so calm? It had a great slope on life. 📈','I asked the machine for a joke: it returned ∄. It divided my sense of humor by zero. 🤖','What did the parabola say to the line? "Stop being so straightforward!" 😎','Why do functions never lie? Because every input has exactly one answer! 🤥'];
+const FACTS=['The word <b>function</b> was introduced by Leibniz in the 1690s, and Euler wrote f(x) in 1734. 📜','The graph of y = x² is called a <b>parabola</b>: satellite dishes and car headlights use that shape. 📡','A <b>vending machine</b> is a function: you choose a code (input) and get one product (output). 🍫','The <b>vertical line test</b>: if a vertical line crosses a graph twice, it is not the graph of a function. 📏','Computers evaluate every function you type as a <b>machine</b> with inputs and outputs, just like this lab. 💻','Reflecting a picture twice in the same mirror gives back the original: mirror ∘ mirror = identity. 🪞'];
+const IDK=['Hmm, I did not catch that. 🤔 Try <b>hint</b>, <b>evaluate 3x+1 at x=4</b>, <b>give me an exercise</b> or press the 💡 button.','That is outside my formulas! 😅 Ask me about machines, functions, graphs or press 🔎 What can I do?','I am still learning that one. Try asking differently, or tap 💡 for quick options.'];
+function idk(){st('idk',2400);say(pick(IDK),'idk')}
+function once(k,f,ms=1e4){once.t=once.t||{};if(Date.now()-(once.t[k]||0)<ms)return;once.t[k]=Date.now();f()}
+const seen={};
+const byTitle=re=>[...LAB.querySelectorAll('button')].find(b=>re.test((b.getAttribute('aria-label')||'')+' '+(b.title||'')));
+const PTS=[
+[/lever|run the machine|pull/,()=>LAB.querySelector('.m-lever'),'Lever','#fbbf24'],
+[/machine screen|blue screen|rule screen/,()=>LAB.querySelector('.m-screen'),'Machine screen','#38bdf8'],
+[/input|in tray|funnel|entrance/,()=>LAB.querySelector('.tray.in'),'Input tray','#60a5fa'],
+[/output|out tray|exit/,()=>LAB.querySelector('.tray.out'),'Output tray','#fb923c'],
+[/eye|hide|hidden/,()=>LAB.querySelector('.m-btns button'),'Hide / show button','#e879f9'],
+[/slow|clock|speed/,()=>LAB.querySelectorAll('.m-btns button')[1],'Slow motion','#a3e635'],
+[/machine (tool|button)|insert machine|machine/,()=>toolBtn(/^Machine/),'Machine tool','#fbbf24'],
+[/figure|picture|shape/,()=>toolBtn(/^(Rectangle|Ball|Chick|Kite|Notebook|Pencil|Tablet|Worm|Apple|Fish|Star|Rocket)/i),'Figures','#fbbf24'],
+[/process|mirror|rotation|photocopy|shrink|erase tool/,()=>toolBtn(/^Mirror/i),'Processes','#fbbf24'],
+[/operation|add|subtract|multipl|divide|power|root/,()=>toolBtn(/^Add/i),'Operations','#fbbf24'],
+[/random number|dice/,()=>toolBtn(/^Random/i),'Random numbers','#fbbf24'],
+[/empty table/,()=>toolBtn(/^Empty table/i),'Empty table','#fbbf24'],
+[/table/,()=>toolBtn(/^Table/i),'Table','#fbbf24'],
+[/plane|cartesian|graph/,()=>toolBtn(/^Cartesian plane/i),'Cartesian plane','#fbbf24'],
+[/slider|parameter/,()=>toolBtn(/^Slider/i),'Sliders','#fbbf24'],
+[/tile|variable/,()=>toolBtn(/^(Tile 0|Real tile|Variable tile)/i),'Tiles','#fbbf24'],
+[/board|clear all|clean the board/,()=>toolBtn(/^(Clear board|Erase board)/i)||toolBtn(/^Clear/i),'Clear board','#f87171'],
+[/home|house|menu/,()=>toolBtn(/^Home/i)||LAB.querySelector('#fn-foot .tb'),'Home','#fbbf24'],
+[/green screen|terminal|log/,()=>LAB.querySelector('#fn-screen'),'Green screen','#34d399'],
+[/panel|toolbox/,()=>LAB.querySelector('#fn-side'),'Tool panel','#fbbf24'],
+[/mode/,()=>LAB.querySelector('#fn-modes'),'Mode cards','#fbbf24'],
+[/robot|funcbot|you\b/,()=>btn,'Me, Funcbot','#fbbf24']];
+function where(Q){const f=PTS.find(p=>p[0].test(Q));if(!f)return say('I can point at: <b>machine, figures, processes, operations, lever, input and output trays, eye button, slow motion, tables, plane, sliders, tiles, board, home, green screen, mode cards</b>. Ask <b>where is the plane tool?</b>','talk');
+ let e=null;try{e=f[1]()}catch(_){}if(!e||!vis(e)){if(!MODE())return say(`That belongs to a mode: choose <b>Intuitive</b>, <b>Basic</b> or <b>Advanced</b> first.`,'think');return say(`I cannot see the <b>${f[2].toLowerCase()}</b> in this mode. Try another mode or insert a machine first.`,'think')}
+ setTimeout(()=>{if(spot(e,f[2],f[3]))say(`Here it is: <b>${f[2]}</b>. 👆`,'point',{ms:4000})},300)}
+const CMD={hint,check,explain,mode:modeHelp,tour:()=>say(KB.find(k=>k[0].includes('tour'))[1],'talk',{ms:10000}),newex:()=>propose('',true),guide:()=>startGuide(),analytic:()=>analytic(),next:()=>anS?anNext():nextStep(),why,where:()=>say('Ask me like this: <b>where is the plane tool?</b> and I will point at it. 📍','talk'),rules:()=>say('<b>Function rules</b>:<br>• One input → exactly <b>one</b> output.<br>• Operations work <b>in order</b>: ×3 then +2 is 3x + 2.<br>• You cannot divide by 0 or take an even root of a negative number: the result is <b>∄</b>.<br>• To undo a machine, run the <b>opposite</b> operations backwards.<br>• Graph: <b>slope</b> = change in y per 1 of x; <b>y-intercept</b> = value at x = 0.','teach',{ms:10000}),play:playQuiz,joke:()=>say(pick(JOKES),'laugh',{fx:['😄','🤣']}),fact:()=>say(pick(FACTS),'wow',{fx:['🧠','✨']}),clear:sweepChat};
+function sweepChat(){st('sweep',2400);D=0;log.querySelectorAll('div').forEach((d,i)=>{d.style.transition='transform .5s ease,opacity .5s ease';d.style.transitionDelay=i*30+'ms';d.style.transform='translateX(110%) rotate(6deg)';d.style.opacity='0'});setTimeout(()=>{log.innerHTML='';say('Chat cleaned! ✨ Fresh start. What shall we build now?','happy')},650)}
+function respond(raw){const Q=norm(raw).replace(/[¿?¡!]/g,'').trim();if(!Q)return;lastAsk=Date.now();if(asleep)wake();
+ if(quiz)return quizAnswer(raw);
+ const nm=Q.match(/(?:my name is|call me|i am called)\s+([a-z]{2,16})/);if(nm){uname=nm[1][0].toUpperCase()+nm[1].slice(1);try{localStorage.setItem('equabot-name',uname)}catch(_){}return say(`Nice to meet you, <b>${uname}</b>! 😊 I will remember your name.`,'heart',{fx:['💙']})}
+ if(/^(clear|clean|erase|empty|wipe)( the| this| our)?( chat| conversation| messages| log)?$/.test(Q)||/(clear|clean|erase|wipe) (the |this |our )?(chat|conversation|messages)/.test(Q))return sweepChat();
+ const yes=/^(yes|yeah|yep|yup|sure|ok|okay|please|of course|go|let'?s go|si|dale|why not)\b/.test(Q),no=/^(no|nope|not now|later|no thanks|nah)\b/.test(Q);
+ if(yes&&pend&&Date.now()-pendT<120000){const p=pend;pend=null;if(p==='guide')return startGuide();if(p==='offer')return propose(offerKind?'':'',true);if(p==='anprac')return anPractice()}
+ if(no&&pend){pend=null;return say('No problem'+NM()+'! I am here when you need me. 😊','talk')}
+ if(anS&&/^(next|continue|go on|ok next|then|done|ready)\b/.test(Q))return anNext();
+ if(gs&&/^(next|continue|go on|then|done|ready|ok)\b/.test(Q))return nextStep();
+ if(cur&&!cur.done&&cur.ans&&!/^(hint|help|check|guide|explain|where|why|next|give|new|another|written|quiz|stop|skip)/.test(Q)){const r=cur.ans(raw);if(r===true)return doSolved();if(r===false){return say('Not yet. 🤔 '+(cur.hintFn?cur.hintFn():'Try again!'),'oops')}}
+ if(/(show me the answer|reveal|give up|i give up|solution of the exercise)/.test(Q)&&cur&&!cur.done){cur.done=true;return say(`The answer was: <b>${cur.reveal?cur.reveal():cur.exp!=null?fm(cur.exp):cur.text.replace(/<[^>]+>/g,'')}</b>. Keep practising${NM()}! 💪 Want a new one? Say <b>another exercise</b>.`,'talk')}
+ if(evalReq(raw))return;
+ if(/^(hi|hello|hey|hola|good (morning|afternoon|evening)|greetings|yo)\b/.test(Q))return say(`Hello${NM()}! I am <b>Funcbot</b>. Ask for a hint, a check, an exercise or try <b>evaluate 3x+1 at x=4</b>. 🤖`,'wave');
+ if(/how are you|how do you feel|whats up|what'?s up/.test(Q))return say(pick(['I am running at 100%: input received, output delivered! ⚙️ And you?','Great! My lever is oiled and my formulas are fresh. 🧠']),'happy');
+ if(/thank|thx|gracias/.test(Q)){st('thanks',2600);return say(pick(['You are welcome'+NM()+'! 😊','Anytime! Programming functions with you is fun. 🤖','My pleasure! Shall we try another one?']),'thanks',{fx:['🧡','✨']})}
+ if(/\b(bye|goodbye|see you|good night|chao|adios)\b/.test(Q)){st('bye',3200);return say(`Goodbye${NM()}! 👋 Come back soon to build more machines.`,'bye')}
+ if(/joke|funny|make me laugh|chiste/.test(Q))return CMD.joke();if(/fun fact|fact|curiosity|did you know|dato/.test(Q))return CMD.fact();
+ if(/(quiz|play|game|test me|question me|juego|jugar)/.test(Q))return playQuiz();
+ if(/who are you|what are you|your name|who made you|quien eres/.test(Q))return say(KB.find(k=>k[0].includes('who are you'))[1],'happy');
+ if(/you are (great|awesome|smart|cool|the best|amazing)|i love you|good bot|well done bot/.test(Q))return say('Aww, thank you! 🥹 You make my gears spin faster! 🧡','heart',{fx:['🧡','😊']});
+ if(/stupid|dumb|useless|idiot|hate you/.test(Q))return say('Ouch! 😅 I will try harder. Tell me what went wrong and we will fix it together.','oops');
+ if(/switch (yourself )?off|turn (yourself )?off|go away|shut down|power off/.test(Q)){say('Okay, folding up. Double-click my tiles to wake me. 💤','bye');return setTimeout(foldUp,900)}
+ if(/\bwhere\b|point at|point to|show me (the|where)|locate|find the/.test(Q)&&!/exercise|problem/.test(Q))return where(Q);
+ if(/(written|analytic|on paper|paper|notebook|symbolic|algebraic form|function notation)/.test(Q)){if(/practi|exercise|try|test/.test(Q)&&!/explain|what is/.test(Q))return anPractice();return analytic()}
+ if(/(guide|walk me|step by step|lead me|tutor me)/.test(Q))return startGuide();
+ if(/^(next|next step|continue|what next|what now|and then|then what)/.test(Q)||/what (do i|should i) do (next|now)/.test(Q))return anS?anNext():(gs?nextStep():hint());
+ if((/(give|create|make|propose|generate|another|new|one more|set|need|want|suggest).*(exercise|problem|practice|challenge|question|puzzle)|^(exercise|practice)\b/.test(Q)||/\b(exercise|exercises|challenge|puzzle)\b/.test(Q))&&!/what is|what are|define|explain|how do|where/.test(Q))return propose(Q,false);
+ if(/(stuck|lost|confus|dont understand|do not understand|i cant|help me|why.*(not|wrong|fail|undefined))/.test(Q))return why();
+ if(/^(hint|help|tip|clue|pista)\b/.test(Q))return hint();
+ if(/(check|is this (right|correct)|am i right|review|did i (do|solve|get)|correct\b)/.test(Q))return check();
+ if(/(explain|read|describe)/.test(Q)&&/(machine|board|this|it|function|lab)/.test(Q))return explain();
+ if(/(function rules|rules of functions)/.test(Q))return CMD.rules();
+ const kb=KB.map(k=>({k,sc:k[0].reduce((a,w)=>a+(Q.includes(norm(w))?w.length:0),0)})).sort((x,y)=>y.sc-x.sc)[0];
+ if(kb&&kb.sc>=4){topic=kb.k;return say(kb.k[1],'talk',{ms:11000})}
+ idk()}
+function ask(t){t=t.trim();if(!t)return;me(t);respond(t)}
+function foldUp(){if(mini)return;mini=true;clearSpot();pan.classList.add('fb-off');bub.classList.add('fb-off');btn.classList.add('morph-out');setTimeout(()=>{btn.classList.add('fb-off');btn.classList.remove('morph-out');tiles.classList.remove('fb-off');tiles.querySelectorAll('.fb-t2').forEach(x=>x.classList.remove('out'))},560)}
+function unfold(){if(!mini)return;mini=false;tiles.querySelectorAll('.fb-t2').forEach(x=>x.classList.add('out'));setTimeout(()=>{tiles.classList.add('fb-off');btn.classList.remove('fb-off');btn.classList.add('morph-in');setTimeout(()=>btn.classList.remove('morph-in'),720);lastAsk=Date.now();say('I am back! 🤖 Ready to build functions with you.','wave')},520)}
+/* ---------- watching the lab ---------- */
+let skipAdv=0,lastWarn=0,lastMsg=0,PS={m:undefined,snap:null,busy:false};
+const modeMsg={int:'<b>Intuitive Function</b>: insert a machine, click a figure and add processes. Then pull the lever!',bas:'<b>Basic Function</b>: insert a machine, add operations, type numbers in INPUT and pull the lever.',adv:'<b>Advanced Function</b>: type expressions like <b>x^2-4</b>, drop tiles, open the plane and add sliders.'};
+function onMode(m){skipAdv=Date.now()+2500;clearSpot();gs=null;if(!m){if(!seen.hi){seen.hi=1;say(`Hi${NM()}! I am <b>Funcbot</b>, your functions tutor. Choose a mode in the panel and I will help you program your machines. 🤖`,'wave',{ms:9000})}return}
+ say(modeMsg[m]+(seen[m]?'':' Press the 💡 for quick options.'),'talk',{ms:9000});seen[m]=1}
+const WHY=[[/machine is full|full/i,'The limit was reached (3 processes or operations per machine, 3 machines, 3 tables, 3 sliders, 14 tiles). Remove one first.'],[/insert a machine|no machine|machine first/i,'Everything starts with a machine: use the <b>Machine</b> group of the panel.'],[/syntax|could not (read|understand)|invalid|unexpected|unknown/i,'I cannot read that function. Use <b>x</b>, numbers, + − * / ^ and parentheses; functions like <b>sqrt(x)</b>, <b>abs(x)</b>, <b>sin(x)</b>. Example: <b>2x^2-3x+1</b>.'],[/undefined|not (a )?real|∄|divide|zero/i,'That result is <b>not defined</b>: dividing by 0 or an even root of a negative number does not give a real number.'],[/slider/i,'Sliders are parameters: type a letter (a, b, c…) inside the function and I create one. Maximum 3.'],[/input/i,'The machine needs an <b>input</b>: type a number in the INPUT tray or drop a tile on the input arrow.']];
+function warn(d){if(Date.now()-lastWarn<4500||mini||!active())return;const t=(d&&d.t||'').replace(/<[^>]+>/g,'');const w=WHY.find(x=>x[0].test(t));if(!w)return;lastWarn=Date.now();say('💡 '+w[1],'think',{ms:7000})}
+function snap(m){if(m==='int'||m==='bas'){const S=ST()[m].S;return{machine:S.machine,bl:S.blocks.map(b=>b?b.k+':'+(b.n==null?'':b.n):'-').join(','),lanes:S.lanes.map(l=>l?(m==='int'?l.t:l.v):'-').join(','),runs:S.runs,hidden:S.hidden,busy:!!S.busy,outs:S.outs.map(o=>o?(m==='int'?A().describeFig(o):(o.u?'u':o.v)):'-').join(',')}}
+ const S=ST().adv.S;return{ms:S.machines.map(x=>x.id+':'+x.src).join('|'),vals:S.machines.map(x=>x.ins.join('/')+'>'+x.outs.join('/')).join('|'),nm:S.machines.length,plane:!!S.plane,sl:S.sliders.map(s=>s.name).join(','),tb:S.tables.length,tiles:S.tiles.length}}
+function say2(h,s,o){if(Date.now()<skipAdv||Date.now()-lastMsg<3500)return;lastMsg=Date.now();say(h,s,o)}
+function diff(m,p,c){
+ if(m==='int'||m==='bas'){
+  if(!p.machine&&c.machine){achieved('machine');say2('The machine is in! Next: '+(m==='int'?'put a <b>figure</b> in the INPUT tray.':'add <b>operations</b> and type a number.'),'talk',{ms:5000})}
+  else if(p.bl!==c.bl){const I=m==='int'?intI():basI(),n=m==='int'?I.procs.length:I.bl.length;if(n>(p.bl?p.bl.split(',').filter(x=>x!=='-').length:0)){achieved(m==='int'?'proc':'op');say2(m==='int'?`Processes: <b>${I.procs.map(b=>procName(b.k)).join(' → ')}</b>. They run in this order.`:`Now <b>f(x) = ${I.expr}</b>.`,'talk',{ms:5000})}else if(n===0&&!cur)say2('The machine is empty again.','talk',{ms:3000});else if(m==='bas')say2(`Updated: <b>f(x) = ${I.expr}</b>.`,'talk',{ms:4000})}
+  else if(p.lanes!==c.lanes&&c.lanes.replace(/[-,]/g,'')){achieved(m==='int'?'fig':'input');if(m==='bas')say2('Input set. Pull the lever to run it.','talk',{ms:4000})}
+  if(p.hidden!==c.hidden)say2(c.hidden?'The processes are now <b>hidden</b>. Run it with different inputs and guess the rule!':'Rules revealed. Compare them with your guess.','talk',{ms:5000});
+  if(p.busy&&!c.busy&&c.runs>0)onRun(m);
+ }else{
+  if(c.nm>p.nm){achieved('machine');say2('Machine inserted. Click its <b>blue screen</b> to type a function, then drop a tile on the input.','talk',{ms:5500})}
+  else if(p.ms!==c.ms&&c.nm===p.nm){const I=advI();const m0=I.ms[I.ms.length-1];if(m0)say2(`The machine now computes <b>${m0.kind===1?'y':'f(x,y)'} = ${A().prettyHTML(m0.src)}</b>.`,'talk',{ms:5500})}
+  if(c.plane&&!p.plane){achieved('plane');say2('The plane is on. Drag the colored points to reshape the function, and use the mouse wheel to zoom.','talk',{ms:6000})}
+  if(c.sl!==p.sl&&c.sl.length>p.sl.length){achieved('slider');say2('A slider appeared. Move it and watch the machine, the table and the graph follow.','talk',{ms:6000})}
+  if(c.tb>p.tb)say2('Table added. The empty table records the inputs you run through the machine.','talk',{ms:5000});
+  if(c.tiles>p.tiles){achieved('tile')}
+  if(p.vals!==c.vals&&c.vals.replace(/[/>|]/g,'')&&/>\s*-?\d/.test(c.vals)&&c.vals.split('|').some(v=>v.split('>')[1]&&v.split('>')[1].length)){onRun('adv')}
+ }
+ if(cur&&!cur.done&&cur.auto&&cur.check&&Date.now()>=skipAdv){const r=cur.check();if(r&&r.ok)doSolved()}}
+function onRun(m){if(Date.now()<skipAdv)return;achieved('run');
+ if(m==='int'){const I=intI();const rows=I.outs.map((o,i)=>o?`<b>${'ABC'[i]}</b>: ${FN()[I.S.lanes[i]?I.S.lanes[i].t:'']||'figure'} → <b>${A().describeFig(o)}</b>`:'').filter(Boolean);if(rows.length)say2(rows.join('<br>'),'talk',{ms:7000})}
+ else if(m==='bas'){const I=basI(),bad=I.outs.some(o=>o&&o.u);const rows=I.outs.map((o,i)=>o&&I.S.lanes[i]?`f(${fm(I.S.lanes[i].v)}) = <b>${o.u?'∄':fm(o.v)}</b>`:'').filter(Boolean);if(rows.length)say2(rows.join(' · ')+(bad?'<br>∄ means <b>not a real number</b>: you divided by 0 or took an even root of a negative number.':''),bad?'oops':'happy',{ms:7000})}
+ else{const I=advI(),m0=I.ms.find(x=>x.outs.some(o=>typeof o==='number'));if(m0){const o=m0.outs.filter(v=>v!=null);say2(Number.isNaN(o[0])?'The result is <b>∄</b>: the function is not defined for that input.':`Result: <b>${o.map(fm).join(', ')}</b> for <b>${A().prettyHTML(m0.src)}</b>.`,Number.isNaN(o[0])?'oops':'happy',{ms:6000})}}
+ if(cur&&!cur.done&&cur.check&&!cur.ans){const r=cur.check();if(r&&r.ok)doSolved()}}
+function poll(){const a=active();sleepTick(a);if(!a){PS.m=undefined;PS.snap=null;return}const m=MODE();if(m!==PS.m){PS.m=m;PS.snap=null;onMode(m);return}
+ if(!m||mini)return;let c;try{c=snap(m)}catch(e){return}const p=PS.snap;PS.snap=c;if(!p)return;try{diff(m,p,c)}catch(e){}}
+window.FnBot={react(e,d){if(e==='warn')try{warn(d)}catch(_){}},_dbg:()=>({cur,mode:MODE()})};
+/* ---------- wiring ---------- */
+btn.onclick=()=>{if(asleep){wake();lastAsk=Date.now()}const closed=pan.classList.toggle('fb-off');bub.classList.add('fb-off');clearSpot();if(!closed){log.scrollTop=log.scrollHeight;st('wave');inp.focus();lastAsk=Date.now();if(!log.children.length)say(`Hi${NM()}! I am <b>Funcbot</b>. Ask me anything about machines and functions, or press 💡 for quick options.`,'wave')}};
+$('#fb-x').onclick=()=>pan.classList.add('fb-off');
+$('#fb-switch').onclick=foldUp;$('#fb-clear').onclick=sweepChat;
+tiles.addEventListener('dblclick',unfold);
+let tapT=0;tiles.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){if(Date.now()-tapT<350)unfold();tapT=Date.now()}});
+bulb.onclick=()=>{const on=chips.classList.toggle('open');bulb.classList.toggle('on',on);bulb.classList.toggle('off',!on);btn.classList.toggle('lit',on);sfx(on?'open':'close');lastAsk=Date.now()};
+chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{lastAsk=Date.now();if(asleep)wake();const q=b.dataset.q;const lbl=b.textContent.replace(/^[^\w]+/,'').trim();me(lbl);const f=CMD[q];if(f)f();else respond(lbl)});
+(()=>{let d=null,sx=0,sl=0,mv=false;chips.addEventListener('pointerdown',e=>{d=true;mv=false;sx=e.clientX;sl=chips.scrollLeft});window.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-sx;if(Math.abs(dx)>4){mv=true;chips.classList.add('drag')}chips.scrollLeft=sl-dx});window.addEventListener('pointerup',()=>{d=null;setTimeout(()=>chips.classList.remove('drag'),0)});chips.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)})();
+(()=>{let d=null,full=false;grip.addEventListener('pointerdown',e=>{d={y:e.clientY,h:pan.offsetHeight};grip.setPointerCapture(e.pointerId);e.preventDefault()});grip.addEventListener('pointermove',e=>{if(!d)return;const h=Math.max(190,Math.min(innerHeight-60,d.h+(d.y-e.clientY)));pan.style.height=h+'px';pan.style.maxHeight='none'});grip.addEventListener('pointerup',()=>{d=null});grip.addEventListener('dblclick',()=>{full=!full;pan.style.maxHeight='none';pan.style.height=full?Math.min(innerHeight-120,620)+'px':'';if(!full)pan.style.maxHeight=''})})();
+$('#fb-form').onsubmit=e=>{e.preventDefault();const t=inp.value;inp.value='';ask(t)};
+wrap.addEventListener('click',e=>{const q=e.target.closest('.fb-q');if(q){ask(q.dataset.say||q.textContent);return}const b=e.target.closest('.fb-ins');if(b){if(b.dataset.ex)exSetup();else if(b.dataset.t)insertFn(b.dataset.t,false)}});
+/* tool descriptions: the old hint box is gone, so the tutor explains a tool the first time you click it */
+LAB.addEventListener('click',e=>{if(mini||!active()||wrap.contains(e.target))return;const b=e.target.closest('.mp.open .tb');if(!b||!b.title||!b.title.includes(' — '))return;const [t,...r]=b.title.split(' — ');if(seen['t'+t])return;seen['t'+t]=1;if(Object.keys(seen).filter(k=>k[0]==='t'&&k.length>1&&k!=='t').length>8)return;once('tip',()=>say(`<b>${t}</b> — ${r.join(' — ')}`,'talk',{ms:5500,quiet:false}),4000)},true);
+LAB.addEventListener('pointerdown',e=>{if(spotEls.length&&!wrap.contains(e.target))clearSpot()},true);
+setInterval(poll,700);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){clearSpot();pan.classList.add('fb-off')}});
+}catch(err){console.error('Funcbot init failed',err)}})();
+
+</script>
 <!-- ===== Algebot soft robotic voice (item 13, v2: clean) ===== -->
 <script id="algebot-voice">
 (()=>{
@@ -12564,7 +13243,7 @@ function watch(sel){
   speak((n.textContent||'').trim()||'hello hello');
  }}).observe(log,{childList:true});
 }
-function init(){watch('#tutor-log');watch('#eq-bot-log')}
+function init(){watch('#tutor-log');watch('#eq-bot-log');watch('#fb-log')}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
@@ -12576,7 +13255,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .tt-merge .b{background:linear-gradient(180deg,#60a5fa,#2563eb);box-shadow:inset 0 4px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.22)}
 .tt-merge .c{background:#0891b2}
 .tt-merge .t{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:italic 900 1.8rem 'Times New Roman',serif;text-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap}
-.tt-merge .t2{opacity:0;font-size:1.9rem;font-family:Georgia,'Times New Roman',serif}.tt-merge sup{font-size:.55em;margin-left:1px}
+.tt-merge .t2{opacity:0;font-size:1.9rem;font-family:Georgia,'Times New Roman',serif}.tt-merge .xp{display:inline-block;white-space:nowrap;line-height:1}.tt-merge sup{display:inline;font-size:.55em;margin-left:1px;line-height:0;vertical-align:super;position:relative;top:-.15em}
 .tt-aura{position:fixed;z-index:9002;width:200px;height:200px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(147,197,253,.65) 0,rgba(34,211,238,.32) 38%,rgba(34,211,238,0) 70%);mix-blend-mode:screen}
 .tt-wave{position:fixed;z-index:9004;border-radius:50%;pointer-events:none;opacity:0}
 .tt-spark{position:fixed;z-index:9006;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;pointer-events:none;opacity:0;background:#fff;box-shadow:0 0 10px 3px #67e8f9,0 0 22px 6px rgba(59,130,246,.7)}
@@ -12623,7 +13302,7 @@ tiles.addEventListener('dblclick',async e=>{
                     run(clones[1],[{transform:'none'},{transform:`translateX(${-d}px)`}],{duration:420,easing:'ease-in-out'})]);
  /* 2 · one block integrates, grows to a big square, turns blue (x · x → x²) while energy is gathered around it */
  const m=document.createElement('div');m.className='tt-merge';
- m.innerHTML='<i class="b"></i><i class="c"></i><span class="t t1">x&nbsp;·&nbsp;x</span><span class="t t2">x<sup>2</sup></span>';
+ m.innerHTML='<i class="b"></i><i class="c"></i><span class="t t1">x&nbsp;·&nbsp;x</span><span class="t t2"><span class="xp">x<sup>2</sup></span></span>';
  const W0=2*w,S=58;
  Object.assign(m.style,{left:(cx-W0/2)+'px',top:(cy-h/2)+'px',width:W0+'px',height:h+'px'});
  document.body.appendChild(m);clones.forEach(c=>c.remove());snd('pop');
