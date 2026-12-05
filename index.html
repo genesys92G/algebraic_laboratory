@@ -10896,11 +10896,12 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     'use strict';
 
     /* ===== 1 · CONFIGURATION (paste your own values) ===== */
-    const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';           // e.g. https://abcdxyz.supabase.co
-    const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_PUBLIC_KEY_HERE';   // Project Settings ▸ API ▸ "anon" "public" key (never the service_role key!)
-    const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    const SUPABASE_URL = 'https://gczqqpqypequpkyyaavw.supabase.co';   // Project URL (Settings ▸ Data API ▸ API URL, without /rest/v1/)
+    const SUPABASE_KEY = 'sb_publishable_orvouE7SFm6DMOP-28g0eA_xXtvzVgb';        // Settings ▸ API Keys ▸ Publishable key (sb_publishable_...). Never use a Secret / service_role key here!
+    const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
     const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
-    const configured = () => /^https:\/\/\S+$/.test(SUPABASE_URL) && !/PASTE_/.test(SUPABASE_URL + SUPABASE_ANON_KEY) && SUPABASE_ANON_KEY.length > 30;
+    const configured = () => /^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/i.test(SUPABASE_URL.trim()) && !/PASTE_/.test(SUPABASE_URL + SUPABASE_KEY) && SUPABASE_KEY.trim().length > 20;
+    const configMsg = () => /PASTE_/.test(SUPABASE_KEY) ? 'Supabase is not connected yet: the publishable key is missing. Open the HTML file in a text editor, find SUPABASE_KEY (in the “online-mode” script) and paste your key (sb_publishable_…).' : 'The SUPABASE_URL value looks wrong. It must look like https://xxxxxxxx.supabase.co (no /rest/v1/ at the end).';
 
     /* ===== 2 · helpers ===== */
     const $ = (s, r = document) => r.querySelector(s);
@@ -10959,7 +10960,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         if (clients[role]) return clients[role];
         await loadSB();
         /* separate storage keys let a teacher and a student be signed in at the same time in one browser (handy for testing) */
-        clients[role] = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storageKey: 'algebra-lab-online-' + role, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 10 } } });
+        clients[role] = window.supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ''), SUPABASE_KEY.trim(), { auth: { storageKey: 'algebra-lab-online-' + role, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 10 } } });
         return clients[role];
     }
     function friendly(e) {
@@ -10992,7 +10993,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         snd('open');
         const card = h('div', { class: 'ol-card' }, xBtn(),
             h('div', { class: 'ol-kick' }, 'Online mode'), h('h2', { class: 'ol-title' }, 'Are you a …?'), h('p', { class: 'ol-sub' }, 'Choose how you want to join the online classroom.'),
-            !configured() && h('p', { class: 'ol-err' }, '⚠ Supabase is not configured yet. Open the HTML file, find <b>SUPABASE_URL</b> and <b>SUPABASE_ANON_KEY</b> in the “online-mode” script and paste your project values.'),
+            !configured() && h('p', { class: 'ol-err' }, '⚠ ' + esc(configMsg())),
             h('div', { class: 'ol-roles' },
                 h('button', { class: 'ol-role', type: 'button', onclick: openTeacherLogin }, h('span', { class: 'ri', html: ICON.teacher }), h('b', {}, 'Teacher'), h('span', {}, 'Create a class, share a code and follow your students live.')),
                 h('button', { class: 'ol-role', type: 'button', onclick: () => openStudentLogin() }, h('span', { class: 'ri', html: ICON.student }), h('b', {}, 'Student'), h('span', {}, 'Join a class with the 6-character code from your teacher.'))));
@@ -11013,7 +11014,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         const err = h('div', { class: 'ol-err', role: 'alert' }), resume = h('div', {});
         const go = async signup => {
             err.style.color = '';
-            if (!configured()) { err.textContent = 'Supabase is not configured yet (see SUPABASE_URL in the code).'; return; }
+            if (!configured()) { err.textContent = configMsg(); return; }
             const em = email.value.trim(), pw = pass.value;
             if (!/^\S+@\S+\.\S+$/.test(em)) { err.textContent = 'Type a valid e-mail.'; email.focus(); return; }
             if (pw.length < 6) { err.textContent = 'The password needs at least 6 characters.'; pass.focus(); return; }
@@ -11065,7 +11066,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     let M = null, stu = null, answered = {};
     async function joinClass(code, name, errBox, btn) {
         errBox.style.color = '#fde68a'; errBox.textContent = 'Connecting…';
-        if (!configured()) { errBox.style.color = ''; errBox.textContent = 'Online mode is not configured yet. Ask your teacher.'; return; }
+        if (!configured()) { errBox.style.color = ''; errBox.textContent = 'Online mode is not connected yet. Ask your teacher.'; return; }
         busy(btn, true);
         try {
             const sb = await client('student');
