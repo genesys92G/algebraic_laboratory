@@ -990,6 +990,32 @@
             .ol-student .ol-phone { max-width:100%; width:100%; min-height:72vh; border-radius:22px; border-width:2px; padding:6px; }
             .ol-student .ol-phone-in { border-radius:16px; }
         }
+        /* ===== stage (whiteboard / PDF), several activities, student navigation ===== */
+        .ol-stage { position:fixed; inset:0; z-index:29770; display:flex; flex-direction:column; background:#0a0d1c; color:#e2e8f0; font-family:Inter,system-ui,sans-serif; }
+        .ol-stage-h,.ol-stage-t { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 12px; border-bottom:1px solid rgba(248,113,113,.25); background:linear-gradient(100deg,#450a0a,#1a0b12 70%); }
+        .ol-stage-t { background:#111527; } .ol-stage-h b { color:#fff; } .ol-stage .sp { flex:1; }
+        .ol-stage-b { flex:1; min-height:0; overflow:auto; display:flex; align-items:center; justify-content:center; padding:8px; }
+        .ol-tb { min-width:36px; height:36px; padding:0 9px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:#fff; font:800 .95rem Inter,system-ui,sans-serif; cursor:pointer; }
+        .ol-tb:hover { background:rgba(255,255,255,.18); } .ol-tb.on { background:#dc2626; border-color:#fecaca; }
+        .ol-tb.t-x2 { background:#3b82f6; } .ol-tb.t-x { background:#22c55e; } .ol-tb.t-u { background:#facc15; color:#1e293b; } .ol-tb.t-nx2 { background:#ef4444; } .ol-tb.t-nx { background:#f87171; } .ol-tb.t-nu { background:#fb923c; }
+        .ol-tb[class*="t-"].on { outline:3px solid #fff; }
+        .ol-tsep { width:1px; height:26px; background:rgba(255,255,255,.22); margin:0 4px; }
+        .ol-cvwrap { position:relative; width:100%; max-width:calc((100vh - 120px) * 16 / 9); aspect-ratio:16/9; margin:0 auto; align-self:flex-start; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.5); flex:none; }
+        .ol-stage .ol-cvwrap { max-width:calc((100vh - 150px) * 16 / 9); align-self:center; }
+        .ol-cvwrap canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+        .ol-cvtxt { position:absolute; z-index:3; background:rgba(255,255,255,.9); border:2px dashed #2563eb; border-radius:6px; font-weight:700; padding:0 4px; min-width:140px; outline:none; font-family:Inter,system-ui,sans-serif; }
+        .ol-scrcol { flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; }
+        .ol-scrbar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; color:#fff; }
+        .ol-scrbox { flex:1; min-height:0; overflow:auto; display:flex; align-items:stretch; justify-content:center; }
+        .ol-student main.scr { padding:8px; align-items:stretch; justify-content:stretch; }
+        .ol-frame { width:100%; height:100%; min-height:60vh; border:0; border-radius:12px; background:#fff; }
+        .ol-stcol { display:flex; flex-direction:column; gap:10px; width:100%; max-width:520px; align-items:stretch; } .ol-stcol .ol-phone { max-width:none; }
+        .ol-nav { display:flex; align-items:center; gap:10px; justify-content:space-between; } .ol-navm { text-align:center; flex:1; } .ol-navm b { display:block; color:#fff; } .ol-navm small { color:#94a3b8; }
+        .ol-dots { display:flex; gap:6px; justify-content:center; margin-top:5px; flex-wrap:wrap; }
+        .ol-dot { width:12px; height:12px; border-radius:50%; border:2px solid #64748b; background:transparent; padding:0; cursor:pointer; } .ol-dot.done { background:#22c55e; border-color:#22c55e; } .ol-dot.on { box-shadow:0 0 0 3px rgba(248,113,113,.65); }
+        .ol-btn.pulse { animation:ol-pulse 1.2s ease-in-out infinite; } @keyframes ol-pulse { 50% { box-shadow:0 0 0 6px rgba(248,113,113,.4); } }
+        .ol-ck { width:18px; height:18px; accent-color:#ef4444; flex:none; } .ol-selbar { background:rgba(2,6,23,.35); }
+
         @media(max-width:900px) { .ol-teacher { grid-template-columns:1fr; grid-template-rows:auto minmax(260px,1fr) 300px 220px; overflow:auto; } .ol-top { grid-column:1; } .hub-circles { flex-wrap:wrap; } }
 
         /* ===================== V14 · SANDWICH TILES =====================
@@ -10900,6 +10926,8 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     const SUPABASE_KEY = 'sb_publishable_orvouE7SFm6DMOP-28g0eA_xXtvzVgb';        // Settings ▸ API Keys ▸ Publishable key (sb_publishable_...). Never use a Secret / service_role key here!
     const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
     const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    const PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     const configured = () => /^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/i.test(SUPABASE_URL.trim()) && !/PASTE_/.test(SUPABASE_URL + SUPABASE_KEY) && SUPABASE_KEY.trim().length > 20;
     const configMsg = () => /PASTE_/.test(SUPABASE_KEY) ? 'Supabase is not connected yet: the publishable key is missing. Open the HTML file in a text editor, find SUPABASE_KEY (in the “online-mode” script) and paste your key (sb_publishable_…).' : 'The SUPABASE_URL value looks wrong. It must look like https://xxxxxxxx.supabase.co (no /rest/v1/ at the end).';
 
@@ -10928,7 +10956,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         student: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.2 2.7 3 6 3s6-1.8 6-3v-5"/><path d="M22 9v6"/></svg>',
         wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0120 0"/><path d="M5.5 12.5a10 10 0 0113 0"/><path d="M9 16a5 5 0 016 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>'
     };
-    const TYPES = { mc: ['🔘', 'Multiple choice'], tf: ['✅', 'True / False'], open: ['✍️', 'Open answer'], info: ['📄', 'Text / information'], tiles: ['🥪', 'Tile puzzle (coming soon)'] };
+    const TYPES = { mc: ['🔘', 'Multiple choice'], tf: ['✅', 'True / False'], open: ['✍️', 'Open answer'], info: ['📄', 'Text / information'], tiles: ['🥪', 'Tile puzzle (coming soon)'], pdf: ['📑', 'PDF / presentation'], link: ['🔗', 'Presentation link'] };
     const DEF_TEXTS = { welcome: 'Welcome to class!', footer: '' };
     const DEF_DESIGN = { ac: '#b91c1c', bg: '#f8fafc', fg: '#0f172a', fs: 15 };
     const DEF_OPTS = { showAnswers: false, late: true, shuffle: false, timer: 0 };
@@ -10960,7 +10988,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         if (clients[role]) return clients[role];
         await loadSB();
         /* separate storage keys let a teacher and a student be signed in at the same time in one browser (handy for testing) */
-        clients[role] = window.supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ''), SUPABASE_KEY.trim(), { auth: { storageKey: 'algebra-lab-online-' + role, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 10 } } });
+        clients[role] = window.supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ''), SUPABASE_KEY.trim(), { auth: { storageKey: 'algebra-lab-online-' + role, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 30 } } });
         return clients[role];
     }
     function friendly(e) {
@@ -10970,7 +10998,8 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         if (/already registered/i.test(m)) return 'This e-mail already has an account. Press “Enter” to sign in.';
         if (/Anonymous sign-ins are disabled/i.test(m)) return 'Anonymous sign-ins are disabled in Supabase (Authentication ▸ Sign In / Providers ▸ Anonymous).';
         if (/Failed to fetch|NetworkError|Load failed|Could not load/i.test(m)) return 'No connection to the server. Check your internet and try again.';
-        if (/schema cache|does not exist/i.test(m)) return 'The database is not set up yet. Run supabase_setup.sql in the Supabase SQL Editor.';
+        if (/bucket not found/i.test(m)) return 'File storage is not set up. Run supabase_update_v2.sql in the Supabase SQL Editor.';
+        if (/schema cache|does not exist|activities_type_check/i.test(m)) return 'The database is not set up or not updated yet. Run supabase_setup.sql and supabase_update_v2.sql in the Supabase SQL Editor.';
         if (/row-level security|permission denied/i.test(m)) return 'The database rules refused this action. Make sure supabase_setup.sql was run and your e-mail is in the teachers table.';
         if (/rate limit|too many/i.test(m)) return 'Too many attempts. Wait a moment and try again.';
         return m;
@@ -11079,7 +11108,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     async function openStudent(w) {
         closeLayer(); stopStudent(); document.querySelector('.ol-student')?.remove();
-        M = { studentId: w.student_id, classId: w.class_id, className: w.class_name, code: '', status: w.status, live: w.live_activity_id, ended: false, conn: false, teacherOn: false };
+        M = { studentId: w.student_id, classId: w.class_id, className: w.class_name, code: '', status: w.status, live: idsOf(w), screen: w.screen || null, look: JSON.stringify([w.texts, w.design]), idx: 0, stage: makeStage(false, null), ended: false, conn: false, teacherOn: false };
         S.texts = Object.assign({}, DEF_TEXTS, w.texts); applyDesign(w.design); answered = {};
         M.chip = h('b', { style: 'font-size:.85rem' }, 'Connecting…');
         const head = h('header', {}, h('div', { class: 'ol-brand' }, h('i', { html: ICON.wifi }), h('div', {}, h('b', {}, esc(w.class_name || 'Online class')), h('small', {}, 'Student · ' + esc(S.name)))), h('div', { class: 'ol-chip' }, h('small', {}, 'Status'), M.chip), h('div', { class: 'sp' }), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: leave }, 'Leave class'));
@@ -11092,37 +11121,43 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     function subscribeStudent() {
         chS = sbS.channel('class-' + M.classId, { config: { presence: { key: M.studentId } } })
             .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'classes', filter: 'id=eq.' + M.classId }, p => onClassRow(p.new))
+            .on('broadcast', { event: 'wb' }, p => { if (M && M.stage) M.stage.apply(p.payload); })
             .on('presence', { event: 'sync' }, () => { const st = chS.presenceState(); M.teacherOn = Object.values(st).some(ms => ms.some(m => m.role === 'teacher')); setStuChip(); })
             .subscribe(st => {
-                if (st === 'SUBSCRIBED') { M.conn = true; chS.track({ role: 'student', name: S.name }); syncClass(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') M.conn = false;
+                if (st === 'SUBSCRIBED') { M.conn = true; chS.track({ role: 'student', name: S.name }); studentHello(); syncClass(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') M.conn = false;
                 setStuChip();
             });
     }
     async function syncClass() {
         if (!M || !sbS) return;
-        const { data } = await sbS.from('classes').select('status,live_activity_id,texts,design').eq('id', M.classId).maybeSingle();
+        const { data } = await sbS.from('classes').select('status,live_activity_id,live_ids,screen,texts,design').eq('id', M.classId).maybeSingle();
         if (data) onClassRow(data);
     }
+    function idsOf(r) { return (r.live_ids && r.live_ids.length) ? r.live_ids : (r.live_activity_id ? [r.live_activity_id] : []); }
     function onClassRow(row) {
         if (!M || !row) return;
         if (row.texts) S.texts = Object.assign({}, DEF_TEXTS, row.texts);
         if (row.design) applyDesign(row.design);
-        const changed = row.status !== M.status || (row.live_activity_id || null) !== (M.live || null);
+        const ids = idsOf(row), scr = row.screen || null, look = JSON.stringify([row.texts, row.design]);
+        const idsChanged = JSON.stringify(ids) !== JSON.stringify(M.live);
+        const changed = row.status !== M.status || idsChanged || JSON.stringify(scr) !== JSON.stringify(M.screen), lookChanged = look !== M.look;
         if (row.status !== M.status) M.ended = (M.status === 'live' && row.status !== 'live') ? true : (row.status === 'live' ? false : M.ended);
-        const newAct = row.status === 'live' && row.live_activity_id && row.live_activity_id !== M.live;
-        M.status = row.status; M.live = row.live_activity_id || null;
-        if (changed) { if (newAct) snd('exercise'); loadLive(); } else renderStudent();
+        const newAct = row.status === 'live' && ids.length && idsChanged && !scr;
+        M.status = row.status; M.live = ids; M.screen = scr; M.look = look;
+        if (changed) { if (newAct) snd('exercise'); loadLive(); } else if (lookChanged) renderStudent();
     }
-    let stuAct = null;
+    let stuActs = [];
     async function loadLive() {
-        stuAct = null;
-        if (M.status === 'live' && M.live) {
-            const { data } = await sbS.from('activities').select('id,type,title,text,options,points').eq('id', M.live).maybeSingle();
-            stuAct = data || null;
-            if (data && answered[data.id] === undefined) { const r = await sbS.from('answers').select('value').eq('student_id', M.studentId).eq('activity_id', data.id).maybeSingle(); if (r.data) answered[data.id] = r.data.value; }
+        stuActs = []; M.idx = 0;
+        if (M.status === 'live' && M.live.length) {
+            const { data } = await sbS.from('activities').select('id,type,title,text,options,points').in('id', M.live);
+            const map = new Map((data || []).map(a => [a.id, a])); stuActs = M.live.map(id => map.get(id)).filter(Boolean);
+            const need = stuActs.map(a => a.id).filter(id => answered[id] === undefined);
+            if (need.length) { const r = await sbS.from('answers').select('activity_id,value').eq('student_id', M.studentId).in('activity_id', need); (r.data || []).forEach(x => { answered[x.activity_id] = x.value; }); }
         }
         renderStudent();
     }
+    function studentHello() { if (chS && M && M.conn) Promise.resolve(chS.send({ type: 'broadcast', event: 'hello', payload: {} })).catch(() => { }); }
     function stopStudent() {
         clearInterval(pollT); pollT = null; if (visHandler) { document.removeEventListener('visibilitychange', visHandler); visHandler = null; }
         if (chS && sbS) { sbS.removeChannel(chS); } chS = null;
@@ -11135,14 +11170,41 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         try {
             const { error } = await sbS.from('answers').insert({ class_id: M.classId, activity_id: actId, student_id: M.studentId, value });
             if (error) { if (error.code === '23505') { return { ok: false, final: true, msg: 'You already answered this activity.' }; } throw error; }
-            answered[actId] = value; return { ok: true };
+            answered[actId] = value; afterAnswer(actId); return { ok: true };
         } catch (e) { return { ok: false, msg: friendly(e) }; }
     }
+    const stDone = a => a.type === 'info' || a.type === 'tiles' || answered[a.id] !== undefined;
+    function afterAnswer(actId) { /* with several activities: jump to the next unanswered one */
+        if (!M || stuActs.length < 2) return; const i = M.idx;
+        setTimeout(() => { if (!M || M.idx !== i) return; const n = stuActs.length; for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (!stDone(stuActs[j])) { M.idx = j; break; } } renderStudent(); }, 900);
+    }
     function renderStudent() {
-        if (!stu || !M) return;
-        const a = stuAct, note = M.status === 'live' ? 'Waiting for your teacher to publish an activity…' : 'Waiting for your teacher to start the class…';
+        if (!stu || !M) return; const sc = M.screen;
+        if (M.status === 'live' && sc && (sc.mode === 'board' || sc.mode === 'pdf' || sc.mode === 'link')) { renderScreen(sc); return; }
+        stu._scrKey = null; stu._main.classList.remove('scr');
+        const n = stuActs.length, i = Math.min(M.idx || 0, Math.max(0, n - 1)), a = stuActs[i] || null;
+        const note = M.status === 'live' ? 'Waiting for your teacher to publish an activity…' : 'Waiting for your teacher to start the class…';
         const ph = phone({ className: M.className, note, ended: M.ended && !a && M.status !== 'live', answered: a ? answered[a.id] : undefined, onSend: sendAnswer }, a, true);
-        stu._main.innerHTML = ''; stu._main.append(ph);
+        const col = h('div', { class: 'ol-stcol' });
+        if (n > 1) {
+            const go = k => { M.idx = k; renderStudent(); }, done = stuActs.filter(stDone).length;
+            col.append(h('div', { class: 'ol-nav' },
+                h('button', { class: 'ol-btn olg sm', type: 'button', disabled: i === 0 ? true : null, onclick: () => go(i - 1) }, '‹ Prev'),
+                h('div', { class: 'ol-navm' }, h('b', {}, 'Activity ' + (i + 1) + ' of ' + n), h('small', {}, done === n ? '🎉 All done!' : done + ' of ' + n + ' done'),
+                    h('div', { class: 'ol-dots' }, stuActs.map((x, k) => h('button', { class: 'ol-dot' + (k === i ? ' on' : '') + (stDone(x) ? ' done' : ''), type: 'button', 'aria-label': 'Activity ' + (k + 1), onclick: () => go(k) })))),
+                h('button', { class: 'ol-btn sm' + (a && stDone(a) ? ' pulse' : ''), type: 'button', disabled: i === n - 1 ? true : null, onclick: () => go(i + 1) }, 'Next ›')));
+        }
+        col.append(ph); stu._main.innerHTML = ''; stu._main.append(col);
+    }
+    function renderScreen(sc) { /* the teacher is presenting a PDF, a link or the whiteboard */
+        const key = JSON.stringify(sc), main = stu._main; if (stu._scrKey === key && stu._scrEl && main.contains(stu._scrEl)) return;
+        stu._scrKey = key; main.classList.add('scr'); main.innerHTML = '';
+        const st = M.stage, okLink = /^https:\/\//i.test(sc.url || ''); let body;
+        if (sc.mode === 'link') body = okLink ? h('iframe', { class: 'ol-frame', src: sc.url, allow: 'fullscreen', referrerpolicy: 'no-referrer', sandbox: 'allow-scripts allow-same-origin allow-popups allow-forms' }) : h('p', {}, 'This link cannot be shown.');
+        else { if (st.mode !== sc.mode) { st.mode = sc.mode; st.objs = []; st.drawB(); st.drawF(); } if (sc.mode === 'pdf') st.setPdf(sc.url); st.setZoom(1); body = st.el; studentHello(); }
+        const zb = [1, 1.5, 2, 3].map(z => h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => st.setZoom(z) }, z === 1 ? 'Fit' : z + '×'));
+        const bar = h('div', { class: 'ol-scrbar' }, h('b', {}, '🖥 ' + esc(sc.title || 'Your teacher is presenting')), h('span', { style: 'flex:1' }), sc.mode === 'link' ? (okLink ? h('a', { class: 'ol-btn olg sm', href: sc.url, target: '_blank', rel: 'noopener' }, 'Open in new tab') : null) : zb);
+        const col = h('div', { class: 'ol-scrcol' }, bar, h('div', { class: 'ol-scrbox' }, body)); stu._scrEl = col; main.append(col);
     }
 
     /* ===== 8 · activity rendering (shared by the teacher's preview and the student) ===== */
@@ -11158,7 +11220,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             else body.append(h('h4', {}, esc(S.texts.welcome)), h('p', {}, live ? (info.note || 'Waiting for your teacher…') : 'Select or publish an activity to see it here.'));
         } else {
             body.append(h('h4', {}, esc(act.title)));
-            if (act.text) body.append(h('p', {}, esc(act.text)));
+            if (act.type === 'pdf' || act.type === 'link') body.append(h('p', {}, 'Shown full screen to your students from the “Present” tab.')); else if (act.text) body.append(h('p', {}, esc(act.text)));
             const prev = info.answered, has = prev !== undefined && prev !== null;
             let value = has ? prev : null; const fb = h('p', { style: 'font-weight:700' });
             const submit = h('button', { class: 'ol-btn sm', type: 'button' }, 'Send answer');
@@ -11167,7 +11229,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                 opts.forEach((o, i) => { const b = h('button', { class: 'ol-opt' + (has && prev === i ? ' sel' : ''), type: 'button' }, esc(o)); if (has) b.disabled = true; b.addEventListener('click', () => { [...body.querySelectorAll('.ol-opt')].forEach(x => x.classList.remove('sel')); b.classList.add('sel'); value = i; }); body.append(b); });
             } else if (act.type === 'open') { const t = h('textarea', { rows: 4, placeholder: 'Type your answer…' }); if (has) { t.value = String(prev); t.readOnly = true; } t.addEventListener('input', () => { value = t.value; }); body.append(t); }
             else if (act.type === 'tiles') body.append(h('p', {}, '🥪 Tile puzzles will appear here in a future version.'));
-            if (act.type !== 'info' && act.type !== 'tiles') {
+            if (act.type !== 'info' && act.type !== 'tiles' && act.type !== 'pdf' && act.type !== 'link') {
                 body.append(submit, fb);
                 if (has) { submit.disabled = true; fb.style.color = '#047857'; fb.textContent = '✓ Answer sent to your teacher.'; }
                 else submit.addEventListener('click', async () => {
@@ -11196,7 +11258,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
 
     function openTeacher() {
         snd('start'); S.classes = []; S.curClass = null; S.curAct = null; S.students = new Map(); S.log = []; S.texts = dc(DEF_TEXTS);
-        const root = h('div', { class: 'ol-teacher', role: 'main', 'aria-label': 'Teacher workspace' }); T = { root, leftTab: 'class', botTab: 'texts' };
+        const root = h('div', { class: 'ol-teacher', role: 'main', 'aria-label': 'Teacher workspace' }); T = { root, leftTab: 'class', botTab: 'texts', sel: new Set(), stages: {} };
         T.clock = h('b', {}, '--:--:--'); T.count = h('b', {}, '0'); T.code = h('b', {}, '------'); T.conn = h('b', { style: 'font-size:.85rem' }, 'Connecting…');
         T.stateBtn = h('button', { class: 'ol-btn ok', type: 'button', onclick: toggleClass }, '▶ Start class');
         const top = h('div', { class: 'ol-pan ol-top' }, h('div', { class: 'ol-brand' }, h('i', { html: ICON.wifi }), h('div', {}, h('b', {}, 'Online mode'), h('small', {}, 'Teacher · ' + esc(S.name)))),
@@ -11206,7 +11268,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Link and QR code for phones', onclick: linkDialog }, '📲 Link / QR'),
             h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Generate a new code', onclick: newCode }, '↻ New code'),
             h('div', { class: 'sp' }),
-            h('button', { class: 'ol-btn', type: 'button', onclick: createClassDialog }, '＋ Create class'), h('button', { class: 'ol-btn', type: 'button', onclick: () => addActivityDialog() }, '＋ Add activity'), T.stateBtn,
+            h('button', { class: 'ol-btn', type: 'button', onclick: createClassDialog }, '＋ Create class'), h('button', { class: 'ol-btn', type: 'button', onclick: () => addActivityDialog() }, '＋ Add activity'), h('button', { class: 'ol-btn', type: 'button', title: 'Show a live whiteboard to your students', onclick: () => showScreen('board') }, '🖍 Whiteboard'), T.stateBtn,
             h('button', { class: 'ol-btn olg', type: 'button', onclick: exitTeacher }, 'Exit'));
         T.left = h('div', { class: 'ol-pan ol-left' }); T.right = h('div', { class: 'ol-pan ol-right' }); T.bottom = h('div', { class: 'ol-pan ol-bottom', style: 'grid-column:1/3' });
         root.append(top, T.left, T.right, T.bottom); document.body.append(root);
@@ -11214,7 +11276,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         applyDesign(DEF_DESIGN); renderAll(); loadClasses();
     }
     async function exitTeacher() {
-        clearInterval(clockT); clearTimeout(metaT); unsubT(); T?.root.remove(); T = null; S.role = null; snd('close');
+        closeStage(); clearInterval(clockT); clearTimeout(metaT); unsubT(); T?.root.remove(); T = null; S.role = null; snd('close');
         try { if (sbT) await sbT.auth.signOut(); } catch (e) { /* ignore */ } sbT = null;
     }
     function unsubT() { if (chT && sbT) sbT.removeChannel(chT); chT = null; }
@@ -11237,6 +11299,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     async function selectClass(id, act) {
         const c = S.classes.find(x => x.id === id); if (!c || !T) return;
+        if (S.curClass !== id) { T.stages = {}; T.sel = new Set(); closeStage(); }
         S.curClass = id; S.curAct = act !== undefined ? act : (c.acts.some(a => a.id === S.curAct) ? S.curAct : (c.acts[0] ? c.acts[0].id : null));
         S.texts = c.texts; applyDesign(c.design); T.code.textContent = c.code; updStateBtn();
         S.students = new Map(); S.log = []; renderAll();
@@ -11263,6 +11326,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                 applyAnswer(r); if (p.eventType === 'INSERT') snd('correct'); refresh();
             })
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'events', filter: f }, p => { S.log.unshift(p.new); if (T && T.leftTab === 'log') renderLeft(); })
+            .on('broadcast', { event: 'hello' }, onHello)
             .on('presence', { event: 'sync' }, syncPresence)
             .subscribe(st => { if (st === 'SUBSCRIBED') { setConnT(true); chT.track({ role: 'teacher' }); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') setConnT(false); });
     }
@@ -11274,17 +11338,26 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
 
     async function toggleClass() {
         const c = curClass(); if (!c) { toast('Create a class first'); createClassDialog(); return; }
-        const patch = isLive(c) ? { status: 'idle', live_activity_id: null } : { status: 'live', live_activity_id: null };
+        const patch = isLive(c) ? { status: 'idle', live_activity_id: null, live_ids: [], screen: null } : { status: 'live', live_activity_id: null, live_ids: [], screen: null };
         const { error } = await sbT.from('classes').update(patch).eq('id', c.id); if (error) return fail(error);
-        Object.assign(c, patch); updStateBtn(); toast(isLive(c) ? 'Class started: students can see your activities' : 'Class ended'); renderAll();
+        Object.assign(c, patch); if (!isLive(c)) closeStage(); updStateBtn(); toast(isLive(c) ? 'Class started: students can see your activities' : 'Class ended'); renderAll();
+    }
+    const liveIds = c => (c.live_ids && c.live_ids.length) ? c.live_ids : (c.live_activity_id ? [c.live_activity_id] : []);
+    async function publishSet(ids, c) { /* one or several activities: students solve them one after another */
+        if (S.curClass !== c.id) await selectClass(c.id);
+        if (!isLive(c)) { toast('Start the class first (▶ Start class)'); return; }
+        const patch = { live_ids: ids, live_activity_id: ids[0] || null, screen: null };
+        const { error } = await sbT.from('classes').update(patch).eq('id', c.id); if (error) return fail(error);
+        Object.assign(c, patch); closeStage(); snd('exercise');
+        toast(ids.length ? (ids.length > 1 ? ids.length + ' activities' : 'Activity') + ' published to ' + [...S.students.values()].filter(s => s.online).length + ' student(s) online' : 'Activities stopped'); renderAll();
     }
     async function publish(a, c) {
         if (S.curClass !== c.id) await selectClass(c.id, a.id);
-        if (!isLive(c)) { toast('Start the class first (▶ Start class)'); return; }
-        const stop = c.live_activity_id === a.id, patch = { live_activity_id: stop ? null : a.id };
-        const { error } = await sbT.from('classes').update(patch).eq('id', c.id); if (error) return fail(error);
-        c.live_activity_id = patch.live_activity_id; S.curAct = a.id; snd('exercise');
-        toast(stop ? 'Activity stopped' : 'Activity published to ' + [...S.students.values()].filter(s => s.online).length + ' student(s) online'); renderAll();
+        const cur = liveIds(c); S.curAct = a.id; await publishSet(cur.length === 1 && cur[0] === a.id ? [] : [a.id], c);
+    }
+    function publishSelected() {
+        const c = curClass(); if (!c) return; const ids = c.acts.filter(a => T.sel.has(a.id) && a.type !== 'pdf' && a.type !== 'link').map(a => a.id);
+        if (!ids.length) { toast('Tick the activities you want to publish together'); return; } publishSet(ids, c);
     }
     async function newCode() {
         const c = curClass(); if (!c) { toast('Create a class first'); return; }
@@ -11323,12 +11396,12 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     const evText = e => { const d = e.detail || {}; return ({ class_created: 'Class created: ' + (d.name || '') + ' (code ' + (d.code || '') + ')', class_started: 'Class started', class_ended: 'Class ended', code_changed: 'New class code: ' + (d.code || ''),
         activity_created: 'Activity added: ' + (d.title || ''), activity_deleted: 'Activity deleted: ' + (d.title || ''), activity_published: 'Activity published: ' + (d.title || ''),
-        student_joined: 'Joined the class', student_left: 'Left the class', answer_sent: 'Answer sent: ' + (d.title || ''), score_set: 'Score ' + (d.score ?? '') + ' for ' + (d.student || '') + ' · ' + (d.title || '') })[e.kind] || e.kind; };
+        screen_shared: 'Presenting: ' + (d.title || d.mode || ''), student_joined: 'Joined the class', student_left: 'Left the class', answer_sent: 'Answer sent: ' + (d.title || ''), score_set: 'Score ' + (d.score ?? '') + ' for ' + (d.student || '') + ' · ' + (d.title || '') })[e.kind] || e.kind; };
 
     /* ----- left: teacher zone ----- */
     function renderLeft() {
         if (!T) return;
-        const tabs = [['class', '📚 Class & activities'], ['live', '👥 Live students'], ['grade', '📝 Grading'], ['log', '🧾 Class log'], ['opts', '⚙️ Options']];
+        const tabs = [['class', '📚 Class & activities'], ['present', '🖥 Present'], ['live', '👥 Live students'], ['grade', '📝 Grading'], ['log', '🧾 Class log'], ['opts', '⚙️ Options']];
         const keepScroll = T.left.querySelector('.ol-body')?.scrollTop || 0;
         T.left.innerHTML = ''; T.left.append(h('div', { class: 'ol-tabs', role: 'tablist' }, tabs.map(([k, t]) => h('button', { class: 'ol-tab' + (T.leftTab === k ? ' on' : ''), type: 'button', role: 'tab', onclick: () => { T.leftTab = k; renderLeft(); } }, t))));
         const body = h('div', { class: 'ol-body' }); T.left.append(body);
@@ -11342,15 +11415,34 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                 box.append(h('div', { class: 'ol-class-h', onclick: () => selectClass(c.id) }, h('span', {}, '📚'), h('b', {}, esc(c.name)), isLive(c) && h('span', { class: 'ol-pill on' }, 'LIVE'), h('small', { style: 'color:#fca5a5;font-family:ui-monospace,monospace;letter-spacing:.15em' }, c.code), h('small', { style: 'color:#94a3b8' }, c.acts.length + ' activit' + (c.acts.length === 1 ? 'y' : 'ies')),
                     h('button', { class: 'ol-btn sm', type: 'button', onclick: e => { e.stopPropagation(); selectClass(c.id).then(() => addActivityDialog()); } }, '＋ Activity'),
                     h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Delete class', onclick: e => { e.stopPropagation(); deleteClass(c); } }, '🗑')));
+                const qs = c.acts.filter(a => a.type !== 'pdf' && a.type !== 'link');
+                if (qs.length && c.id === S.curClass) { const n = qs.filter(a => T.sel.has(a.id)).length; box.append(h('div', { class: 'ol-act ol-selbar' },
+                    h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => { qs.forEach(a => T.sel.add(a.id)); renderLeft(); } }, '☑ Select all'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => { T.sel.clear(); renderLeft(); } }, '☐ None'), h('span', { style: 'flex:1' }),
+                    h('button', { class: 'ol-btn sm', type: 'button', title: 'Students get them one after another', disabled: n ? null : true, onclick: publishSelected }, '📡 Publish selected (' + n + ')'),
+                    liveIds(c).length ? h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => publishSet([], c) }, '⏹ Stop all') : null)); }
                 if (!c.acts.length) box.append(h('div', { class: 'ol-act' }, h('span', { class: 'ol-hint' }, 'No activities. Use “＋ Activity” or “🧪 Add sample activities”.')));
-                c.acts.forEach(a => { const live = c.live_activity_id === a.id; box.append(h('div', { class: 'ol-act' + (S.curAct === a.id ? ' on' : '') + (live ? ' live' : '') }, h('span', { class: 'ic' }, TYPES[a.type][0]), h('div', { class: 'ol-tt' }, h('b', {}, esc(a.title)), h('small', {}, TYPES[a.type][1] + ' · ' + a.points + ' pt' + (live ? ' · LIVE' : ''))),
-                    h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => selectClass(c.id, a.id) }, '👁 Preview'),
-                    h('button', { class: 'ol-btn sm', type: 'button', onclick: () => publish(a, c) }, live ? '⏹ Stop' : '📡 Publish'),
-                    h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Delete', onclick: () => deleteActivity(c, a) }, '🗑'))); });
+                c.acts.forEach(a => {
+                    const res = a.type === 'pdf' || a.type === 'link', live = !res && liveIds(c).includes(a.id), shown = res && c.screen && c.screen.id === a.id;
+                    box.append(h('div', { class: 'ol-act' + (S.curAct === a.id ? ' on' : '') + ((live || shown) ? ' live' : '') },
+                        res ? h('span', { style: 'width:18px;flex:none' }) : h('input', { type: 'checkbox', class: 'ol-ck', title: 'Tick several activities and press “Publish selected”', checked: T.sel.has(a.id) ? true : null, onchange: e => { if (e.target.checked) T.sel.add(a.id); else T.sel.delete(a.id); renderLeft(); } }),
+                        h('span', { class: 'ic' }, TYPES[a.type][0]), h('div', { class: 'ol-tt' }, h('b', {}, esc(a.title)), h('small', {}, TYPES[a.type][1] + (res ? '' : ' · ' + a.points + ' pt') + (live ? ' · LIVE' : '') + (shown ? ' · SHOWING' : ''))),
+                        res ? null : h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => selectClass(c.id, a.id) }, '👁 Preview'),
+                        res ? h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen(a.type, a) }, shown ? '📺 Showing' : '📺 Show') : h('button', { class: 'ol-btn sm', type: 'button', onclick: () => publish(a, c) }, live ? '⏹ Stop' : '📡 Publish'),
+                        h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Delete', onclick: () => deleteActivity(c, a) }, '🗑')));
+                });
                 body.append(box);
             });
         } else if (!c0) {
             body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'No class selected'), 'Create or select a class first.'));
+        } else if (T.leftTab === 'present') {
+            const sc = c0.screen, res = c0.acts.filter(a => a.type === 'pdf' || a.type === 'link');
+            body.append(h('p', { class: 'ol-hint', style: 'margin:0 0 10px' }, 'Show a PDF, a presentation link or a whiteboard on every student screen. They see what you do in real time. For PowerPoint: File ▸ Export ▸ PDF, then upload that PDF.'));
+            if (sc && sc.mode && isLive(c0)) body.append(h('div', { class: 'ol-act live', style: 'border:1px solid rgba(34,197,94,.45);border-radius:12px;margin-bottom:12px' }, h('span', { class: 'ic' }, '🖥'), h('div', { class: 'ol-tt' }, h('b', {}, 'Sharing now: ' + esc(sc.title || sc.mode)), h('small', {}, 'Your students are seeing this')),
+                sc.mode !== 'link' ? h('button', { class: 'ol-btn sm', type: 'button', onclick: resumeStage }, '↗ Open') : null, h('button', { class: 'ol-btn olg sm', type: 'button', onclick: stopShare }, '⏹ Stop sharing')));
+            body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:12px' }, h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen('board') }, '🖍 Whiteboard'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('pdf') }, '＋ PDF / presentation'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('link') }, '＋ Link')));
+            if (!res.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'No PDFs or links yet'), 'Upload a PDF or paste a presentation link. They stay saved in this class.'));
+            res.forEach(a => body.append(h('div', { class: 'ol-act' }, h('span', { class: 'ic' }, TYPES[a.type][0]), h('div', { class: 'ol-tt' }, h('b', {}, esc(a.title)), h('small', {}, TYPES[a.type][1])),
+                h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen(a.type, a) }, '📺 Show'), h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Delete', onclick: () => deleteActivity(c0, a) }, '🗑'))));
         } else if (T.leftTab === 'live') {
             const rows = [...S.students.values()];
             if (!rows.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'Waiting for students'), 'Share the code ', h('b', { style: 'display:inline;color:#fecaca;letter-spacing:.2em' }, c0.code), ' (or the link / QR from “📲 Link / QR”). Their names and answers appear here in real time.'));
@@ -11446,6 +11538,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     async function deleteClass(c) {
         if (!confirm('Delete the class “' + c.name + '” with ALL its activities, students, answers and log? This cannot be undone.')) return;
+        try { const l = await sbT.storage.from('class-files').list(c.id); if (l.data && l.data.length) await sbT.storage.from('class-files').remove(l.data.map(f => c.id + '/' + f.name)); } catch (e) { /* best effort */ }
         const { error } = await sbT.from('classes').delete().eq('id', c.id); if (error) return fail(error);
         S.classes = S.classes.filter(x => x !== c);
         if (S.curClass === c.id) { S.curClass = null; S.curAct = null; unsubT(); S.students = new Map(); S.log = []; T.code.textContent = '------'; S.texts = dc(DEF_TEXTS); applyDesign(DEF_DESIGN); if (S.classes.length) await selectClass(S.classes[S.classes.length - 1].id); }
@@ -11454,26 +11547,221 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     async function deleteActivity(c, a) {
         if (!confirm('Delete the activity “' + a.title + '” and the answers students gave to it?')) return;
         const { error } = await sbT.from('activities').delete().eq('id', a.id); if (error) return fail(error);
-        c.acts = c.acts.filter(x => x !== a); if (S.curAct === a.id) S.curAct = null; if (c.live_activity_id === a.id) c.live_activity_id = null;
+        if (a.type === 'pdf' && a.text) Promise.resolve(sbT.storage.from('class-files').remove([a.text])).catch(() => { });
+        c.acts = c.acts.filter(x => x !== a); T.sel.delete(a.id); if (S.curAct === a.id) S.curAct = null; c.live_ids = liveIds(c).filter(x => x !== a.id); if (c.live_activity_id === a.id) c.live_activity_id = c.live_ids[0] || null; if (c.screen && c.screen.id === a.id) { c.screen = null; closeStage(); }
         S.students.forEach(s => { delete s.answers[a.id]; delete s.scores[a.id]; delete s.right[a.id]; delete s.times[a.id]; }); renderAll();
+    }
+    function normLink(u) {
+        u = (u || '').trim(); if (!/^https:\/\//i.test(u)) return null;
+        const m = /^https:\/\/docs\.google\.com\/presentation\/d\/([\w-]+)/.exec(u);
+        if (m) return /\/d\/e\//.test(u) ? u.replace('/pub', '/embed') : 'https://docs.google.com/presentation/d/' + m[1] + '/embed?start=false&loop=false';
+        return u;
     }
     function addActivityDialog(type0) {
         if (!S.classes.length) { toast('Create a class first'); createClassDialog(); return; }
         const typ = h('select', {}, Object.entries(TYPES).map(([k, [ic, nm]]) => h('option', { value: k, selected: k === (type0 || 'mc') ? true : null }, ic + ' ' + nm)));
         const title = h('input', { type: 'text', placeholder: 'Activity title', maxlength: 80 }), text = h('textarea', { rows: 3, placeholder: 'Question or text for the students' }), opts = h('textarea', { rows: 4, placeholder: 'One option per line' }), corr = h('input', { type: 'number', min: 1, value: 1 }), pts = h('input', { type: 'number', min: 0, max: 100, value: 1 }), err = h('div', { class: 'ol-err' });
+        const file = h('input', { type: 'file', accept: 'application/pdf,.pdf' }), url = h('input', { type: 'text', placeholder: 'https://docs.google.com/presentation/…' });
+        const textL = h('label', { class: 'ol-field' }, 'Text', text), ptsL = h('label', { class: 'ol-field' }, 'Points', pts);
         const optBox = h('div', { class: 'ol-form', style: 'margin:0' }, h('label', { class: 'ol-field' }, 'Options (multiple choice)', opts), h('label', { class: 'ol-field' }, 'Number of the correct option (1 = first line)', corr));
         const tfBox = h('label', { class: 'ol-field' }, 'Correct answer', h('select', {}, h('option', { value: 0 }, 'True'), h('option', { value: 1 }, 'False')));
-        const sync = () => { optBox.style.display = typ.value === 'mc' ? '' : 'none'; tfBox.style.display = typ.value === 'tf' ? '' : 'none'; }; typ.addEventListener('change', sync); sync();
-        const bGo = h('button', { class: 'ol-btn', type: 'button', onclick: () => go() }, 'Add to class');
-        const go = async () => {
+        const fileBox = h('label', { class: 'ol-field' }, 'PDF file (max. 20 MB). From PowerPoint: File ▸ Export ▸ PDF.', file);
+        const urlBox = h('label', { class: 'ol-field' }, 'Presentation link (Google Slides shared with “Anyone with the link”, or a page that allows embedding)', url);
+        const sync = () => { const t = typ.value, r = t === 'pdf' || t === 'link'; optBox.style.display = t === 'mc' ? '' : 'none'; tfBox.style.display = t === 'tf' ? '' : 'none'; fileBox.style.display = t === 'pdf' ? '' : 'none'; urlBox.style.display = t === 'link' ? '' : 'none'; textL.style.display = r ? 'none' : ''; ptsL.style.display = r ? 'none' : ''; };
+        typ.addEventListener('change', sync); sync();
+        const bGo = h('button', { class: 'ol-btn', type: 'button', onclick: () => go(false) }, 'Add to class'), bMore = h('button', { class: 'ol-btn olg', type: 'button', title: 'Save this one and keep the window open for the next', onclick: () => go(true) }, '＋ Add & create another');
+        const go = async again => {
             if (!title.value.trim()) { err.textContent = 'Give the activity a title.'; return; }
-            const a = { type: typ.value, title: title.value.trim(), text: text.value.trim(), options: [], correct: 0, points: Math.max(0, Math.min(100, +pts.value || 0)) };
-            if (a.type === 'mc') { a.options = opts.value.split('\n').map(x => x.trim()).filter(Boolean); if (a.options.length < 2) { err.textContent = 'Write at least two options.'; return; } const k = Math.round(+corr.value); if (!(k >= 1 && k <= a.options.length)) { err.textContent = 'The correct option must be between 1 and ' + a.options.length + '.'; return; } a.correct = k - 1; }
-            if (a.type === 'tf') a.correct = +tfBox.querySelector('select').value;
-            busy(bGo, true, 'Saving…');
-            try { const rows = await insertActivities(curClass(), [a]); S.curAct = rows[0].id; closeLayer(); snd('correct'); renderAll(); } catch (e) { err.textContent = friendly(e); } finally { busy(bGo, false); }
+            const t = typ.value, res = t === 'pdf' || t === 'link', c = curClass();
+            const a = { type: t, title: title.value.trim(), text: res ? '' : text.value.trim(), options: [], correct: 0, points: res ? 0 : Math.max(0, Math.min(100, +pts.value || 0)) };
+            if (t === 'mc') { a.options = opts.value.split('\n').map(x => x.trim()).filter(Boolean); if (a.options.length < 2) { err.textContent = 'Write at least two options.'; return; } const k = Math.round(+corr.value); if (!(k >= 1 && k <= a.options.length)) { err.textContent = 'The correct option must be between 1 and ' + a.options.length + '.'; return; } a.correct = k - 1; }
+            if (t === 'tf') a.correct = +tfBox.querySelector('select').value;
+            if (t === 'link') { const u = normLink(url.value); if (!u) { err.textContent = 'Paste a valid link that starts with https://'; return; } a.options = [u]; }
+            const f = t === 'pdf' ? file.files[0] : null;
+            if (t === 'pdf') { if (!f) { err.textContent = 'Choose a PDF file.'; return; } if (f.size > 20 * 1024 * 1024) { err.textContent = 'The PDF is bigger than 20 MB.'; return; } }
+            err.textContent = ''; busy(bGo, true, t === 'pdf' ? 'Uploading…' : 'Saving…'); bMore.disabled = true;
+            try {
+                if (t === 'pdf') { const path = c.id + '/' + uuid() + '.pdf', up = await sbT.storage.from('class-files').upload(path, f, { contentType: 'application/pdf' }); if (up.error) throw up.error; a.options = [sbT.storage.from('class-files').getPublicUrl(path).data.publicUrl]; a.text = path; }
+                const rows = await insertActivities(c, [a]); S.curAct = rows[0].id; snd('correct'); renderAll();
+                if (again) { title.value = ''; text.value = ''; opts.value = ''; url.value = ''; file.value = ''; toast('Added “' + a.title + '” · add the next one'); title.focus(); } else closeLayer();
+            } catch (e) { err.textContent = friendly(e); } finally { busy(bGo, false); bMore.disabled = false; }
         };
-        openLayer(h('div', { class: 'ol-card ol-modal-in' }, xBtn(), h('div', { class: 'ol-kick' }, 'New activity · ' + esc(curClass().name)), h('h2', { class: 'ol-title' }, 'Add activity'), h('div', { class: 'ol-form' }, h('label', { class: 'ol-field' }, 'Type', typ), h('label', { class: 'ol-field' }, 'Title', title), h('label', { class: 'ol-field' }, 'Text', text), optBox, tfBox, h('label', { class: 'ol-field' }, 'Points', pts), err, h('div', { class: 'ol-sa' }, bGo, h('button', { class: 'ol-btn olg', type: 'button', onclick: closeLayer }, 'Cancel'))))); title.focus();
+        openLayer(h('div', { class: 'ol-card ol-modal-in' }, xBtn(), h('div', { class: 'ol-kick' }, 'New activity · ' + esc(curClass().name)), h('h2', { class: 'ol-title' }, 'Add activity'), h('div', { class: 'ol-form' }, h('label', { class: 'ol-field' }, 'Type', typ), h('label', { class: 'ol-field' }, 'Title', title), textL, optBox, tfBox, fileBox, urlBox, ptsL, err, h('div', { class: 'ol-sa' }, bGo, bMore, h('button', { class: 'ol-btn olg', type: 'button', onclick: closeLayer }, 'Cancel'))))); title.focus();
+    }
+
+    /* ===== 10 · stage: whiteboard / PDF shared live with the students ===== */
+    const SW = 1600, SH = 900;
+    const TILE = { x2: [150, 150, '#3b82f6', 'x²'], x: [150, 50, '#22c55e', 'x'], u: [50, 50, '#facc15', '1'], nx2: [150, 150, '#ef4444', '−x²'], nx: [150, 50, '#f87171', '−x'], nu: [50, 50, '#fb923c', '−1'] };
+    function drawObj(g, o) {
+        g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = o.c || '#111827'; g.lineWidth = o.w || 4;
+        const t = o.t, a = o.a;
+        if (t === 'pen' || t === 'hl') {
+            if (t === 'hl') { g.globalAlpha = .35; g.lineWidth = (o.w || 4) * 4; g.lineCap = 'butt'; }
+            const p = o.p; g.beginPath(); g.moveTo(p[0], p[1]); if (p.length < 4) g.lineTo(p[0] + .1, p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke();
+        } else if (t === 'line' || t === 'arrow') {
+            g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(a[2], a[3]); g.stroke();
+            if (t === 'arrow') { const an = Math.atan2(a[3] - a[1], a[2] - a[0]), L = 16 + g.lineWidth * 2; g.beginPath(); g.moveTo(a[2] - L * Math.cos(an - .45), a[3] - L * Math.sin(an - .45)); g.lineTo(a[2], a[3]); g.lineTo(a[2] - L * Math.cos(an + .45), a[3] - L * Math.sin(an + .45)); g.stroke(); }
+        } else if (t === 'rect') g.strokeRect(Math.min(a[0], a[2]), Math.min(a[1], a[3]), Math.abs(a[2] - a[0]), Math.abs(a[3] - a[1]));
+        else if (t === 'ellipse') { g.beginPath(); g.ellipse((a[0] + a[2]) / 2, (a[1] + a[3]) / 2, Math.abs(a[2] - a[0]) / 2, Math.abs(a[3] - a[1]) / 2, 0, 0, 7); g.stroke(); }
+        else if (t === 'tri') { g.beginPath(); g.moveTo((a[0] + a[2]) / 2, a[1]); g.lineTo(a[2], a[3]); g.lineTo(a[0], a[3]); g.closePath(); g.stroke(); }
+        else if (t === 'text') { g.font = '700 ' + o.s + 'px Inter,system-ui,sans-serif'; g.fillText(o.txt, o.x, o.y); }
+        else if (t === 'tile') {
+            const d = TILE[o.k]; if (d) {
+                g.fillStyle = d[2]; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); if (g.roundRect) g.roundRect(o.x - d[0] / 2, o.y - d[1] / 2, d[0], d[1], 8); else g.rect(o.x - d[0] / 2, o.y - d[1] / 2, d[0], d[1]); g.fill(); g.stroke();
+                g.fillStyle = o.k === 'u' ? '#1e293b' : '#fff'; g.font = '800 ' + Math.round(Math.min(d[0], d[1]) * .5) + 'px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(d[3], o.x, o.y + 2);
+            }
+        }
+        g.restore();
+    }
+    function bbox(o, g) {
+        if (o.p) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < o.p.length; i += 2) { x0 = Math.min(x0, o.p[i]); x1 = Math.max(x1, o.p[i]); y0 = Math.min(y0, o.p[i + 1]); y1 = Math.max(y1, o.p[i + 1]); } return [x0, y0, x1, y1]; }
+        if (o.a) return [Math.min(o.a[0], o.a[2]), Math.min(o.a[1], o.a[3]), Math.max(o.a[0], o.a[2]), Math.max(o.a[1], o.a[3])];
+        if (o.t === 'text') { g.font = '700 ' + o.s + 'px Inter,system-ui,sans-serif'; return [o.x, o.y - o.s, o.x + g.measureText(o.txt).width, o.y + o.s * .25]; }
+        const d = TILE[o.k] || [50, 50]; return [o.x - d[0] / 2, o.y - d[1] / 2, o.x + d[0] / 2, o.y + d[1] / 2];
+    }
+
+    /* One stage = a 16:9 board. Mode "board": plain / grid / dark background. Mode "pdf": a PDF page as background (objects belong to a page).
+       The teacher's stage is editable and broadcasts every change; the students' stage only applies the messages. */
+    function makeStage(edit, send) {
+        const st = { edit, mode: 'board', bg: 'white', page: 1, pages: 0, url: null, doc: null, err: false, objs: [], tool: 'pen', color: '#111827', size: 4, undo: [] };
+        const cvB = h('canvas', { width: SW, height: SH }), cvF = h('canvas', { width: SW, height: SH }), wrap = h('div', { class: 'ol-cvwrap' }, cvB, cvF);
+        const gB = cvB.getContext('2d'), gF = cvF.getContext('2d'); st.el = wrap; st.cv = cvF;
+        let rF = 0, rB = 0, tok = 0, cur = null, drag = null, lastSend = 0;
+        const pg = () => st.mode === 'pdf' ? st.page : 0, vis = o => (o.g || 0) === pg();
+
+        st.drawF = () => { if (!rF) rF = requestAnimationFrame(() => { rF = 0; gF.clearRect(0, 0, SW, SH); st.objs.forEach(o => { if (vis(o)) drawObj(gF, o); }); }); };
+        st.drawB = () => { if (!rB) rB = requestAnimationFrame(() => { rB = 0; paintB(); }); };
+        async function paintB() {
+            const my = ++tok; gB.fillStyle = st.mode === 'board' && st.bg === 'dark' ? '#0f172a' : '#ffffff'; gB.fillRect(0, 0, SW, SH);
+            if (st.mode === 'board') { if (st.bg === 'grid') { gB.strokeStyle = '#cbd5e1'; gB.lineWidth = 1; gB.beginPath(); for (let x = 0; x <= SW; x += 50) { gB.moveTo(x, 0); gB.lineTo(x, SH); } for (let y = 0; y <= SH; y += 50) { gB.moveTo(0, y); gB.lineTo(SW, y); } gB.stroke(); } return; }
+            if (!st.doc) { gB.fillStyle = '#64748b'; gB.font = '600 38px Inter,system-ui,sans-serif'; gB.textAlign = 'center'; gB.fillText(st.err ? 'Could not load the PDF' : 'Loading PDF…', SW / 2, SH / 2); return; }
+            try {
+                const p = await st.doc.getPage(Math.min(Math.max(1, st.page), st.doc.numPages)), v0 = p.getViewport({ scale: 1 }), v = p.getViewport({ scale: Math.min(SW / v0.width, SH / v0.height) });
+                const t = document.createElement('canvas'); t.width = Math.ceil(v.width); t.height = Math.ceil(v.height); await p.render({ canvasContext: t.getContext('2d'), viewport: v }).promise;
+                if (my !== tok) return; gB.fillStyle = '#fff'; gB.fillRect(0, 0, SW, SH); gB.drawImage(t, (SW - t.width) / 2, (SH - t.height) / 2);
+            } catch (e) { console.warn('[stage] page render', e); }
+        }
+        st.setPdf = u => {
+            if (!u || st.url === u) return; st.url = u; st.doc = null; st.err = false; st.drawB();
+            loadScript(PDF_LIB, () => window.pdfjsLib).then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER; return window.pdfjsLib.getDocument({ url: u }).promise; })
+                .then(d => { if (st.url !== u) return; st.doc = d; st.pages = d.numPages; st.drawB(); if (st.onPages) st.onPages(); })
+                .catch(e => { console.error('[stage] pdf', e); st.err = true; st.drawB(); });
+        };
+        st.setZoom = z => { wrap.style.width = (z * 100) + '%'; wrap.style.maxWidth = z === 1 ? '' : 'none'; };
+        const up = o => { const i = st.objs.findIndex(z => z.id === o.id); if (i < 0) st.objs.push(o); else st.objs[i] = o; };
+        st.apply = m => {
+            switch (m.k) {
+                case 'full': st.mode = m.m || 'board'; st.bg = m.bg || 'white'; st.page = m.page || 1; st.objs = (m.os || []).slice(); st.drawB(); if (st.onPage) st.onPage(); break;
+                case 'more': case 'sets': (m.os || []).forEach(up); break;
+                case 'del': st.objs = st.objs.filter(o => !(m.ids || []).includes(o.id)); break;
+                case 'clr': st.objs = st.objs.filter(o => (o.g || 0) !== m.g); break;
+                case 'pg': st.page = m.page; st.drawB(); if (st.onPage) st.onPage(); break;
+                case 'bg': st.bg = m.bg; st.drawB(); break;
+            } st.drawF();
+        };
+        st.fullMsgs = () => { /* everything a late joiner needs; split in chunks only when it is big */
+            const base = { k: 'full', m: st.mode, bg: st.bg, page: st.page }, os = st.objs.filter(o => o !== cur);
+            if (JSON.stringify(os).length < 150000) return [Object.assign(base, { os })];
+            const out = []; for (let i = 0; i < os.length; i += 30) out.push(i ? { k: 'more', os: os.slice(i, i + 30) } : Object.assign(base, { os: os.slice(0, 30) })); return out;
+        };
+
+        if (edit) {
+            const emit = m => { st.apply(m); send(m); }, edited = () => { if (st.onEdited) st.onEdited(); };
+            const pt = e => { const r = cvF.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * SW / r.width), Math.round((e.clientY - r.top) * SH / r.height)]; };
+            const hit = (x, y) => { for (let i = st.objs.length - 1; i >= 0; i--) { const o = st.objs[i]; if (!vis(o) || o === cur) continue; const b = bbox(o, gF); if (x >= b[0] - 10 && x <= b[2] + 10 && y >= b[1] - 10 && y <= b[3] + 10) return o; } return null; };
+            const erase = (x, y) => { const o = hit(x, y); if (o) { emit({ k: 'del', ids: [o.id] }); edited(); } };
+            const thr = o => { const n = performance.now(); if (n - lastSend > 130) { lastSend = n; send({ k: 'sets', os: [o] }); } };
+            const final = o => { send({ k: 'sets', os: [o] }); setTimeout(() => { if (st.objs.includes(o)) send({ k: 'sets', os: [o] }); }, 450); edited(); }; /* second copy covers a dropped message (never for an object deleted meanwhile) */
+            cvF.style.touchAction = 'none';
+            const askText = (x, y) => {
+                const r = cvF.getBoundingClientRect(), sc = r.width / SW, size = st.size <= 3 ? 36 : st.size <= 6 ? 52 : 76; let done = false;
+                const inp = h('input', { type: 'text', class: 'ol-cvtxt', maxlength: 80, style: 'left:' + (x * sc) + 'px;top:' + ((y - size) * sc) + 'px;font-size:' + (size * sc) + 'px;color:' + st.color });
+                const fin = ok => { if (done) return; done = true; const v = inp.value.trim(); inp.remove(); if (ok && v) { const o = { id: uuid(), t: 'text', c: st.color, s: size, x, y, txt: v, g: pg() }; st.undo.push(o.id); emit({ k: 'sets', os: [o] }); edited(); } };
+                inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') fin(true); else if (ev.key === 'Escape') fin(false); }); inp.addEventListener('blur', () => fin(true));
+                wrap.append(inp); setTimeout(() => inp.focus(), 40);
+            };
+            cvF.addEventListener('pointerdown', e => {
+                if (e.button > 0) return; const [x, y] = pt(e), t = st.tool; try { cvF.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+                if (t === 'text') { askText(x, y); return; }
+                if (t.startsWith('tile:')) { const o = { id: uuid(), t: 'tile', k: t.slice(5), x, y, g: pg() }; st.undo.push(o.id); emit({ k: 'sets', os: [o] }); edited(); return; }
+                if (t === 'select') { const o = hit(x, y); if (o) drag = { o, x, y, base: JSON.parse(JSON.stringify(o)) }; return; }
+                if (t === 'eraser') { drag = { er: true }; erase(x, y); return; }
+                cur = (t === 'pen' || t === 'hl') ? { id: uuid(), t, c: st.color, w: st.size, g: pg(), p: [x, y] } : { id: uuid(), t, c: st.color, w: st.size, g: pg(), a: [x, y, x, y] };
+                st.objs.push(cur); st.drawF();
+            });
+            cvF.addEventListener('pointermove', e => {
+                if (!cur && !drag) return; const [x, y] = pt(e);
+                if (cur) { if (cur.p) { const L = cur.p.length; if (Math.hypot(x - cur.p[L - 2], y - cur.p[L - 1]) < 3) return; cur.p.push(x, y); } else { cur.a[2] = x; cur.a[3] = y; } st.drawF(); thr(cur); }
+                else if (drag.er) erase(x, y);
+                else { const o = drag.o, b = drag.base, dx = x - drag.x, dy = y - drag.y; if (o.p) o.p = b.p.map((v, i) => v + (i % 2 ? dy : dx)); else if (o.a) o.a = b.a.map((v, i) => v + (i % 2 ? dy : dx)); else { o.x = b.x + dx; o.y = b.y + dy; } st.drawF(); thr(o); }
+            });
+            const end = () => {
+                if (cur) { const o = cur; cur = null; if (o.a && Math.hypot(o.a[2] - o.a[0], o.a[3] - o.a[1]) < 5) { st.objs = st.objs.filter(z => z !== o); st.drawF(); return; } st.undo.push(o.id); final(o); }
+                else if (drag && drag.o) { const o = drag.o; drag = null; final(o); } else drag = null;
+            };
+            cvF.addEventListener('pointerup', end); cvF.addEventListener('pointercancel', end);
+            st.undoLast = () => { while (st.undo.length) { const id = st.undo.pop(), o = st.objs.find(z => z.id === id); if (o && vis(o)) { emit({ k: 'del', ids: [id] }); edited(); return; } } toast('Nothing to undo here'); };
+            st.clear = () => { if (!confirm('Clear everything on this ' + (st.mode === 'pdf' ? 'page' : 'board') + '?')) return; emit({ k: 'clr', g: pg() }); edited(); };
+            st.goPage = n => { n = Math.max(1, Math.min(st.pages || 1, n)); if (n === st.page) return; emit({ k: 'pg', page: n }); edited(); };
+            st.setBg = b => { emit({ k: 'bg', bg: b }); edited(); };
+        }
+        st.drawB(); st.drawF(); return st;
+    }
+
+    /* ----- teacher: show / stop / stage window ----- */
+    const sendMsg = m => { if (chT) Promise.resolve(chT.send({ type: 'broadcast', event: 'wb', payload: m })).catch(() => { }); };
+    const sendFull = st => st.fullMsgs().forEach(sendMsg);
+    function ensureStage(kind, item) {
+        const key = kind === 'board' ? 'board' : item.id; let st = T.stages[key];
+        if (!st) {
+            st = makeStage(true, sendMsg); st.mode = kind; st.key = key; st.onEdited = () => { clearTimeout(st.rt); st.rt = setTimeout(() => sendFull(st), 1500); }; /* a full copy after each pause keeps late or lossy students in sync */
+            if (kind === 'pdf') st.setPdf(item.options[0]); st.drawB(); T.stages[key] = st;
+        }
+        return st;
+    }
+    function onHello() { /* a student joined / reconnected: send them the current stage */
+        if (!T) return; clearTimeout(T.helloT);
+        T.helloT = setTimeout(() => { const c = curClass(), sc = c && c.screen; if (!sc || !isLive(c) || (sc.mode !== 'board' && sc.mode !== 'pdf')) return; const item = sc.mode === 'pdf' ? actById(sc.id) : null; if (sc.mode === 'pdf' && !item) return; sendFull(ensureStage(sc.mode, item)); }, 350);
+    }
+    async function showScreen(kind, item) {
+        const c = curClass(); if (!c) { toast('Create a class first'); return; } if (!isLive(c)) { toast('Start the class first (▶ Start class)'); return; }
+        const screen = kind === 'board' ? { mode: 'board', title: 'Whiteboard' } : { mode: kind, title: item.title, url: item.options[0], id: item.id };
+        const { error } = await sbT.from('classes').update({ screen }).eq('id', c.id); if (error) return fail(error);
+        c.screen = screen; snd('exercise');
+        if (kind === 'link') { closeStage(); toast('Showing the link to your students'); } else { const st = ensureStage(kind, item); openStage(st, screen.title); sendFull(st); }
+        renderAll();
+    }
+    async function stopShare() {
+        const c = curClass(); if (!c) return; const { error } = await sbT.from('classes').update({ screen: null }).eq('id', c.id); if (error) return fail(error);
+        c.screen = null; closeStage(); toast('Stopped sharing: students are back to the activities'); renderAll();
+    }
+    function resumeStage() {
+        const c = curClass(), sc = c && c.screen; if (!sc || sc.mode === 'link') return; const item = sc.mode === 'pdf' ? actById(sc.id) : null; if (sc.mode === 'pdf' && !item) return;
+        const st = ensureStage(sc.mode, item); openStage(st, sc.title); sendFull(st);
+    }
+    function closeStage() {
+        if (!T) return; if (T.stageOff) { T.stageOff(); T.stageOff = null; } if (T.stageSt) { T.stageSt.onPage = T.stageSt.onPages = null; T.stageSt = null; }
+        if (T.stageEl) { T.stageEl.remove(); T.stageEl = null; }
+    }
+    function openStage(st, title) {
+        closeStage(); const tb = [];
+        const setTool = t => { st.tool = t; tb.forEach(b => b.classList.toggle('on', b.dataset.t === t)); st.cv.style.cursor = t === 'select' ? 'default' : t === 'text' ? 'text' : 'crosshair'; };
+        const tbtn = (t, label, tip, cls) => { const b = h('button', { class: 'ol-tb' + (cls ? ' ' + cls : ''), type: 'button', title: tip, 'data-t': t, onclick: () => setTool(t) }, label); tb.push(b); return b; };
+        const tools = [['select', '↖', 'Move objects'], ['pen', '✏️', 'Pen'], ['hl', '🖍', 'Highlighter'], ['eraser', '🧽', 'Eraser (click objects)'], ['line', '╱', 'Line'], ['arrow', '➜', 'Arrow'], ['rect', '▭', 'Rectangle'], ['ellipse', '◯', 'Circle / ellipse'], ['tri', '△', 'Triangle'], ['text', 'T', 'Text']].map(([t, l, tip]) => tbtn(t, l, tip));
+        const tiles = [['tile:x2', 'x²', 't-x2'], ['tile:x', 'x', 't-x'], ['tile:u', '1', 't-u'], ['tile:nx2', '−x²', 't-nx2'], ['tile:nx', '−x', 't-nx'], ['tile:nu', '−1', 't-nu']].map(([t, l, cls]) => tbtn(t, l, 'Place an algebra tile: ' + l, cls));
+        const sws = ['#111827', '#dc2626', '#2563eb', '#059669', '#ea580c', '#7c3aed', '#ffffff'].map(col => h('button', { class: 'ol-sw' + (st.color === col ? ' on' : ''), type: 'button', style: 'background:' + col + ';width:26px;height:26px', title: col, onclick: () => { st.color = col; sws.forEach(s => s.classList.toggle('on', s.title === col)); } }));
+        const szs = [[3, 'S'], [6, 'M'], [11, 'L']].map(([v, l]) => h('button', { class: 'ol-tb' + (st.size === v ? ' on' : ''), type: 'button', title: 'Size ' + l + ' (also text size)', onclick: () => { st.size = v; szs.forEach((b, i) => b.classList.toggle('on', [3, 6, 11][i] === v)); } }, l));
+        const lbl = h('b', { style: 'min-width:70px;text-align:center' }, ''), upd = () => { lbl.textContent = st.page + ' / ' + (st.pages || '…'); }; upd(); st.onPage = st.onPages = upd;
+        const nav = st.mode === 'pdf' ? [h('button', { class: 'ol-tb', type: 'button', title: 'Previous page (←)', onclick: () => st.goPage(st.page - 1) }, '‹'), lbl, h('button', { class: 'ol-tb', type: 'button', title: 'Next page (→)', onclick: () => st.goPage(st.page + 1) }, '›')] : [];
+        const bgb = st.mode === 'board' ? [['white', '⬜', 'White'], ['grid', '▦', 'Grid (1 square = 1 unit tile)'], ['dark', '⬛', 'Dark']].map(([b, l, tip]) => h('button', { class: 'ol-tb', type: 'button', title: tip, onclick: () => { st.setBg(b); if (b === 'dark' && st.color === '#111827') { st.color = '#ffffff'; } if (b !== 'dark' && st.color === '#ffffff') { st.color = '#111827'; } sws.forEach(s => s.classList.toggle('on', s.title === st.color)); } }, l)) : [];
+        const sep = () => h('i', { class: 'ol-tsep' });
+        const head = h('div', { class: 'ol-stage-h' }, h('b', {}, '🖥 ' + esc(title || 'Presenting')), h('span', { class: 'ol-pill on' }, 'LIVE to students'), nav, h('div', { class: 'sp' }),
+            h('button', { class: 'ol-btn olg sm', type: 'button', onclick: closeStage }, '▾ Hide (keep sharing)'), h('button', { class: 'ol-btn sm', type: 'button', onclick: stopShare }, '⏹ Stop sharing'));
+        const bar = h('div', { class: 'ol-stage-t' }, tools, sep(), tiles, sep(), sws, sep(), szs, sep(), bgb, bgb.length ? sep() : null,
+            h('button', { class: 'ol-tb', type: 'button', title: 'Undo the last object', onclick: () => st.undoLast() }, '↶'), h('button', { class: 'ol-tb', type: 'button', title: 'Clear this ' + (st.mode === 'pdf' ? 'page' : 'board'), onclick: () => st.clear() }, '🗑'));
+        T.stageEl = h('div', { class: 'ol-stage', role: 'dialog', 'aria-label': 'Presentation stage' }, head, bar, h('div', { class: 'ol-stage-b' }, st.el)); document.body.append(T.stageEl); T.stageSt = st; setTool(st.tool); st.drawB(); st.drawF();
+        const kh = e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || st.mode !== 'pdf') return; if (e.key === 'ArrowRight' || e.key === 'PageDown') st.goPage(st.page + 1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') st.goPage(st.page - 1); };
+        document.addEventListener('keydown', kh); T.stageOff = () => document.removeEventListener('keydown', kh);
     }
 
     /* ----- link / QR for phones ----- */
