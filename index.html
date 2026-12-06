@@ -10907,25 +10907,37 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
 </script>
 
 <style id="online-v2-css">
-/* ===== Online mode v2: tile puzzles (Traditional Tile look), PDF downloads, lab on air ===== */
+/* ===== Online mode v2: tile activities (Traditional Tile look), equation balance, function graph, downloads ===== */
 .tp-wrap { display:flex; flex-direction:column; gap:8px; }
 .tp-bar,.tp-pal { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-.tp-btn { height:36px; min-width:36px; padding:0 11px; border-radius:11px; border:1.5px solid #cbd5e1; background:#fff; color:#0f172a; font:800 .9em Inter,system-ui,sans-serif; cursor:pointer; box-shadow:0 2px 0 rgba(15,23,42,.1); }
+.tp-btn { height:36px; min-width:36px; padding:0 11px; border-radius:11px; border:1.5px solid #cbd5e1; background:#fff; color:#0f172a; font:800 .9em Inter,system-ui,sans-serif; cursor:pointer; box-shadow:0 2px 0 rgba(15,23,42,.1); white-space:nowrap; }
 .tp-btn:hover:not(:disabled) { border-color:var(--ps-ac,#b91c1c); } .tp-btn:disabled { opacity:.38; cursor:default; box-shadow:none; }
+.tp-kb { font-size:.8em; padding:0 9px; background:#e2e8f0; }
 .tp-seg { display:inline-flex; border-radius:11px; overflow:hidden; border:1.5px solid #cbd5e1; background:#fff; }
 .tp-seg button { width:38px; height:34px; border:0; background:transparent; color:#475569; font:900 1.1em Inter,system-ui,sans-serif; cursor:pointer; }
+.tp-seg.side button,.tp-seg.modes button { width:auto; min-width:42px; padding:0 12px; font-size:1em; }
 .tp-seg button.on { background:var(--ps-ac,#b91c1c); color:#fff; }
 .tp-chips { display:flex; gap:6px; flex-wrap:wrap; }
 .tp-chip { width:58px; height:42px; padding:0; border:0; background:none; cursor:pointer; transition:transform .12s; } .tp-chip:hover { transform:translateY(-2px) scale(1.05); }
 .tp-chip .tile-text.tr { width:100%; height:100%; } .tp-chip .tr-ex { font-size:1rem; } .tp-chip .tr-ex.s { font-size:.9rem; } .tp-chip .tr-ex.xs { font-size:.78rem; }
-.tp-cust { display:flex; gap:6px; flex:1; min-width:150px; }
-.ol-phone .tp-cust input[type=text] { flex:1; min-width:0; width:auto; height:36px; padding:0 10px; }
+.tp-cwrap { display:flex; flex-direction:column; gap:3px; }
+.tp-cust { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.ol-phone .tp-cust input[type=text] { flex:1; min-width:140px; width:auto; height:36px; padding:0 10px; }
+.tp-help { font-size:.72em; opacity:.72; line-height:1.3; }
+.tp-opbox { display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:8px 10px; border-radius:12px; background:rgba(148,163,184,.2); font-size:.85em; font-weight:700; }
+.ol-phone .tp-opbox input[type=text],.ol-phone .tp-opbox input[type=number] { flex:1; min-width:70px; width:auto; height:34px; padding:0 8px; }
+.ol-phone .tp-opbox input[type=number] { max-width:72px; flex:none; }
+.ol-phone .tp-opbox select { width:auto; height:34px; padding:0 6px; }
 .tp-board { position:relative; height:250px; border-radius:16px; border:2px solid #cbd5e1; overflow:hidden; user-select:none; -webkit-user-select:none; outline:none;
     background-color:#f8fafc; background-image:linear-gradient(rgba(148,163,184,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.30) 1px,transparent 1px); background-size:32px 32px; }
-.tp-board:focus-visible { border-color:var(--ps-ac,#b91c1c); } .tp-board.ro { background-color:#f1f5f9; }
+.tp-board.eq { height:300px; } .tp-board:focus-visible { border-color:var(--ps-ac,#b91c1c); } .tp-board.ro { background-color:#f1f5f9; }
+.tp-mid { position:absolute; left:50%; top:0; bottom:0; width:0; border-left:3px dashed rgba(15,23,42,.38); pointer-events:none; z-index:0; }
+.tp-mid b { position:absolute; top:50%; left:0; transform:translate(-50%,-50%); min-width:40px; height:40px; padding:0 6px; border-radius:50%; display:grid; place-items:center; background:#0f172a; color:#fff; font:900 1.3rem Inter,system-ui,sans-serif; box-shadow:0 4px 10px rgba(15,23,42,.35); }
+.tp-side { position:absolute; top:5px; font:800 .66rem Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#64748b; pointer-events:none; } .tp-side.l { left:10px; } .tp-side.r { right:10px; }
 .tp-tile { position:absolute; min-width:62px; height:52px; cursor:grab; touch-action:none; z-index:1; transition:filter .12s ease; }
 .tp-tile .tile-text.tr { width:100%; height:100%; } .tp-tile .tr-box { padding:0 11px; }
 .tp-tile .tr-ex.s { font-size:1.2rem; } .tp-tile .tr-ex.xs { font-size:.95rem; }
+.tp-tile .sw-fr,.tp-chip .sw-fr { font-size:.62em; margin-right:2px; } .tp-tile .sw-fr b,.tp-chip .sw-fr b { padding:0 2px; }
 .tp-tile.drag { cursor:grabbing; z-index:6; transform:scale(1.07); filter:drop-shadow(0 12px 12px rgba(15,23,42,.38)); }
 .tp-tile.sel .tr-box { outline:2.5px solid #3b82f6; outline-offset:3px; }
 .tp-tile.hot .tr-box { outline:3px solid #fde047; outline-offset:3px; filter:brightness(1.14); }
@@ -10936,26 +10948,39 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
 .tp-zero { position:absolute; z-index:8; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#10b981; color:#fff; font:900 1.1rem Inter,system-ui,sans-serif; pointer-events:none; animation:tp-zero .9s ease forwards; }
 @keyframes tp-zero { 0% { transform:scale(.3); opacity:0; } 25% { transform:scale(1.15); opacity:1; } 100% { transform:translateY(-26px) scale(1); opacity:0; } }
 .tp-tip { min-height:1.2em; font-size:.85em; font-weight:700; color:#047857; } .tp-tip.bad { color:#b91c1c; }
-.tp-expr { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding:8px 11px; border-radius:11px; background:rgba(15,23,42,.07); font-size:.95em; }
+.tp-expr { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding:8px 11px; border-radius:11px; background:rgba(148,163,184,.2); font-size:.95em; }
 .tp-expr small { opacity:.7; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:.7em; } .tp-expr b { font-family:'Times New Roman',Georgia,serif; font-size:1.25em; }
-.ol-opt sup,.ol-phone-b p sup { font-size:.7em; }
+.ol-opt sup,.ol-phone-b p sup,.ol-sample sup { font-size:.7em; }
 @media (prefers-reduced-motion:reduce) { .tp-pt,.tp-zero,.tp-tile.pulse { animation-duration:.01s; } }
+
+/* function graph */
+.fn-def { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; } .fn-def small { opacity:.7; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:.7em; } .fn-def b { font-family:'Times New Roman',Georgia,serif; font-size:1.3em; }
+.fn-svg svg { width:100%; height:auto; display:block; background:#fff; border-radius:14px; border:2px solid #cbd5e1; }
+.fn-svg .g { stroke:rgba(148,163,184,.35); stroke-width:1; } .fn-svg .ax { stroke:#475569; stroke-width:1.6; } .fn-svg .tx { fill:#64748b; font:600 9px Inter,system-ui,sans-serif; }
+.fn-svg .cv { fill:none; stroke:#2563eb; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.fn-svg .mk circle { fill:#ef4444; stroke:#fff; stroke-width:2; } .fn-svg .dv { stroke:#ef4444; stroke-width:1.2; stroke-dasharray:4 3; }
+.fn-sl { display:flex; align-items:center; gap:10px; font-weight:800; font-size:.9em; } .fn-sl input { flex:1; accent-color:#ef4444; }
+.fn-read { padding:8px 11px; border-radius:11px; background:rgba(148,163,184,.2); font-size:1em; }
+.fn-table { width:100%; border-collapse:collapse; font-size:.82em; text-align:center; } .fn-table th,.fn-table td { border:1px solid rgba(148,163,184,.45); padding:4px 2px; } .fn-table th { background:rgba(148,163,184,.2); }
+
+/* teacher: generator and forms */
+.ol-det { border:1px solid rgba(248,113,113,.3); border-radius:14px; padding:10px 12px; background:rgba(255,255,255,.04); }
+.ol-det summary { cursor:pointer; font-weight:800; }
+.ol-chks { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+.ol-chk { display:inline-flex !important; flex-direction:row !important; align-items:center; gap:7px; padding:7px 11px; border:1px solid rgba(248,113,113,.35); border-radius:11px; cursor:pointer; font-weight:700; font-size:.88em; width:auto !important; }
+.ol-chk input { width:auto !important; height:auto !important; margin:0; accent-color:#ef4444; }
+.ol-inl { display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.85em; } .ol-inl input { width:64px !important; }
+.ol-sample { padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.06); border:1px dashed rgba(248,113,113,.4); font-size:.9em; }
+.ol-sample small { display:block; opacity:.7; text-transform:uppercase; letter-spacing:.06em; font-weight:700; font-size:.7em; } .ol-sample p { margin:4px 0; } .ol-sample ol { margin:4px 0 0 18px; padding:0; } .ol-sample li.ok { color:#34d399; font-weight:800; }
+
+/* keyboard pill (touch devices) */
+.ol-kbpill { position:fixed; right:12px; bottom:12px; z-index:29950; display:none; padding:10px 16px; border:0; border-radius:999px; background:#0f172a; color:#fff; font:800 .85rem Inter,system-ui,sans-serif; box-shadow:0 8px 22px rgba(0,0,0,.45); }
+.ol-kbpill.on { display:block; }
 
 /* files */
 .ol-files { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
 .ol-file { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(248,113,113,.25); color:#fff; }
 .ol-file .ic { font-size:1.3rem; }
-
-/* lab on air: teacher bar + student view */
-.ol-recbar { position:fixed; left:12px; bottom:12px; z-index:29900; display:flex; align-items:center; gap:8px; padding:7px; border-radius:999px; background:rgba(15,23,42,.9); color:#fff; font:700 .8rem Inter,system-ui,sans-serif; box-shadow:0 8px 22px rgba(0,0,0,.4); max-width:calc(100vw - 24px); flex-wrap:wrap; }
-.ol-recbar .rdot { flex:none; width:18px; height:18px; padding:0; border:2px solid #fff; border-radius:50%; background:#ef4444; cursor:pointer; box-shadow:0 0 0 0 rgba(239,68,68,.7); animation:ol-rec 1.6s infinite; }
-@keyframes ol-rec { 70% { box-shadow:0 0 0 8px rgba(239,68,68,0); } 100% { box-shadow:0 0 0 0 rgba(239,68,68,0); } }
-.ol-recbar .rb-more { display:none; align-items:center; gap:7px; flex-wrap:wrap; padding-right:4px; }
-.ol-recbar:hover .rb-more,.ol-recbar:focus-within .rb-more,.ol-recbar.open .rb-more { display:flex; }
-.ol-labbox { position:relative; width:100%; margin:auto; }
-.ol-labimg { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; border-radius:12px; background:#0f172a; border:1px solid rgba(248,113,113,.3); -webkit-user-drag:none; }
-.ol-labst { position:absolute; left:10px; top:10px; padding:5px 11px; border-radius:999px; background:rgba(15,23,42,.82); color:#e2e8f0; font:800 .78rem Inter,system-ui,sans-serif; }
-.ol-labst.lv { color:#fca5a5; } .ol-labst.pz { background:rgba(180,83,9,.92); color:#fff; }
 </style>
 
 <script id="online-mode">
@@ -11022,9 +11047,14 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         { type: 'tf', title: 'Multiplying variables', text: 'True or false: x · x is equal to 2x.', options: [], correct: 1, points: 1 },
         { type: 'mc', title: 'Coefficients', text: 'In the expression 3x − 7y + 2, what is the coefficient of y?', options: ['3', '2', '7', '−7'], correct: 3, points: 2 },
         { type: 'open', title: 'Simplify and explain', text: 'Simplify 4x + 2y − x + 5y and explain each step in your own words.', options: [], correct: 0, points: 3 },
-        { type: 'tiles', title: 'Combine like terms with tiles', text: 'Drag the like tiles onto each other to combine them. Which expression is left on the board? Pick it below.', options: { v: 1, given: ['2x', '3', 'x', '-1'], palette: ['x', '1'], choices: ['3x + 2', '3x + 4', '2x + 2', '4x'] }, correct: 0, points: 2 },
-        { type: 'tiles', title: 'Zero pairs', text: 'Opposite tiles cancel each other. Drop −x on x and −2 on 2, then choose what is left.', options: { v: 1, given: ['x', '-x', '2', '-2', '3x'], palette: ['x', '1'], choices: ['3x', '3x + 4', '0', 'x'] }, correct: 0, points: 2 },
-        { type: 'tiles', title: 'Build it with tiles', text: 'Use the tiles to build x^2 + 2x + 3 on the board and send it.', options: { v: 1, given: [], palette: ['x^2', 'x', '1'], choices: [] }, correct: 0, points: 3 }
+        { type: 'tiles', title: 'Combine like terms with tiles', text: 'Drag the like tiles onto each other to combine them. Which expression is left on the board? Pick it below.', options: { v: 2, kind: 'algebra', given: ['2x', '3', 'x', '-1'], palette: ['x', '1'], tools: ['add'], choices: ['3x + 2', '3x + 4', '2x + 2', '4x'] }, correct: 0, points: 2 },
+        { type: 'tiles', title: 'Zero pairs', text: 'Opposite tiles cancel each other. Drop −x on x and −2 on 2, then choose what is left.', options: { v: 2, kind: 'algebra', given: ['x', '-x', '2', '-2', '3x'], palette: ['x', '1'], tools: ['add'], choices: ['3x', '3x + 4', '0', 'x'] }, correct: 0, points: 2 },
+        { type: 'tiles', title: 'Multiply two tiles', text: 'Switch to the × tool and drop one tile on the other. What is the product?', options: { v: 2, kind: 'algebra', given: ['2x', '3x'], palette: ['x', '1'], tools: ['add', 'mul'], choices: ['6x^2', '5x^2', '6x', '5x'] }, correct: 0, points: 2 },
+        { type: 'tiles', title: 'Raise a tile to a power', text: 'Select the tile 2x, switch to the xⁿ tool, choose the power 2 and press Apply. What do you get?', options: { v: 2, kind: 'algebra', given: ['2x'], palette: ['x', '1'], tools: ['add', 'pow'], choices: ['4x^2', '2x^2', '4x', '2x^4'] }, correct: 0, points: 2 },
+        { type: 'tiles', title: 'Solve with the balance', text: 'Solve x + 5 = 12. Subtract 5 on both sides, combine the like tiles and choose the solution.', options: { v: 2, kind: 'equation', left: ['x', '5'], right: ['12'], rel: '=', palette: ['x', '1'], choices: ['x = 7', 'x = 17', 'x = -7', 'x = 5'] }, correct: 0, points: 2 },
+        { type: 'tiles', title: 'Inequality with the balance', text: 'Solve −2x < 8. Divide both sides by −2: what happens to the sign? Choose the solution.', options: { v: 2, kind: 'equation', left: ['-2x'], right: ['8'], rel: '<', palette: ['x', '1'], choices: ['x > -4', 'x < -4', 'x > 4', 'x < 4'] }, correct: 0, points: 3 },
+        { type: 'tiles', title: 'Read a function graph', text: 'Given f(x) = 2x + 3, find f(4). Use the graph and the slider.', options: { v: 2, kind: 'function', fn: { expr: '2x + 3' }, choices: ['11', '8', '14', '9'] }, correct: 0, points: 2 },
+        { type: 'tiles', title: 'Build it with tiles', text: 'Use the tiles to build x^2 + 2x + 3 on the board and send it.', options: { v: 2, kind: 'algebra', given: [], palette: ['x^2', 'x', 'y', 'z', '1'], tools: ['add'], choices: [] }, correct: 0, points: 3 }
     ];
 
     /* ===== 3 · state ===== */
@@ -11165,7 +11195,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     async function openStudent(w) {
         closeLayer(); stopStudent(); document.querySelector('.ol-student')?.remove();
-        M = { studentId: w.student_id, classId: w.class_id, className: w.class_name, code: '', status: w.status, live: idsOf(w), screen: w.screen || null, look: JSON.stringify([w.texts, w.design]), idx: 0, stage: makeStage(false, null), ended: false, conn: false, teacherOn: false, files: new Map(), lab: null };
+        M = { studentId: w.student_id, classId: w.class_id, className: w.class_name, code: '', status: w.status, live: idsOf(w), screen: w.screen || null, look: JSON.stringify([w.texts, w.design]), idx: 0, stage: makeStage(false, null), ended: false, conn: false, teacherOn: false, files: new Map() };
         S.texts = Object.assign({}, DEF_TEXTS, w.texts); applyDesign(w.design); answered = {};
         M.chip = h('b', { style: 'font-size:.85rem' }, 'Connecting…');
         const head = h('header', {}, h('div', { class: 'ol-brand' }, h('i', { html: ICON.wifi }), h('div', {}, h('b', {}, esc(w.class_name || 'Online class')), h('small', {}, 'Student · ' + esc(S.name)))), h('div', { class: 'ol-chip' }, h('small', {}, 'Status'), M.chip), h('div', { class: 'sp' }), (M.filesBtn = h('button', { class: 'ol-btn olg sm', type: 'button', style: 'display:none', onclick: openFilesDialog }, '📥 My files (0)')), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: leave }, 'Leave class'));
@@ -11179,7 +11209,6 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         chS = sbS.channel('class-' + M.classId, { config: { presence: { key: M.studentId } } })
             .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'classes', filter: 'id=eq.' + M.classId }, p => onClassRow(p.new))
             .on('broadcast', { event: 'wb' }, p => { if (M && M.stage) M.stage.apply(p.payload); })
-            .on('broadcast', { event: 'lab' }, p => onLabMsg(p.payload))
             .on('presence', { event: 'sync' }, () => { const st = chS.presenceState(); M.teacherOn = Object.values(st).some(ms => ms.some(m => m.role === 'teacher')); setStuChip(); })
             .subscribe(st => {
                 if (st === 'SUBSCRIBED') { M.conn = true; chS.track({ role: 'student', name: S.name }); studentHello(); syncClass(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') M.conn = false;
@@ -11217,7 +11246,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     function studentHello() { if (chS && M && M.conn) Promise.resolve(chS.send({ type: 'broadcast', event: 'hello', payload: {} })).catch(() => { }); }
     function stopStudent() {
-        clearInterval(pollT); pollT = null; clearLabTimer(); if (visHandler) { document.removeEventListener('visibilitychange', visHandler); visHandler = null; }
+        clearInterval(pollT); pollT = null; if (visHandler) { document.removeEventListener('visibilitychange', visHandler); visHandler = null; }
         if (chS && sbS) { sbS.removeChannel(chS); } chS = null;
     }
     async function leave() {
@@ -11238,8 +11267,8 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     function renderStudent() {
         if (!stu || !M) return; const sc = M.screen;
-        if (M.status === 'live' && sc && (sc.mode === 'board' || sc.mode === 'pdf' || sc.mode === 'link' || sc.mode === 'lab')) { renderScreen(sc); return; }
-        stu._scrKey = null; clearLabTimer(); stu._main.classList.remove('scr');
+        if (M.status === 'live' && sc && (sc.mode === 'board' || sc.mode === 'pdf' || sc.mode === 'link')) { renderScreen(sc); return; }
+        stu._scrKey = null; stu._main.classList.remove('scr');
         const n = stuActs.length, i = Math.min(M.idx || 0, Math.max(0, n - 1)), a = stuActs[i] || null;
         const note = M.status === 'live' ? 'Waiting for your teacher to publish an activity…' : 'Waiting for your teacher to start the class…';
         const ph = phone({ className: M.className, note, ended: M.ended && !a && M.status !== 'live', answered: a ? answered[a.id] : undefined, onSend: sendAnswer }, a, true);
@@ -11254,16 +11283,15 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         }
         col.append(ph); stu._main.innerHTML = ''; stu._main.append(col);
     }
-    function renderScreen(sc) { /* the teacher is presenting a PDF, a link, the whiteboard or a laboratory */
+    function renderScreen(sc) { /* the teacher is presenting a PDF, a link or the whiteboard */
         rememberFile(sc);
         const key = JSON.stringify(sc), main = stu._main; if (stu._scrKey === key && stu._scrEl && main.contains(stu._scrEl)) return;
-        stu._scrKey = key; main.classList.add('scr'); main.innerHTML = ''; if (sc.mode !== 'lab') clearLabTimer();
+        stu._scrKey = key; main.classList.add('scr'); main.innerHTML = '';
         const st = M.stage, okLink = /^https:\/\//i.test(sc.url || ''); let body;
-        if (sc.mode === 'lab') { clearLabTimer(); body = labView(sc); studentHello(); }
-        else if (sc.mode === 'link') body = okLink ? h('iframe', { class: 'ol-frame', src: sc.url, allow: 'fullscreen', referrerpolicy: 'no-referrer', sandbox: 'allow-scripts allow-same-origin allow-popups allow-forms' }) : h('p', {}, 'This link cannot be shown.');
+        if (sc.mode === 'link') body = okLink ? h('iframe', { class: 'ol-frame', src: sc.url, allow: 'fullscreen', referrerpolicy: 'no-referrer', sandbox: 'allow-scripts allow-same-origin allow-popups allow-forms' }) : h('p', {}, 'This link cannot be shown.');
         else { if (st.mode !== sc.mode) { st.mode = sc.mode; st.objs = []; st.drawB(); st.drawF(); } if (sc.mode === 'pdf') st.setPdf(sc.url); st.setZoom(1); body = st.el; studentHello(); }
-        const zb = [1, 1.5, 2, 3].map(z => h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => { if (sc.mode === 'lab') { body.style.width = (z * 100) + '%'; body.style.flex = 'none'; if (body.parentNode) body.parentNode.style.justifyContent = z === 1 ? '' : 'flex-start'; } else st.setZoom(z); } }, z === 1 ? 'Fit' : z + '×'));
-        const extra = sc.mode === 'pdf' ? (sc.dl !== false && okLink ? fileButtons(sc.url, sc.title, true) : []) : sc.mode === 'lab' ? [h('button', { class: 'ol-btn olg sm', type: 'button', onclick: saveLabImage }, '💾 Save image'), h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Full screen', onclick: () => { const e = stu && stu._scrEl; if (e) (e.requestFullscreen || e.webkitRequestFullscreen || (() => { })).call(e); } }, '⛶')] : [];
+        const zb = [1, 1.5, 2, 3].map(z => h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => st.setZoom(z) }, z === 1 ? 'Fit' : z + '×'));
+        const extra = sc.mode === 'pdf' && sc.dl !== false && okLink ? fileButtons(sc.url, sc.title, true) : [];
         const bar = h('div', { class: 'ol-scrbar' }, h('b', {}, '🖥 ' + esc(sc.title || 'Your teacher is presenting')), h('span', { style: 'flex:1' }), sc.mode === 'link' ? (okLink ? h('a', { class: 'ol-btn olg sm', href: sc.url, target: '_blank', rel: 'noopener' }, 'Open in new tab') : null) : zb, extra);
         const col = h('div', { class: 'ol-scrcol' }, bar, h('div', { class: 'ol-scrbox' }, body)); stu._scrEl = col; main.append(col);
     }
@@ -11288,7 +11316,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             if (act.type === 'mc' || act.type === 'tf') {
                 const opts = act.type === 'tf' ? ['True', 'False'] : (act.options || []);
                 opts.forEach((o, i) => { const b = h('button', { class: 'ol-opt' + (has && prev === i ? ' sel' : ''), type: 'button' }, esc(o)); if (has) b.disabled = true; b.addEventListener('click', () => { [...body.querySelectorAll('.ol-opt')].forEach(x => x.classList.remove('sel')); b.classList.add('sel'); value = i; }); body.append(b); });
-            } else if (act.type === 'open') { const t = h('textarea', { rows: 4, placeholder: 'Type your answer…' }); if (has) { t.value = String(prev); t.readOnly = true; } t.addEventListener('input', () => { value = t.value; }); body.append(t); }
+            } else if (act.type === 'open') { const t = h('textarea', { rows: 4, placeholder: 'Type your answer…' }); if (has) { t.value = String(prev); t.readOnly = true; } t.addEventListener('input', () => { value = t.value; }); body.append(t); if (!has) body.append(h('div', { class: 'ol-sa' }, hideKbBtn())); }
             else if (act.type === 'tiles') tilesBlock(act, info, live, body);
             if (act.type !== 'info' && act.type !== 'tiles' && act.type !== 'pdf' && act.type !== 'link') {
                 body.append(submit, fb);
@@ -11329,7 +11357,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Link and QR code for phones', onclick: linkDialog }, '📲 Link / QR'),
             h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Generate a new code', onclick: newCode }, '↻ New code'),
             h('div', { class: 'sp' }),
-            h('button', { class: 'ol-btn', type: 'button', onclick: createClassDialog }, '＋ Create class'), h('button', { class: 'ol-btn', type: 'button', onclick: () => addActivityDialog() }, '＋ Add activity'), h('button', { class: 'ol-btn', type: 'button', title: 'Show a live whiteboard to your students', onclick: () => showScreen('board') }, '🖍 Whiteboard'), h('button', { class: 'ol-btn', type: 'button', title: 'Open a laboratory and let your students watch what you do', onclick: labDialog }, '🔴 Record lab'), T.stateBtn,
+            h('button', { class: 'ol-btn', type: 'button', onclick: createClassDialog }, '＋ Create class'), h('button', { class: 'ol-btn', type: 'button', onclick: () => addActivityDialog() }, '＋ Add activity'), h('button', { class: 'ol-btn', type: 'button', title: 'Show a live whiteboard to your students', onclick: () => showScreen('board') }, '🖍 Whiteboard'), T.stateBtn,
             h('button', { class: 'ol-btn olg', type: 'button', onclick: exitTeacher }, 'Exit'));
         T.left = h('div', { class: 'ol-pan ol-left' }); T.right = h('div', { class: 'ol-pan ol-right' }); T.bottom = h('div', { class: 'ol-pan ol-bottom', style: 'grid-column:1/3' });
         root.append(top, T.left, T.right, T.bottom); document.body.append(root);
@@ -11337,7 +11365,6 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         applyDesign(DEF_DESIGN); renderAll(); loadClasses();
     }
     async function exitTeacher() {
-        if (T && T.lab) { const c = curClass(); stopLab({ db: false }); try { if (c && c.screen && c.screen.mode === 'lab') await sbT.from('classes').update({ screen: null }).eq('id', c.id); } catch (e) { /* ignore */ } }
         closeStage(); clearInterval(clockT); clearTimeout(metaT); unsubT(); T?.root.remove(); T = null; S.role = null; snd('close');
         try { if (sbT) await sbT.auth.signOut(); } catch (e) { /* ignore */ } sbT = null;
     }
@@ -11361,7 +11388,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     async function selectClass(id, act) {
         const c = S.classes.find(x => x.id === id); if (!c || !T) return;
-        if (S.curClass !== id) { T.stages = {}; T.sel = new Set(); if (T.lab) stopLab({ db: true }); closeStage(); }
+        if (S.curClass !== id) { T.stages = {}; T.sel = new Set(); closeStage(); }
         S.curClass = id; S.curAct = act !== undefined ? act : (c.acts.some(a => a.id === S.curAct) ? S.curAct : (c.acts[0] ? c.acts[0].id : null));
         S.texts = c.texts; applyDesign(c.design); T.code.textContent = c.code; updStateBtn();
         S.students = new Map(); S.log = []; renderAll();
@@ -11501,7 +11528,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             body.append(h('p', { class: 'ol-hint', style: 'margin:0 0 10px' }, 'Show a PDF, a presentation link or a whiteboard on every student screen. They see what you do in real time. For PowerPoint: File ▸ Export ▸ PDF, then upload that PDF.'));
             if (sc && sc.mode && isLive(c0)) body.append(h('div', { class: 'ol-act live', style: 'border:1px solid rgba(34,197,94,.45);border-radius:12px;margin-bottom:12px' }, h('span', { class: 'ic' }, '🖥'), h('div', { class: 'ol-tt' }, h('b', {}, 'Sharing now: ' + esc(sc.title || sc.mode)), h('small', {}, 'Your students are seeing this')),
                 sc.mode !== 'link' ? h('button', { class: 'ol-btn sm', type: 'button', onclick: resumeStage }, '↗ Open') : null, h('button', { class: 'ol-btn olg sm', type: 'button', onclick: stopShare }, '⏹ Stop sharing')));
-            body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:12px' }, h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen('board') }, '🖍 Whiteboard'), h('button', { class: 'ol-btn sm', type: 'button', onclick: labDialog }, '🔴 Record lab'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('pdf') }, '＋ PDF / presentation'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('link') }, '＋ Link')));
+            body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:12px' }, h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen('board') }, '🖍 Whiteboard'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('pdf') }, '＋ PDF / presentation'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('link') }, '＋ Link')));
             body.append(h('label', { class: 'ol-tgl', style: 'margin-bottom:12px' }, h('span', {}, 'Let students download PDFs', h('small', {}, 'They keep the PDF on their phone and can work in the laboratory. This shows or hides the button.')), h('input', { type: 'checkbox', checked: c0.opts.allowDownload !== false ? true : null, onchange: e => setDownloadAllowed(c0, e.target.checked) })));
             if (!res.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'No PDFs or links yet'), 'Upload a PDF or paste a presentation link. They stay saved in this class.'));
             res.forEach(a => body.append(h('div', { class: 'ol-act' }, h('span', { class: 'ic' }, TYPES[a.type][0]), h('div', { class: 'ol-tt' }, h('b', {}, esc(a.title)), h('small', {}, TYPES[a.type][1])),
@@ -11558,7 +11585,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             const sw = (key, list) => h('div', { class: 'ol-swatches' }, list.map(col => h('button', { class: 'ol-sw' + (c.design[key] === col ? ' on' : ''), type: 'button', style: 'background:' + col, title: col, onclick: () => { c.design[key] = col; pushLook(); renderBottom(); } })));
             body.append(h('div', { class: 'ol-grid2' }, h('div', { class: 'ol-field' }, 'Accent color', sw('ac', ['#b91c1c', '#2563eb', '#059669', '#7c3aed', '#ea580c', '#0891b2'])), h('div', { class: 'ol-field' }, 'Background', sw('bg', ['#f8fafc', '#fef3c7', '#ecfdf5', '#eff6ff', '#fdf2f8', '#0f172a'])), h('label', { class: 'ol-field' }, 'Text size (' + c.design.fs + ' px)', h('input', { type: 'range', min: 12, max: 22, value: c.design.fs, oninput: e => { c.design.fs = +e.target.value; pushLook(); e.target.parentNode.firstChild.textContent = 'Text size (' + c.design.fs + ' px)'; } }))));
         } else if (T.botTab === 'acts') {
-            body.append(h('div', { class: 'ol-grid2' }, Object.entries(TYPES).map(([k, [ic, nm]]) => h('button', { class: 'ol-tpl', type: 'button', onclick: () => addActivityDialog(k) }, h('b', {}, ic), nm)), h('button', { class: 'ol-tpl', type: 'button', onclick: addSamples }, h('b', {}, '🧪'), 'Add ' + SAMPLES.length + ' sample activities')));
+            body.append(h('div', { class: 'ol-grid2' }, Object.entries(TYPES).map(([k, [ic, nm]]) => h('button', { class: 'ol-tpl', type: 'button', onclick: () => addActivityDialog(k) }, h('b', {}, ic), nm)), h('button', { class: 'ol-tpl', type: 'button', title: 'Random tile exercises by level and operation', onclick: randomDialog }, h('b', {}, '🎲'), 'Random exercises'), h('button', { class: 'ol-tpl', type: 'button', onclick: addSamples }, h('b', {}, '🧪'), 'Add ' + SAMPLES.length + ' sample activities')));
         } else {
             body.append(h('p', { class: 'ol-hint' }, 'Reserved for future settings: rooms, groups, time limits and saved class templates. Class data is stored in your Supabase project.'));
         }
@@ -11626,8 +11653,8 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         const title = h('input', { type: 'text', placeholder: 'Activity title', maxlength: 80 }), text = h('textarea', { rows: 3, placeholder: 'Question or text for the students' }), opts = h('textarea', { rows: 4, placeholder: 'One option per line' }), corr = h('input', { type: 'number', min: 1, value: 1 }), pts = h('input', { type: 'number', min: 0, max: 100, value: 1 }), err = h('div', { class: 'ol-err' });
         const file = h('input', { type: 'file', accept: 'application/pdf,.pdf' }), url = h('input', { type: 'text', placeholder: 'https://docs.google.com/presentation/…' });
         const textL = h('label', { class: 'ol-field' }, 'Text', text), ptsL = h('label', { class: 'ol-field' }, 'Points', pts);
-        const given = h('input', { type: 'text', placeholder: 'e.g. 2x, 3, -x, 4   (or  2x + 3 - x + 4)' }), palette = h('input', { type: 'text', placeholder: 'x^2, x, 1', value: 'x^2, x, 1' });
-        const tilesBox = h('div', { class: 'ol-form', style: 'margin:0' }, h('label', { class: 'ol-field' }, 'Tiles already on the board (optional)', given), h('label', { class: 'ol-field' }, 'Tiles the student can insert', palette), h('p', { class: 'ol-hint', style: 'margin:0' }, 'Write each tile like 3x, −2, x^2 or xy. Students drag them, drop one on a like tile to combine them, and can also type their own tiles. They use the Traditional Tile style.'));
+        const tf = tilesForm({ setTitle: v => { title.value = v; }, setText: v => { text.value = v; }, setChoices: (arr, k) => { opts.value = arr.join('\n'); corr.value = arr.length ? k + 1 : 1; }, setPoints: v => { pts.value = v; }, addMany: async (lab, cfg, n) => { const ok = await addRandomBatch(lab, cfg, n); if (ok) closeLayer(); } });
+        const tilesBox = tf.el;
         const optLbl = h('label', { class: 'ol-field' }, 'Options (multiple choice)', opts);
         const optBox = h('div', { class: 'ol-form', style: 'margin:0' }, optLbl, h('label', { class: 'ol-field' }, 'Number of the correct option (1 = first line)', corr));
         const tfBox = h('label', { class: 'ol-field' }, 'Correct answer', h('select', {}, h('option', { value: 0 }, 'True'), h('option', { value: 1 }, 'False')));
@@ -11643,12 +11670,11 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             if (t === 'mc') { a.options = opts.value.split('\n').map(x => x.trim()).filter(Boolean); if (a.options.length < 2) { err.textContent = 'Write at least two options.'; return; } const k = Math.round(+corr.value); if (!(k >= 1 && k <= a.options.length)) { err.textContent = 'The correct option must be between 1 and ' + a.options.length + '.'; return; } a.correct = k - 1; }
             if (t === 'tf') a.correct = +tfBox.querySelector('select').value;
             if (t === 'tiles') {
-                const tk = tpSplit(given.value), pk = tpSplit(palette.value || 'x^2, x, 1'), badTok = tk.concat(pk).find(x => !tpParse(x));
-                if (badTok) { err.textContent = 'Cannot read the tile “' + badTok + '”. Use forms like 3x, -2, x^2 or xy.'; return; }
+                const r = tf.read(); if (r.error) { err.textContent = r.error; return; }
                 const ch = opts.value.split('\n').map(x => x.trim()).filter(Boolean);
                 if (ch.length === 1) { err.textContent = 'Write at least two answer options, or leave the box empty to grade by hand.'; return; }
                 if (ch.length) { const k = Math.round(+corr.value); if (!(k >= 1 && k <= ch.length)) { err.textContent = 'The correct option must be between 1 and ' + ch.length + '.'; return; } a.correct = k - 1; }
-                a.options = { v: 1, given: tk.map(x => x.replace(/\s+/g, '')), palette: pk.map(x => x.replace(/\s+/g, '').replace(/^[+-]/, '')), choices: ch };
+                a.options = Object.assign(r.spec, { choices: ch });
             }
             if (t === 'link') { const u = normLink(url.value); if (!u) { err.textContent = 'Paste a valid link that starts with https://'; return; } a.options = [u]; }
             const f = t === 'pdf' ? file.files[0] : null;
@@ -11657,7 +11683,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             try {
                 if (t === 'pdf') { const path = c.id + '/' + uuid() + '.pdf', up = await sbT.storage.from('class-files').upload(path, f, { contentType: 'application/pdf' }); if (up.error) throw up.error; a.options = [sbT.storage.from('class-files').getPublicUrl(path).data.publicUrl]; a.text = path; }
                 const rows = await insertActivities(c, [a]); S.curAct = rows[0].id; snd('correct'); renderAll();
-                if (again) { title.value = ''; text.value = ''; opts.value = ''; url.value = ''; file.value = ''; given.value = ''; toast('Added “' + a.title + '” · add the next one'); title.focus(); } else closeLayer();
+                if (again) { title.value = ''; text.value = ''; opts.value = ''; url.value = ''; file.value = ''; tf.clear(); toast('Added “' + a.title + '” · add the next one'); title.focus(); } else closeLayer();
             } catch (e) { err.textContent = friendly(e); } finally { busy(bGo, false); bMore.disabled = false; }
         };
         openLayer(h('div', { class: 'ol-card ol-modal-in' }, xBtn(), h('div', { class: 'ol-kick' }, 'New activity · ' + esc(curClass().name)), h('h2', { class: 'ol-title' }, 'Add activity'), h('div', { class: 'ol-form' }, h('label', { class: 'ol-field' }, 'Type', typ), h('label', { class: 'ol-field' }, 'Title', title), textL, tilesBox, optBox, tfBox, fileBox, urlBox, ptsL, err, h('div', { class: 'ol-sa' }, bGo, bMore, h('button', { class: 'ol-btn olg', type: 'button', onclick: closeLayer }, 'Cancel'))))); title.focus();
@@ -11795,7 +11821,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     function onHello() { /* a student joined / reconnected: send them the current stage */
         if (!T) return; clearTimeout(T.helloT);
-        T.helloT = setTimeout(() => { if (T && T.lab) { labSend(T.lab.paused ? { k: 'p', on: true } : (T.lab.last || { k: 'p', on: false })); return; } const c = curClass(), sc = c && c.screen; if (!sc || !isLive(c) || (sc.mode !== 'board' && sc.mode !== 'pdf')) return; const item = sc.mode === 'pdf' ? actById(sc.id) : null; if (sc.mode === 'pdf' && !item) return; sendFull(ensureStage(sc.mode, item)); }, 350);
+        T.helloT = setTimeout(() => { const c = curClass(), sc = c && c.screen; if (!sc || !isLive(c) || (sc.mode !== 'board' && sc.mode !== 'pdf')) return; const item = sc.mode === 'pdf' ? actById(sc.id) : null; if (sc.mode === 'pdf' && !item) return; sendFull(ensureStage(sc.mode, item)); }, 350);
     }
     async function showScreen(kind, item) {
         const c = curClass(); if (!c) { toast('Create a class first'); return; } if (!isLive(c)) { toast('Start the class first (▶ Start class)'); return; }
@@ -11810,11 +11836,11 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         c.screen = null; closeStage(); toast('Stopped sharing: students are back to the activities'); renderAll();
     }
     function resumeStage() {
-        const c = curClass(), sc = c && c.screen; if (sc && sc.mode === 'lab') { if (T.lab) labShowLab(); else toast('This recording is not running in this window. Press “Stop sharing”.'); return; } if (!sc || sc.mode === 'link') return; const item = sc.mode === 'pdf' ? actById(sc.id) : null; if (sc.mode === 'pdf' && !item) return;
+        const c = curClass(), sc = c && c.screen; if (!sc || sc.mode === 'link') return; const item = sc.mode === 'pdf' ? actById(sc.id) : null; if (sc.mode === 'pdf' && !item) return;
         const st = ensureStage(sc.mode, item); openStage(st, sc.title); sendFull(st);
     }
-    function closeStage(keepLab) {
-        if (!T) return; if (!keepLab && T.lab) stopLab({ db: false }); if (T.stageOff) { T.stageOff(); T.stageOff = null; } if (T.stageSt) { T.stageSt.onPage = T.stageSt.onPages = null; T.stageSt = null; }
+    function closeStage() {
+        if (!T) return; if (T.stageOff) { T.stageOff(); T.stageOff = null; } if (T.stageSt) { T.stageSt.onPage = T.stageSt.onPages = null; T.stageSt = null; }
         if (T.stageEl) { T.stageEl.remove(); T.stageEl = null; }
     }
     function openStage(st, title) {
@@ -11853,86 +11879,200 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
 
     /* ==========================================================================
-       11 · TILE PUZZLE — Traditional Tile look (one figure with the whole term).
-       The student inserts tiles, drags them, drops one on a like tile to combine
-       it (opposite tiles cancel into particles) and picks the answer.
+       11 · TILE ACTIVITIES — Traditional Tile look (one figure with the whole term).
+       Three kinds share the same activity type ("Tile puzzle"):
+         · algebra   — insert, move, combine (+), multiply (×), divide (÷) and raise to a power (xⁿ)
+         · equation  — a balance with =, <, ≤, > or ≥: move tiles across, do the same on both sides
+         · function  — a graph with a slider to read values
        ========================================================================== */
     const TP_W = 64, TP_H = 54;
     const TP_SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', TP_SUPM = { '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
     const tpSup = n => String(n).replace(/\d/g, d => TP_SUPD[d]);
-    const tpNum = n => String(Math.round(n * 1e6) / 1e6);
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     /* math-ish text for questions and options:  x^2 → x², "-" → "−" */
     const pretty = s => esc(s).replace(/\^(-?\d+)/g, '<sup>$1</sup>').replace(/\*/g, '·').replace(/(^|\s)-(?=\s|\d|[a-z(])/gi, '$1−');
 
-    /* "3x", "-2", "x^2", "xy", "−4x²y"  →  { c: signed coefficient, v: [{l, e}] sorted by letter }  (null if unreadable) */
-    function tpParse(raw) {
-        const s = String(raw || '').replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(/[·*]/g, '');
-        const m = /^([+-]?)(\d+(?:[.,]\d+)?)?((?:[a-z](?:\^\d+|[²³⁴⁵⁶⁷⁸⁹])?)+)?$/i.exec(s);
-        if (!m || (!m[2] && !m[3])) return null;
-        const vars = {};
-        (m[3] ? m[3].match(/[a-z](?:\^\d+|[²³⁴⁵⁶⁷⁸⁹])?/gi) : []).forEach(x => { const l = x[0].toLowerCase(); let e = 1; if (x.length > 1) e = x[1] === '^' ? +x.slice(2) : TP_SUPM[x[1]]; vars[l] = (vars[l] || 0) + e; });
-        const v = Object.keys(vars).sort().map(l => ({ l, e: vars[l] }));
-        if (v.length > 4 || v.some(x => x.e < 1 || x.e > 9)) return null;
-        const a = m[2] ? parseFloat(m[2].replace(',', '.')) : 1;
-        if (!(a > 0) || a > 9999) return null;
-        return { c: (m[1] === '-' ? -1 : 1) * a, v };
-    }
-    /* "2x, 3, -x" or "2x + 3 - x"  →  ['2x','3','-x'] */
-    function tpSplit(str) {
-        const s = String(str || '').replace(/[−–—]/g, '-');
-        if (/[,;\n]/.test(s)) return s.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
-        return (s.replace(/\s+/g, '').match(/[+-]?[^+-]+/g) || []);
+    /* ----- exact fractions: { n, d } with d > 0 ----- */
+    const qGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; };
+    const Q = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = qGcd(n, d); return { n: n / g, d: d / g }; };
+    const qAdd = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d);
+    const qMul = (a, b) => Q(a.n * b.n, a.d * b.d);
+    const qDiv = (a, b) => Q(a.n * b.d, a.d * b.n);
+    const qNeg = a => Q(-a.n, a.d);
+    const qOk = a => Math.abs(a.n) <= 1e9 && a.d <= 1e9;
+    const qFrom = x => {
+        if (x && typeof x === 'object') return Q(x.n, x.d || 1);
+        x = +x; if (!isFinite(x)) return Q(0); if (Number.isInteger(x)) return Q(x);
+        for (const d of [10, 100, 1000, 10000, 100000, 1000000]) if (Math.abs(x * d - Math.round(x * d)) < 1e-7) return Q(Math.round(x * d), d);
+        return Q(Math.round(x * 1e6), 1e6);
+    };
+    const qStr = a => a.d === 1 ? String(a.n) : a.n + '/' + a.d;
+
+    /* ----- recognising what the student types ----- */
+    const TP_RX = /^(\d+(?:[.,]\d+)?(?:\/\d+)?)?((?:[a-z](?:\^\d+|[²³⁴⁵⁶⁷⁸⁹])?)*)(?:\/(\d+))?$/i;
+    const tpNorm = raw => String(raw || '').replace(/\s+/g, '').replace(/[−–—‒]/g, '-').replace(/[×·✕✖⋅]/g, '*').replace(/[÷∕]/g, '/').replace(/[（［\[]/g, '(').replace(/[）］\]]/g, ')');
+    function tpSplitTop(s, chars) {
+        const out = []; let d = 0, cur = '';
+        for (const ch of s) { if (ch === '(') d++; else if (ch === ')') d--; if (d === 0 && chars.includes(ch)) { out.push(cur); cur = ''; } else cur += ch; }
+        out.push(cur); return out;
     }
     const tpKey = v => v.map(x => x.l + x.e).join('');
-    function tpText(t) { const a = Math.abs(t.c); return (a === 1 && t.v.length ? '' : tpNum(a)) + t.v.map(x => x.l + (x.e > 1 ? tpSup(x.e) : '')).join(''); }
-    function tpExpr(tiles) {
-        if (!tiles.length) return '0';
-        const band = TP_H + 6, ts = tiles.slice().sort((p, q) => (Math.round(p.y / band) - Math.round(q.y / band)) || (p.x - q.x));
-        return ts.map((t, i) => (t.c < 0 ? (i ? ' − ' : '−') : (i ? ' + ' : '')) + tpText(t)).join('');
+    function tpMulT(a, b) {
+        const ex = {}; a.v.concat(b.v).forEach(x => { ex[x.l] = (ex[x.l] || 0) + x.e; });
+        const v = Object.keys(ex).sort().map(l => ({ l, e: ex[l] })); const c = qMul(a.c, b.c);
+        if (v.length > 4 || v.some(x => x.e > 9) || !qOk(c)) return null; return { c, v };
     }
-    /* colours exactly as in the laboratory: x green, y blue, z violet; constants orange; negatives red; several letters = diagonal bands */
-    function tpColor(l) { try { return swVarColor(l, ''); } catch (e) { return ({ x: '#22c55e', y: '#3b82f6', z: '#8b5cf6' })[l] || '#0d9488'; } }
-    function tpBg(vv, neg) {
+    function tpDivT(a, b) {
+        if (b.c.n === 0) return { err: 'zero' };
+        const ex = {}; a.v.forEach(x => { ex[x.l] = x.e; });
+        for (const y of b.v) { if (!(ex[y.l] >= y.e)) return { err: 'var' }; ex[y.l] -= y.e; }
+        const v = Object.keys(ex).filter(l => ex[l] > 0).sort().map(l => ({ l, e: ex[l] })), c = qDiv(a.c, b.c);
+        if (!qOk(c)) return { err: 'big' }; return { t: { c, v } };
+    }
+    function tpPowT(t, k) {
+        if (!(k >= 1 && k <= 9) || t.v.some(x => x.e * k > 9)) return null;
+        let c = Q(1); for (let i = 0; i < k; i++) { c = qMul(c, t.c); if (!qOk(c)) return null; }
+        return { c, v: t.v.map(x => ({ l: x.l, e: x.e * k })) };
+    }
+    function tpMono(s) {
+        const m = TP_RX.exec(s); if (!m || (!m[1] && !m[2])) return null;
+        let c = Q(1);
+        if (m[1]) { const [a, b] = m[1].split('/'); c = qFrom(parseFloat(a.replace(',', '.'))); if (b) { if (+b === 0) return null; c = qDiv(c, Q(+b)); } }
+        if (m[3]) { if (+m[3] === 0) return null; c = qDiv(c, Q(+m[3])); }
+        const vars = {};
+        (m[2] ? m[2].match(/[a-z](?:\^\d+|[²³⁴⁵⁶⁷⁸⁹])?/gi) : []).forEach(x => { const l = x[0].toLowerCase(); let e = 1; if (x.length > 1) e = x[1] === '^' ? +x.slice(2) : TP_SUPM[x[1]]; vars[l] = (vars[l] || 0) + e; });
+        const v = Object.keys(vars).sort().map(l => ({ l, e: vars[l] }));
+        if (v.length > 4 || v.some(x => x.e < 1 || x.e > 9) || c.n === 0 || !qOk(c)) return null;
+        return { c, v };
+    }
+    function tpFactor(s) {
+        if (!s) return null; let neg = false;
+        while (s[0] === '+' || s[0] === '-') { if (s[0] === '-') neg = !neg; s = s.slice(1); }
+        if (!s) return null; let t;
+        const mp = /^\((.+)\)(?:\^(\d+)|([²³⁴⁵⁶⁷⁸⁹]))?$/.exec(s);
+        if (mp) { t = tpTerm(mp[1]); const k = mp[2] ? +mp[2] : mp[3] ? TP_SUPM[mp[3]] : 0; if (t && k) t = tpPowT(t, k); } else t = tpMono(s);
+        return t && neg ? { c: qNeg(t.c), v: t.v } : t;
+    }
+    /* one tile from "−2x", "2x*3x", "(2x)^2", "6x/3", "x²y", "3/4x" … → { c: fraction, v: [{l, e}] } or null */
+    function tpTerm(raw) {
+        const parts = tpSplitTop(tpNorm(raw), '*'); let acc = null;
+        for (const p of parts) { const f = tpFactor(p); if (!f) return null; acc = acc ? tpMulT(acc, f) : f; if (!acc) return null; }
+        return acc;
+    }
+    /* "2x, 3, -x"  or  "2x^2 + 3x - 1"  →  tokens; one expression becomes several tiles */
+    function tpSplit(str) {
+        const s = String(str || '').replace(/[−–—‒]/g, '-');
+        if (/[,;\n]/.test(s)) return s.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+        const t = tpNorm(s), out = []; let cur = '', d = 0;
+        for (let i = 0; i < t.length; i++) {
+            const ch = t[i]; if (ch === '(') d++; if (ch === ')') d--;
+            if (d === 0 && (ch === '+' || ch === '-') && cur && !/^[+-]+$/.test(cur) && !/[\^*\/(]$/.test(cur)) { out.push(cur); cur = ch; } else cur += ch;
+        }
+        if (cur) out.push(cur); return out;
+    }
+    function tpParseMany(str) {
+        const tiles = [], bad = []; tpSplit(str).forEach(tok => { const t = tpTerm(tok); if (t) tiles.push(t); else bad.push(tok); });
+        return { tiles, bad };
+    }
+    const tpParse = raw => tpTerm(raw);                    /* compatibility: one tile */
+
+    /* ----- formatting ----- */
+    const tpVarsTxt = v => v.map(x => x.l + (x.e > 1 ? tpSup(x.e) : '')).join('');
+    function tpText(t) {                                   /* without sign: 3x², x/2, 3/2 */
+        const n = Math.abs(t.c.n), vs = tpVarsTxt(t.v);
+        if (t.c.d === 1) return (n === 1 && vs ? '' : String(n)) + vs;
+        return (n === 1 && vs ? '' : String(n)) + vs + '/' + t.c.d;
+    }
+    const tpDisp = t => (t.c.n < 0 ? '−' : '') + tpText(t);
+    const tpDeg = t => t.v.reduce((a, x) => a + x.e, 0);
+    function tpCanon(list) {                               /* combine like terms, drop zeros, sort by degree */
+        const m = new Map();
+        list.forEach(t => { const k = tpKey(t.v), e = m.get(k); if (e) e.c = qAdd(e.c, t.c); else m.set(k, { c: t.c, v: t.v }); });
+        return [...m.values()].filter(t => t.c.n !== 0).sort((a, b) => (tpDeg(b) - tpDeg(a)) || (tpKey(a.v) < tpKey(b.v) ? -1 : 1));
+    }
+    function tpJoin(list, fmt) {                           /* "2x + 3 − x" from an ordered list */
+        if (!list.length) return '0';
+        return list.map((t, i) => (t.c.n < 0 ? (i ? ' − ' : '−') : (i ? ' + ' : '')) + fmt(t)).join('');
+    }
+    const tpExpr = (tiles, band) => {                      /* reading order on the board: rows, then left to right */
+        const b = band || (TP_H + 6);
+        return tpJoin(tiles.slice().sort((p, q) => (Math.round(p.y / b) - Math.round(q.y / b)) || (p.x - q.x)), tpText);
+    };
+    const tpBgCol = l => { try { return swVarColor(l, ''); } catch (e) { return ({ x: '#22c55e', y: '#3b82f6', z: '#8b5cf6' })[l] || '#0d9488'; } };
+    function tpBg(vv, neg) {                               /* colours exactly as in the laboratory */
         if (!vv.length) return neg ? '#ef4444' : '#f97316';
         if (neg && vv.length > 1) return '#ef4444';
-        const cols = vv.slice(0, 4).map(v => ({ c: tpColor(v.l), w: Math.max(1, v.e) }));
+        const cols = vv.slice(0, 4).map(v => ({ c: tpBgCol(v.l), w: Math.max(1, v.e) }));
         if (cols.length === 1) return neg ? '#ef4444' : cols[0].c;
         const tot = cols.reduce((a, x) => a + x.w, 0), f = 1.2; let acc = 0; const st = [];
         cols.forEach((x, i) => { const from = acc / tot * 100; acc += x.w; const to = acc / tot * 100; st.push(`${x.c} ${i ? (from + f).toFixed(2) : 0}%`); st.push(`${x.c} ${i < cols.length - 1 ? (to - f).toFixed(2) : 100}%`); });
         return `linear-gradient(135deg,${st.join(',')})`;
     }
     function tpTileHTML(t) {
-        const neg = t.c < 0, a = Math.abs(t.c), coef = (a === 1 && t.v.length) ? '' : tpNum(a);
+        const neg = t.c.n < 0, n = Math.abs(t.c.n), has = t.v.length;
+        const coef = t.c.d !== 1 ? `<span class="sw-fr"><b>${n}</b><b>${t.c.d}</b></span>` : (n === 1 && has ? '' : String(n));
         const ex = t.v.map(v => `<i>${v.l}</i>${v.e > 1 ? `<sup>${v.e}</sup>` : ''}`).join('');
-        const len = (coef + t.v.map(v => v.l + (v.e > 1 ? v.e : '')).join('')).length + 1, cls = len > 7 ? 'xs' : len > 4 ? 's' : '';
-        return `<span class="tile-text tr"><span class="tr-box${neg ? ' tr-neg' : ''}${neg && t.v.length > 1 ? ' tr-multi' : ''}" style="--bg:${tpBg(t.v, neg)}"><span class="tr-ex ${cls}"><span class="tr-sg">${neg ? '−' : '+'}</span>${coef}${ex}</span></span></span>`;
+        const len = ((t.c.d !== 1 ? n + '/' + t.c.d : (n === 1 && has ? '' : String(n))) + t.v.map(v => v.l + (v.e > 1 ? v.e : '')).join('')).length + 1, cls = len > 7 ? 'xs' : len > 4 ? 's' : '';
+        return `<span class="tile-text tr"><span class="tr-box${neg ? ' tr-neg' : ''}${neg && has > 1 ? ' tr-multi' : ''}" style="--bg:${tpBg(t.v, neg)}"><span class="tr-ex ${cls}"><span class="tr-sg">${neg ? '−' : '+'}</span>${coef}${ex}</span></span></span>`;
     }
+    const tpFix = t => ({ c: qFrom(t.c), v: (t.v || []).map(x => ({ l: x.l, e: x.e })) });   /* older saved boards stored plain numbers */
+
+    /* ----- keyboard helpers (phones): a button that hides the on-screen keyboard ----- */
+    const hideKb = () => { const a = document.activeElement; if (a && a.blur && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) a.blur(); };
+    const hideKbBtn = () => h('button', { class: 'tp-btn tp-kb', type: 'button', title: 'Hide the keyboard', 'aria-label': 'Hide the keyboard', onpointerdown: e => e.preventDefault(), onclick: hideKb }, '⌨ Hide keyboard');
+    function installKbPill() {                       /* floating pill for touch devices: shows while a text field has the focus */
+        if (document.getElementById('ol-kbpill')) return;
+        const pill = h('button', { id: 'ol-kbpill', type: 'button', class: 'ol-kbpill', onpointerdown: e => { e.preventDefault(); hideKb(); } }, '⌨ Hide keyboard');
+        document.body.append(pill); let t = 0;
+        const place = () => { const vv = window.visualViewport; pill.style.bottom = (Math.max(0, vv ? window.innerHeight - vv.height - vv.offsetTop : 0) + 12) + 'px'; };
+        const touchy = () => (window.matchMedia && window.matchMedia('(pointer:coarse)').matches) || window.innerWidth < 700;
+        const isField = el => el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && !/^(checkbox|radio|range|button|file|submit)$/.test(el.type || '') && el.closest('.ol-student, .ol-phone');
+        document.addEventListener('focusin', e => { clearTimeout(t); if (isField(e.target) && touchy()) { place(); pill.classList.add('on'); } });
+        document.addEventListener('focusout', () => { clearTimeout(t); t = setTimeout(() => { if (!isField(document.activeElement)) pill.classList.remove('on'); }, 160); });
+        if (window.visualViewport) { window.visualViewport.addEventListener('resize', place); window.visualViewport.addEventListener('scroll', place); }
+    }
+
+    const TP_RELS = ['=', '<', '≤', '>', '≥'];
+    const tpFlipRel = r => ({ '<': '>', '>': '<', '≤': '≥', '≥': '≤', '=': '=' })[r] || r;
+    const TP_MODE = { add: ['＋', 'Combine: drop a tile on a like tile'], mul: ['×', 'Multiply: drop a tile on another one'], div: ['÷', 'Divide: drop a tile on another one to divide it by that tile'], pow: ['xⁿ', 'Power: select a tile, choose the power and press Apply'] };
+    const TP_MODE_TIP = { add: 'Combine mode: drop a tile on a like tile (same letters and powers).', mul: 'Multiply mode: drop a tile on another one to multiply them.', div: 'Divide mode: drop a tile on another one to divide it by that tile.', pow: 'Power mode: tap a tile, choose the power and press Apply.' };
 
     const tileWork = {};   /* work in progress per activity: a re-render of the screen never loses the student's tiles */
     function tileBoard(cfg) {
-        const work = tileWork[cfg.key] || (tileWork[cfg.key] = {});
-        const givenT = () => (cfg.given || []).map(tpParse).filter(Boolean);
-        let tiles = cfg.readOnly ? (cfg.saved || []).map(t => ({ id: uuid(), c: t.c, v: t.v, x: t.x, y: t.y })) : (work.tiles ? dc(work.tiles) : null);
-        let sel = null, hist = [], sign = 1, locked = !!cfg.readOnly, tipT = 0;
+        const work = tileWork[cfg.key] || (tileWork[cfg.key] = {}), eq = cfg.kind === 'equation';
+        const tools = (cfg.tools || ['add']).filter(m => TP_MODE[m]); if (!tools.includes('add')) tools.unshift('add');
+        const mk = (c, v, x, y) => ({ id: uuid(), c, v, x, y });
+        let tiles = cfg.readOnly ? (cfg.saved || []).map(t => { const f = tpFix(t); return mk(f.c, f.v, t.x, t.y); }) : (work.tiles ? work.tiles.map(t => { const f = tpFix(t); return Object.assign(mk(f.c, f.v, t.x, t.y), { id: t.id }); }) : null);
+        let rel = cfg.readOnly ? (cfg.savedRel || cfg.rel || '=') : (work.rel || cfg.rel || '=');
+        let sel = null, hist = [], sign = 1, curSide = 'L', mode = 'add', locked = !!cfg.readOnly, tipT = 0;
         const els = new Map();
-        const board = h('div', { class: 'tp-board' + (locked ? ' ro' : ''), tabindex: 0, 'aria-label': 'Tile board' });
+        const board = h('div', { class: 'tp-board' + (eq ? ' eq' : '') + (locked ? ' ro' : ''), tabindex: 0, 'aria-label': 'Tile board' });
+        const midEl = eq ? h('div', { class: 'tp-mid' }, h('b', {}, rel)) : null;
+        if (eq) board.append(midEl, h('span', { class: 'tp-side l' }, 'Left side'), h('span', { class: 'tp-side r' }, 'Right side'));
         const exprEl = h('div', { class: 'tp-expr' }), tipEl = h('div', { class: 'tp-tip' });
-        const bW = () => board.clientWidth || 280, bH = () => board.clientHeight || 250;
-        const tip = (m, bad) => { tipEl.textContent = m || ''; tipEl.classList.toggle('bad', !!bad); clearTimeout(tipT); if (m) tipT = setTimeout(() => { tipEl.textContent = ''; }, 4200); };
+        const bW = () => board.clientWidth || 280, bH = () => board.clientHeight || (eq ? 290 : 250);
+        const tip = (m, bad) => { tipEl.textContent = m || ''; tipEl.classList.toggle('bad', !!bad); clearTimeout(tipT); if (m) tipT = setTimeout(() => { tipEl.textContent = ''; }, 5200); };
+        const wOf = t => { const e = els.get(t.id); return e ? e.offsetWidth : TP_W; };
+        const sideOf = t => (t.x + wOf(t) / 2) < bW() / 2 ? 'L' : 'R';
+        const par = t => t.c.n < 0 ? '(' + tpDisp(t) + ')' : tpDisp(t);
 
-        function freeSpot() {
-            const cols = Math.max(1, Math.floor((bW() - 8) / (TP_W + 12)));
+        function freeSpot(side) {
+            const W = bW(), mid = W / 2, x0 = (eq && side === 'R') ? mid + 8 : 8, x1 = eq ? (side === 'R' ? W - TP_W - 6 : mid - TP_W - 8) : W - TP_W - 6;
+            const cols = Math.max(1, Math.floor((x1 - x0) / (TP_W + 10)) + 1), top = eq ? 26 : 8, H = bH();
             for (let r = 0; r < 30; r++) for (let c = 0; c < cols; c++) {
-                const x = 8 + c * (TP_W + 12), y = 8 + r * (TP_H + 12);
-                if (!tiles.some(t => Math.abs(t.x - x) < TP_W * .7 && Math.abs(t.y - y) < TP_H * .7)) return { x, y: Math.min(y, Math.max(0, bH() - TP_H - 4)) };
+                const x = x0 + c * (TP_W + 10), y = top + r * (TP_H + 12);
+                if (!tiles.some(t => Math.abs(t.x - x) < TP_W * .75 && Math.abs(t.y - y) < TP_H * .8)) { if (y + TP_H + 10 > H) board.style.height = (y + TP_H + 14) + 'px'; return { x, y }; }
             }
-            return { x: 8 + Math.random() * 40, y: 8 + Math.random() * 40 };
+            return { x: x0 + Math.random() * 30, y: top + Math.random() * 30 };
         }
-        const mkTile = (p, sg) => { const s = freeSpot(); return { id: uuid(), c: (sg || 1) * Math.abs(p.c) * (sg ? 1 : Math.sign(p.c)), v: p.v, x: s.x, y: s.y }; };
-        function startTiles() { tiles = []; givenT().forEach(p => { const t = mkTile(p); t.c = p.c; tiles.push(t); }); }
-        const save = () => { work.tiles = dc(tiles); };
-        const pushHist = snap => { hist.push(snap || JSON.stringify(tiles)); if (hist.length > 40) hist.shift(); };
+        function startTiles() {
+            tiles = []; rel = cfg.rel || '=';
+            const put = (txt, side) => tpParseMany(txt).tiles.forEach(p => { const s = freeSpot(side); tiles.push(mk(p.c, p.v, s.x, s.y)); });
+            if (eq) { put((cfg.left || []).join(','), 'L'); put((cfg.right || []).join(','), 'R'); } else put((cfg.given || []).join(','), 'L');
+        }
+        const snap = () => JSON.stringify({ t: tiles, r: rel });
+        const pushH = s => { hist.push(s || snap()); if (hist.length > 40) hist.shift(); };
+        const save = () => { work.tiles = JSON.parse(JSON.stringify(tiles)); work.rel = rel; };
 
         function overlap(t) {
             const a = els.get(t.id); if (!a) return null; const aw = a.offsetWidth, ah = a.offsetHeight; let best = null, bv = 0;
@@ -11944,6 +12084,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             });
             return best;
         }
+        const canJoin = (o, t) => tpKey(o.v) === tpKey(t.v) && (!eq || sideOf(o) === sideOf(t));
         function burst(cx, cy, color) {
             for (let i = 0; i < 16; i++) {
                 const an = Math.PI * 2 * i / 16 + Math.random() * .4, d = 36 + Math.random() * 46;
@@ -11952,97 +12093,526 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             board.append(h('b', { class: 'tp-zero', style: `left:${cx - 16}px;top:${cy - 18}px` }, '0'));
             setTimeout(() => board.querySelectorAll('.tp-pt,.tp-zero').forEach(n => n.remove()), 1100);
         }
+        const readout = () => {
+            if (!eq) return tpExpr(tiles);
+            const L = [], R = []; tiles.forEach(t => (sideOf(t) === 'L' ? L : R).push(t));
+            return tpExpr(L) + ' ' + rel + ' ' + tpExpr(R);
+        };
         function draw() {
             board.querySelectorAll('.tp-tile').forEach(n => n.remove()); els.clear();
-            const w = bW(), hh = bH();
+            const W = bW(), H = bH(), mid = W / 2;
             tiles.forEach(t => {
-                const el = h('div', { class: 'tp-tile' + (t.id === sel ? ' sel' : ''), style: `left:${t.x}px;top:${t.y}px`, html: tpTileHTML(t), title: locked ? '' : 'Drag to move · drop on a like tile to combine · double-click to change sign' });
-                board.append(el); els.set(t.id, el);
-                t.x = clamp(t.x, 0, Math.max(0, w - el.offsetWidth)); t.y = clamp(t.y, 0, Math.max(0, hh - el.offsetHeight)); el.style.left = t.x + 'px'; el.style.top = t.y + 'px';
+                const el = h('div', { class: 'tp-tile' + (t.id === sel ? ' sel' : '') + (t.fresh ? ' pulse' : ''), style: `left:${t.x}px;top:${t.y}px`, html: tpTileHTML(t), title: locked ? '' : 'Drag to move · double-click to change the sign' });
+                board.append(el); els.set(t.id, el); delete t.fresh;
+                const w = el.offsetWidth, hh = el.offsetHeight;
+                if (eq) t.x = (t.x + w / 2) < mid ? clamp(t.x, 4, Math.max(4, mid - w - 6)) : clamp(t.x, mid + 6, Math.max(mid + 6, W - w - 4)); else t.x = clamp(t.x, 0, Math.max(0, W - w));
+                t.y = clamp(t.y, 0, Math.max(0, H - hh)); el.style.left = t.x + 'px'; el.style.top = t.y + 'px';
                 if (!locked) { el.addEventListener('pointerdown', e => startDrag(e, t, el)); el.addEventListener('dblclick', () => flip(t)); }
             });
-            exprEl.innerHTML = '<small>On the board</small><b>' + esc(tpExpr(tiles)) + '</b>'; refreshBar();
+            if (midEl) midEl.firstChild.textContent = rel;
+            exprEl.innerHTML = '<small>On the board</small><b>' + esc(readout()) + '</b>'; refreshBar();
         }
         function startDrag(e, t, el) {
             if (locked || e.button > 0) return; e.preventDefault(); e.stopPropagation();
-            sel = t.id; board.querySelectorAll('.tp-tile').forEach(n => n.classList.toggle('sel', n === el)); refreshBar(); try { board.focus({ preventScroll: true }); } catch (_) { /* ignore */ }
-            const r0 = board.getBoundingClientRect(), ox = e.clientX - r0.left - t.x, oy = e.clientY - r0.top - t.y, snap = JSON.stringify(tiles); let moved = false;
+            sel = t.id; board.querySelectorAll('.tp-tile').forEach(n => n.classList.toggle('sel', n === el)); refreshBar();
+            try { board.focus({ preventScroll: true }); } catch (_) { /* ignore */ }
+            const r0 = board.getBoundingClientRect(), ox = e.clientX - r0.left - t.x, oy = e.clientY - r0.top - t.y, snp = snap(), sd0 = eq ? sideOf(t) : null; let moved = false;
             try { el.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
             el.classList.add('drag');
             const mv = ev => {
                 const r = board.getBoundingClientRect(); moved = true;
                 t.x = clamp(ev.clientX - r.left - ox, 0, Math.max(0, r.width - el.offsetWidth)); t.y = clamp(ev.clientY - r.top - oy, 0, Math.max(0, r.height - el.offsetHeight));
                 el.style.left = t.x + 'px'; el.style.top = t.y + 'px';
-                const o = overlap(t); board.querySelectorAll('.tp-tile.hot').forEach(n => n.classList.remove('hot')); if (o && tpKey(o.v) === tpKey(t.v)) els.get(o.id).classList.add('hot');
+                const o = overlap(t); board.querySelectorAll('.tp-tile.hot').forEach(n => n.classList.remove('hot'));
+                if (o && (mode === 'mul' || mode === 'div' ? mode !== 'pow' : canJoin(o, t))) els.get(o.id).classList.add('hot');
             };
             const up = () => {
                 el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.classList.remove('drag');
                 board.querySelectorAll('.tp-tile.hot').forEach(n => n.classList.remove('hot'));
-                if (!moved) return; pushHist(snap); drop(t);
+                if (!moved) return; pushH(snp); drop(t, sd0);
             };
             el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
         }
-        function drop(t) {
+        function nudge(o, t) {                      /* tiles that do not interact stay side by side instead of piling up */
+            const ow = wOf(o), W = bW(), H = bH(), mid = W / 2, maxX = eq ? (sideOf(o) === 'L' ? mid - 6 : W - 4) : W;
+            t.x = o.x + ow + 8; t.y = o.y; if (t.x + wOf(t) > maxX) { t.x = o.x; t.y = Math.min(o.y + TP_H + 8, H - TP_H); }
+        }
+        function drop(t, sd0) {
+            let crossed = false;
+            if (eq) { const sd1 = sideOf(t); if (sd0 && sd1 !== sd0) { crossed = true; t.c = qNeg(t.c); snd('click'); tip('Crossing the ' + (rel === '=' ? 'equal sign' : 'inequality sign') + ' changes the sign: it is now ' + tpDisp(t) + '.'); } }
             const o = overlap(t);
-            if (o && tpKey(o.v) === tpKey(t.v)) return merge(o, t);
-            if (o) { /* not like terms: they stay side by side instead of piling up */
-                const ow = els.get(o.id).offsetWidth; t.x = o.x + ow + 8 > bW() - TP_W ? o.x : o.x + ow + 8; t.y = t.x === o.x ? Math.min(o.y + TP_H + 8, bH() - TP_H) : o.y;
-                snd('wrong'); tip('Only like terms combine: same letters and same powers.', true);
+            if (o) {
+                if (mode === 'mul' || mode === 'div') return opDrop(o, t, mode);
+                if (canJoin(o, t)) return merge(o, t);
+                nudge(o, t); if (!crossed) { snd('wrong'); tip(eq && tpKey(o.v) === tpKey(t.v) ? 'Only tiles on the same side can combine.' : 'Only like terms combine: same letters and same powers.', true); }
             }
             save(); draw();
         }
         function merge(o, t) {
-            const sum = Math.round((o.c + t.c) * 1e6) / 1e6, ow = els.get(o.id) ? els.get(o.id).offsetWidth : TP_W, cx = o.x + ow / 2, cy = o.y + TP_H / 2, col = tpBg(o.v, o.c < 0).startsWith('#') ? tpBg(o.v, o.c < 0) : tpColor((o.v[0] || {}).l);
+            const sum = qAdd(o.c, t.c), cx = o.x + wOf(o) / 2, cy = o.y + TP_H / 2, bg = tpBg(o.v, o.c.n < 0), col = bg.startsWith('#') ? bg : tpBgCol((o.v[0] || {}).l);
             tiles = tiles.filter(z => z !== t);
-            if (sum === 0) { tiles = tiles.filter(z => z !== o); sel = null; save(); draw(); burst(cx, cy, col); snd('pop'); tip('Zero pair! The opposite tiles cancelled out.'); return; }
-            o.c = sum; sel = o.id; save(); draw(); const el = els.get(o.id); if (el) { el.classList.add('pulse'); } snd('click'); tip('Combined: ' + (sum < 0 ? '−' : '') + tpText(o));
+            if (sum.n === 0) { tiles = tiles.filter(z => z !== o); sel = null; save(); draw(); burst(cx, cy, col); snd('pop'); tip('Zero pair! The opposite tiles cancelled out.'); return; }
+            o.c = sum; o.fresh = true; sel = o.id; save(); draw(); snd('click'); tip('Combined: ' + tpDisp(o));
         }
-        function flip(t) { if (locked || !t) return; pushHist(); t.c = -t.c; sel = t.id; save(); draw(); snd('click'); }
-        const selTile = () => tiles.find(t => t.id === sel) || null;
-        function add(p, sg) {
-            if (locked) return; if (!tiles) startTiles(); if (tiles.length >= 40) { tip('That is a lot of tiles! Combine or remove some first.', true); return; }
-            pushHist(); const t = mkTile(p, sg); tiles.push(t); sel = t.id; save(); draw(); snd('pop');
+        function opDrop(o, t, m) {
+            let r, txt;
+            if (m === 'mul') { r = tpMulT(t, o); if (!r) { nudge(o, t); save(); draw(); tip('That result is too big for a tile.', true); return; } txt = par(t) + ' × ' + par(o) + ' = ' + tpDisp(r); }
+            else {
+                const d = tpDivT(t, o);
+                if (d.err) { nudge(o, t); save(); draw(); snd('wrong'); tip(d.err === 'zero' ? 'You cannot divide by zero.' : d.err === 'var' ? 'The second tile has letters the first one does not have, so the result is not a tile.' : 'That result is too big for a tile.', true); return; }
+                r = d.t; txt = par(t) + ' ÷ ' + par(o) + ' = ' + tpDisp(r);
+            }
+            tiles = tiles.filter(z => z !== t); o.c = r.c; o.v = r.v; o.fresh = true; sel = o.id; save(); draw(); snd('pop'); tip(txt);
         }
-        function undo() { if (locked || !hist.length) return; tiles = JSON.parse(hist.pop()); sel = null; save(); draw(); }
-        function reset() { if (locked) return; pushHist(); startTiles(); sel = null; save(); draw(); tip('Board restored to the start.'); }
-        function del() { const t = selTile(); if (locked || !t) return; pushHist(); tiles = tiles.filter(z => z !== t); sel = null; save(); draw(); }
-        function copy() { const t = selTile(); if (locked || !t) return; add({ c: t.c, v: t.v }, 0); }
+        const selTile = () => tiles && tiles.find(t => t.id === sel) || null;
+        function flip(t) { if (locked || !t) return; pushH(); t.c = qNeg(t.c); sel = t.id; save(); draw(); snd('click'); }
+        function addTile(c, v, side) {
+            if (locked) return false; if (!tiles) startTiles();
+            if (tiles.length >= 40) { tip('That is a lot of tiles! Combine or remove some first.', true); return false; }
+            const s = freeSpot(side || curSide), t = mk(c, v, s.x, s.y); t.fresh = true; tiles.push(t); sel = t.id; return true;
+        }
+        function addPalette(p) { pushH(); if (addTile(Q(sign), p.v)) { save(); draw(); snd('pop'); } }
+        function undo() { if (locked || !hist.length) return; const s = JSON.parse(hist.pop()); tiles = s.t.map(t => Object.assign(mk(tpFix(t).c, tpFix(t).v, t.x, t.y), { id: t.id })); rel = s.r; sel = null; save(); draw(); }
+        function reset() { if (locked) return; pushH(); startTiles(); sel = null; save(); draw(); tip('Board restored to the start.'); }
+        function del() { const t = selTile(); if (locked || !t) return; pushH(); tiles = tiles.filter(z => z !== t); sel = null; save(); draw(); }
+        function copy() { const t = selTile(); if (locked || !t) return; pushH(); if (addTile(t.c, t.v, eq ? sideOf(t) : undefined)) { save(); draw(); snd('pop'); } }
+        function applyPow() {
+            const t = selTile(); if (!t) { tip('Tap a tile first, then press Apply.', true); return; }
+            const k = Math.round(+powIn.value); if (!(k >= 2 && k <= 9)) { tip('Choose a power from 2 to 9.', true); return; }
+            const r = tpPowT(t, k); if (!r) { tip('That power is too big for a tile.', true); return; }
+            pushH(); const txt = '(' + tpDisp(t) + ')' + tpSup(k) + ' = ' + tpDisp(r); t.c = r.c; t.v = r.v; t.fresh = true; save(); draw(); snd('pop'); tip(txt);
+        }
+        function applyBoth() {                      /* equation: do the same thing on both sides */
+            const raw = bothIn.value.trim(), op = opSel.value; if (!raw) { tip('Type what to do on both sides, for example 3, x or 2x.', true); return; }
+            if (/^[+-]?0+(?:[.,]0+)?$/.test(tpNorm(raw))) { tip(op === '+' || op === '-' ? 'Adding or subtracting 0 changes nothing.' : 'You cannot multiply or divide by 0.', true); return; }
+            const r = tpParseMany(raw); if (r.bad.length || !r.tiles.length) { tip('I cannot read “' + (r.bad[0] || raw) + '”. Try 3, x, 2x or 1/2.', true); return; }
+            if (op === '+' || op === '-') {
+                if (tiles.length + r.tiles.length * 2 > 40) { tip('Too many tiles. Combine some first.', true); return; }
+                pushH(); r.tiles.forEach(p => ['L', 'R'].forEach(sd => addTile(op === '-' ? qNeg(p.c) : p.c, p.v, sd)));
+                tip((op === '-' ? 'Subtracted ' : 'Added ') + tpJoin(r.tiles, tpText).replace(/^−/, '') + ' on both sides. Now combine the like tiles.');
+            } else {
+                if (r.tiles.length !== 1 || r.tiles[0].v.length) { tip('Multiply or divide by a number only (for example 3 or 1/2).', true); return; }
+                const k = r.tiles[0].c, nt = tiles.map(t => ({ c: op === '*' ? qMul(t.c, k) : qDiv(t.c, k), t })); if (nt.some(x => !qOk(x.c))) { tip('Those numbers got too big.', true); return; }
+                pushH(); nt.forEach(x => { x.t.c = x.c; x.t.fresh = true; });
+                let msg = (op === '*' ? 'Multiplied' : 'Divided') + ' both sides by ' + qStr(k).replace('-', '−') + '.';
+                if (k.n < 0 && rel !== '=') { rel = tpFlipRel(rel); msg += ' The inequality sign flipped, because you used a negative number.'; }
+                tip(msg);
+            }
+            bothIn.value = ''; sel = null; save(); draw(); snd('pop');
+        }
 
         const mkBtn = (label, title, fn) => h('button', { class: 'tp-btn', type: 'button', title, 'aria-label': title, onclick: fn }, label);
         const bFlip = mkBtn('±', 'Change the sign of the selected tile', () => flip(selTile())), bCopy = mkBtn('⧉', 'Duplicate the selected tile', copy), bDel = mkBtn('🗑', 'Remove the selected tile', del), bUndo = mkBtn('↶', 'Undo', undo), bReset = mkBtn('↺', 'Back to the start', reset);
         const refreshBar = () => { const on = !!selTile() && !locked; bFlip.disabled = bCopy.disabled = bDel.disabled = !on; bUndo.disabled = !hist.length; };
         const bar = h('div', { class: 'tp-bar' }, bFlip, bCopy, bDel, bUndo, bReset);
 
-        /* palette: insert tiles */
-        const pal = (cfg.palette || []).map(tpParse).filter(Boolean).map(p => ({ c: 1, v: p.v }));
-        const segP = h('button', { type: 'button', class: 'on' }, '+'), segN = h('button', { type: 'button' }, '−');
+        /* palette: insert tiles (the letters y and z are always there, positive and negative with the +/− switch) */
+        const pal = (cfg.palette || []).map(tpTerm).filter(Boolean).map(p => ({ c: Q(1), v: p.v }));
+        ['y', 'z'].forEach(l => { if (!pal.some(p => tpKey(p.v) === l + '1')) pal.push({ c: Q(1), v: [{ l, e: 1 }] }); });
+        const segP = h('button', { type: 'button', class: 'on', title: 'Insert positive tiles' }, '+'), segN = h('button', { type: 'button', title: 'Insert negative tiles' }, '−');
         const chips = h('div', { class: 'tp-chips' });
-        function fillChips() { chips.innerHTML = ''; pal.forEach(p => chips.append(h('button', { class: 'tp-chip', type: 'button', title: 'Insert ' + (sign < 0 ? '−' : '+') + tpText(p), onclick: () => add(p, sign), html: tpTileHTML({ c: sign, v: p.v }) }))); }
+        const fillChips = () => { chips.innerHTML = ''; pal.forEach(p => chips.append(h('button', { class: 'tp-chip', type: 'button', title: 'Insert ' + (sign < 0 ? '−' : '+') + tpText(p), onclick: () => addPalette(p), html: tpTileHTML({ c: Q(sign), v: p.v }) }))); };
         const setSign = s => { sign = s; segP.classList.toggle('on', s > 0); segN.classList.toggle('on', s < 0); fillChips(); };
-        segP.addEventListener('click', () => setSign(1)); segN.addEventListener('click', () => setSign(-1));
-        const custom = h('input', { type: 'text', maxlength: 14, placeholder: 'your tile: 3x, −2, xy…', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Type a tile' });
-        const addCustom = () => { const raw = custom.value.trim(); if (!raw) return; const p = tpParse(raw); if (!p) { tip('Cannot read “' + raw + '”. Try 3x, −2, x^2 or xy.', true); return; } custom.value = ''; add(p, 0); };
-        custom.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } });
-        const pbar = h('div', { class: 'tp-pal' }, h('div', { class: 'tp-seg', title: 'Sign of the tile you insert' }, segP, segN), chips, h('div', { class: 'tp-cust' }, custom, h('button', { class: 'tp-btn', type: 'button', onclick: addCustom, title: 'Insert this tile' }, '＋')));
-        fillChips();
+        segP.addEventListener('click', () => setSign(1)); segN.addEventListener('click', () => setSign(-1)); fillChips();
+        const segL = h('button', { type: 'button', class: 'on' }, 'Left'), segR = h('button', { type: 'button' }, 'Right');
+        const setSide = s => { curSide = s; segL.classList.toggle('on', s === 'L'); segR.classList.toggle('on', s === 'R'); }; segL.addEventListener('click', () => setSide('L')); segR.addEventListener('click', () => setSide('R'));
+        const pbar = h('div', { class: 'tp-pal' }, h('div', { class: 'tp-seg', title: 'Sign of the tiles you insert' }, segP, segN), eq ? h('div', { class: 'tp-seg side', title: 'Side where new tiles appear' }, segL, segR) : null, chips);
 
-        board.addEventListener('pointerdown', e => { if (e.target === board && sel) { sel = null; board.querySelectorAll('.tp-tile.sel').forEach(n => n.classList.remove('sel')); refreshBar(); } });
+        /* typing: several tiles at once, e.g.  x^2 + 2x + 3   ·   2x*3x   ·   (2x)^2   ·   6x/3 */
+        const custom = h('input', { type: 'text', maxlength: 60, placeholder: 'type tiles: x^2 + 2x + 3', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': 'Type one or several tiles' });
+        const addCustom = () => {
+            const raw = custom.value.trim(); if (!raw) return; const r = tpParseMany(raw);
+            if (r.bad.length) { tip('I cannot read “' + r.bad[0] + '”. Try things like 3x, −2, x^2 or 6x/3, separated by + or −.', true); return; }
+            pushH(); let n = 0; r.tiles.forEach(p => { if (addTile(p.c, p.v)) n++; });
+            if (n) { save(); draw(); snd('pop'); tip(n === 1 ? 'Added 1 tile.' : 'Added ' + n + ' tiles.'); custom.value = ''; }
+        };
+        custom.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } });
+        const crow = h('div', { class: 'tp-cwrap' }, h('div', { class: 'tp-cust' }, custom, h('button', { class: 'tp-btn', type: 'button', onclick: addCustom, title: 'Insert the tiles you typed' }, '＋'), hideKbBtn()),
+            h('small', { class: 'tp-help' }, 'Several tiles at once: x^2 + 2x + 3 · products 2x*3x · powers (2x)^2 · fractions 6x/3 · negatives −x'));
+
+        /* tools */
+        const modeSeg = tools.length > 1 ? h('div', { class: 'tp-seg modes', role: 'group', 'aria-label': 'Tool' }, tools.map(m => h('button', { type: 'button', class: m === 'add' ? 'on' : '', 'data-m': m, title: TP_MODE[m][1], onclick: () => setMode(m) }, TP_MODE[m][0]))) : null;
+        const powIn = h('input', { type: 'number', min: 2, max: 9, value: 2, inputmode: 'numeric', 'aria-label': 'Power' });
+        const powBox = h('div', { class: 'tp-opbox', style: 'display:none' }, h('span', {}, 'Raise the selected tile to the power'), powIn, h('button', { class: 'tp-btn', type: 'button', onclick: applyPow }, 'Apply xⁿ'));
+        function setMode(m) { mode = m; if (modeSeg) modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); powBox.style.display = m === 'pow' ? '' : 'none'; tip(TP_MODE_TIP[m]); }
+        const opSel = h('select', { title: 'Operation', 'aria-label': 'Operation' }, [['+', '＋ add'], ['-', '− subtract'], ['*', '× multiply by'], ['/', '÷ divide by']].map(([v, t]) => h('option', { value: v }, t)));
+        const bothIn = h('input', { type: 'text', maxlength: 20, placeholder: '3, x, 2x, 1/2…', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': 'Value for both sides' });
+        bothIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyBoth(); } });
+        const bothBox = h('div', { class: 'tp-opbox' }, h('b', {}, 'Do the same on both sides:'), opSel, bothIn, h('button', { class: 'tp-btn', type: 'button', onclick: applyBoth }, 'Apply'), hideKbBtn());
+        const opsRow = h('div', { class: 'tp-bar' }, modeSeg, bar);
+
+        board.addEventListener('pointerdown', e => { if ((e.target === board || e.target.classList.contains('tp-mid')) && sel) { sel = null; board.querySelectorAll('.tp-tile.sel').forEach(n => n.classList.remove('sel')); refreshBar(); } });
         board.addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && sel && !locked) { e.preventDefault(); del(); } });
 
-        const wrap = h('div', { class: 'tp-wrap' }, locked ? null : pbar, locked ? null : bar, board, tipEl, exprEl);
+        const parts = locked ? [board, tipEl, exprEl] : [pbar, crow, eq ? bothBox : null, opsRow, powBox, board, tipEl, exprEl];
+        const wrap = h('div', { class: 'tp-wrap' }, parts);
         /* tiles are placed once the board is on screen (its width decides the columns) */
         const boot = () => { if (!tiles) { startTiles(); save(); } draw(); };
         if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(boot)); else boot();
         return {
-            el: wrap, tiles: () => tiles || [], expr: () => tpExpr(tiles || []),
-            lock() { locked = true; sel = null; board.classList.add('ro'); pbar.remove(); bar.remove(); draw(); }
+            el: wrap, isEmpty: () => !(tiles && tiles.length),
+            state: () => ({ board: (tiles || []).map(t => ({ c: t.c, v: t.v, x: Math.round(t.x), y: Math.round(t.y) })), rel, expr: readout() }),
+            lock() { locked = true; sel = null; board.classList.add('ro'); [pbar, crow, eq ? bothBox : null, opsRow, powBox].forEach(n => n && n.remove()); draw(); }
         };
     }
 
+    /* ==========================================================================
+       Function kind: a safe expression parser (no eval) and a graph with a slider
+       ========================================================================== */
+    function fnCompile(src) {
+        const s = String(src || '').replace(/[−–—‒]/g, '-').replace(/[×·]/g, '*').replace(/[÷]/g, '/').replace(/\s+/g, '').toLowerCase().replace(/^(f\(x\)|y)=/, '');
+        if (!s) return null; const tk = []; let i = 0;
+        while (i < s.length) {
+            const ch = s[i];
+            if (/[0-9.]/.test(ch)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; const v = parseFloat(s.slice(i, j)); if (isNaN(v)) return null; tk.push({ t: 'n', v }); i = j; }
+            else if (ch === 'x') { tk.push({ t: 'x' }); i++; }
+            else if ('+-*/^()'.includes(ch)) { tk.push({ t: ch }); i++; }
+            else if (ch === '²' || ch === '³') { tk.push({ t: '^' }, { t: 'n', v: ch === '²' ? 2 : 3 }); i++; }
+            else return null;
+        }
+        let p = 0; const peek = () => tk[p] && tk[p].t;
+        function atom() {
+            const k = tk[p]; if (!k) throw new Error('end');
+            if (k.t === 'n') { p++; return () => k.v; } if (k.t === 'x') { p++; return x => x; }
+            if (k.t === '(') { p++; const e = expr(); if (peek() !== ')') throw new Error(')'); p++; return e; }
+            throw new Error('atom');
+        }
+        function power() { const a = atom(); if (peek() === '^') { p++; const b = unary(); return x => Math.pow(a(x), b(x)); } return a; }
+        function unary() { if (peek() === '-') { p++; const a = unary(); return x => -a(x); } if (peek() === '+') { p++; return unary(); } return power(); }
+        function term() {
+            let a = unary();
+            for (;;) {
+                const k = peek(), a0 = a;
+                if (k === '*') { p++; const b = unary(); a = x => a0(x) * b(x); }
+                else if (k === '/') { p++; const b = unary(); a = x => a0(x) / b(x); }
+                else if (k === 'n' || k === 'x' || k === '(') { const b = power(); a = x => a0(x) * b(x); }
+                else break;
+            }
+            return a;
+        }
+        function expr() { let a = term(); while (peek() === '+' || peek() === '-') { const op = tk[p++].t, b = term(), a0 = a; a = op === '+' ? x => a0(x) + b(x) : x => a0(x) - b(x); } return a; }
+        try { const f = expr(); if (p !== tk.length) return null; f(1); return f; } catch (e) { return null; }
+    }
+    const fmtNum = v => Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(+v.toFixed(2));
+
+    let fnSeq = 0;
+    function fnBoard(cfg) {
+        const work = tileWork[cfg.key] || (tileWork[cfg.key] = {}), f = fnCompile(cfg.expr), expr = String(cfg.expr || '').trim();
+        if (!f) return { el: h('p', { class: 'ol-hint' }, 'This function cannot be drawn.'), isEmpty: () => false, state: () => ({ kind: 'function', expr: 'f(x) = ' + expr }), lock() { } };
+        const X0 = -6, X1 = 6, N = 480; let lo = Infinity, hi = -Infinity;
+        for (let i = 0; i <= N; i++) { const y = f(X0 + (X1 - X0) * i / N); if (isFinite(y) && Math.abs(y) < 1e4) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
+        if (!isFinite(lo)) { lo = -5; hi = 5; }
+        let ymin = Math.min(0, lo), ymax = Math.max(0, hi); const pad = Math.max(1, (ymax - ymin) * .08); ymin -= pad; ymax += pad;
+        ymin = Math.max(-40, Math.floor(ymin)); ymax = Math.min(40, Math.ceil(ymax)); if (ymax - ymin < 6) { const m = (ymax + ymin) / 2; ymin = Math.floor(m - 3); ymax = Math.ceil(m + 3); }
+        const W = 340, H = 240, ML = 30, MR = 10, MT = 10, MB = 22, PW = W - ML - MR, PH = H - MT - MB, id = 'fnc' + (++fnSeq);
+        const sx = x => ML + (x - X0) / (X1 - X0) * PW, sy = y => MT + (ymax - y) / (ymax - ymin) * PH, rng = ymax - ymin;
+        const step = rng <= 12 ? 1 : rng <= 24 ? 2 : rng <= 60 ? 5 : 10, lab = rng / step > 9 ? 2 : 1;
+        let g = '';
+        for (let x = X0; x <= X1; x++) g += `<line x1="${sx(x).toFixed(1)}" y1="${MT}" x2="${sx(x).toFixed(1)}" y2="${MT + PH}" class="g"/>`;
+        for (let y = Math.ceil(ymin / step) * step; y <= ymax; y += step) g += `<line x1="${ML}" y1="${sy(y).toFixed(1)}" x2="${ML + PW}" y2="${sy(y).toFixed(1)}" class="g"/>`;
+        if (ymin <= 0 && ymax >= 0) g += `<line x1="${ML}" y1="${sy(0).toFixed(1)}" x2="${ML + PW}" y2="${sy(0).toFixed(1)}" class="ax"/>`;
+        g += `<line x1="${sx(0).toFixed(1)}" y1="${MT}" x2="${sx(0).toFixed(1)}" y2="${MT + PH}" class="ax"/>`;
+        for (let x = X0; x <= X1; x += 2) g += `<text x="${sx(x).toFixed(1)}" y="${H - 6}" class="tx" text-anchor="middle">${x}</text>`;
+        for (let y = Math.ceil(ymin / step) * step, k = 0; y <= ymax; y += step, k++) if (k % lab === 0) g += `<text x="${ML - 4}" y="${(sy(y) + 3).toFixed(1)}" class="tx" text-anchor="end">${y}</text>`;
+        let d = '', pen = false, prev = null;
+        for (let i = 0; i <= N; i++) {
+            const x = X0 + (X1 - X0) * i / N, y = f(x), ok = isFinite(y) && Math.abs(y) < 1e5;
+            if (!ok || (prev !== null && Math.abs(y - prev) > rng * 1.5)) pen = false;
+            if (ok) { d += (pen ? 'L' : 'M') + sx(x).toFixed(1) + ' ' + sy(y).toFixed(1); pen = true; prev = y; } else prev = null;
+        }
+        const svg = h('div', { class: 'fn-svg', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph of f(x) = ${esc(expr)}"><defs><clipPath id="${id}"><rect x="${ML}" y="${MT}" width="${PW}" height="${PH}"/></clipPath></defs>${g}<path d="${d}" class="cv" clip-path="url(#${id})"/><g class="mk"><line class="dv v" x1="0" y1="${MT}" x2="0" y2="${MT + PH}"/><line class="dv hh" x1="${ML}" y1="0" x2="${ML + PW}" y2="0"/><circle r="5.5" cx="0" cy="0"/></g></svg>` });
+        const mk = svg.querySelector('.mk'), dv = svg.querySelector('.dv.v'), dh = svg.querySelector('.dv.hh'), dot = svg.querySelector('circle');
+        const rd = h('div', { class: 'fn-read' }), slider = h('input', { type: 'range', min: X0, max: X1, step: 1, value: work.x == null ? 0 : work.x, 'aria-label': 'Value of x' });
+        if (cfg.readOnly) slider.disabled = true;
+        const tbl = h('table', { class: 'fn-table' });
+        const upd = () => {
+            const x = +slider.value, y = f(x); work.x = x; const ok = isFinite(y);
+            rd.innerHTML = ok ? `x = <b>${fmtNum(x)}</b> &nbsp;→&nbsp; f(${fmtNum(x)}) = <b>${esc(fmtNum(y))}</b>` : `x = <b>${fmtNum(x)}</b> &nbsp;→&nbsp; f(x) is undefined here`;
+            const inside = ok && y >= ymin && y <= ymax; mk.style.display = ok ? '' : 'none';
+            if (ok) { dv.setAttribute('x1', sx(x)); dv.setAttribute('x2', sx(x)); dh.setAttribute('y1', sy(Math.max(ymin, Math.min(ymax, y)))); dh.setAttribute('y2', sy(Math.max(ymin, Math.min(ymax, y)))); dot.setAttribute('cx', sx(x)); dot.setAttribute('cy', sy(Math.max(ymin, Math.min(ymax, y)))); dot.style.opacity = inside ? 1 : .35; }
+        };
+        slider.addEventListener('input', () => { upd(); snd('click'); });
+        let row1 = '<tr><th>x</th>', row2 = '<tr><th>f(x)</th>';
+        for (let x = -3; x <= 3; x++) { const y = f(x); row1 += `<td>${x}</td>`; row2 += `<td>${isFinite(y) ? esc(fmtNum(y)) : '—'}</td>`; }
+        tbl.innerHTML = row1 + '</tr>' + row2 + '</tr>'; upd();
+        const el = h('div', { class: 'tp-wrap fn-wrap' }, h('div', { class: 'fn-def' }, '<small>Function</small><b>f(x) = ' + pretty(expr) + '</b>'), svg, h('label', { class: 'fn-sl' }, 'Move x', slider), rd, tbl);
+        return { el, isEmpty: () => false, state: () => ({ kind: 'function', x: +slider.value, expr: 'f(x) = ' + expr }), lock() { slider.disabled = true; } };
+    }
+
+    /* ==========================================================================
+       Random exercise generators (level + operations) — the answer is always computed, never typed
+       ========================================================================== */
+    const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const pickR = a => a[Math.floor(Math.random() * a.length)];
+    const shuf = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; } return r; };
+    const sgnR = () => Math.random() < .5 ? -1 : 1;
+    const GEN_LEVELS = { easy: 'Easy', intermediate: 'Intermediate', advanced: 'Advanced' };
+    const GEN_OPS = { add: 'Addition', mul: 'Multiplication', div: 'Division (fraction)', pow: 'Powers' };
+    const GEN_LABS = { algebra: 'Algebra tiles', equation: 'Equations & inequalities', function: 'Functions' };
+    const lvIdx = l => l === 'easy' ? 0 : l === 'intermediate' ? 1 : 2;
+    const vsOf = v => v.map(x => x.l + (x.e > 1 ? '^' + x.e : '')).join('');
+    function tok(c, vs) {                           /* signed token: +3x^2, -x, +3x/2, +1/2 */
+        c = qFrom(c); const n = Math.abs(c.n); let body;
+        if (!vs) body = c.d === 1 ? String(n) : n + '/' + c.d;
+        else body = (n === 1 ? '' : String(n)) + vs + (c.d === 1 ? '' : '/' + c.d);
+        return (c.n < 0 ? '-' : '+') + body;
+    }
+    const joinToks = ts => ts.map((t, i) => (i ? (t[0] === '-' ? ' - ' : ' + ') : (t[0] === '-' ? '-' : '')) + t.slice(1)).join('') || '0';
+    const exprAscii = list => joinToks(tpCanon(list).map(t => tok(t.c, vsOf(t.v))));
+    const dispTok = t => t.replace(/^\+/, '').replace(/^-/, '−');
+
+    /* wrong answers that look like the typical mistakes */
+    function distractors(list, extra) {
+        const ok = exprAscii(list), seen = new Set([ok]), out = [], base = tpCanon(list);
+        const push = s => { if (typeof s !== 'string') s = exprAscii(s); if (!seen.has(s)) { seen.add(s); out.push(s); } };
+        (extra || []).forEach(push);
+        const muts = [
+            L => { const i = rnd(0, L.length - 1), c = qAdd(L[i].c, Q(pickR([-1, 1]))); return c.n === 0 ? null : L.map((t, j) => j === i ? { c, v: t.v } : t); },
+            L => { const i = rnd(0, L.length - 1); return L.map((t, j) => j === i ? { c: qNeg(t.c), v: t.v } : t); },
+            L => { if (L.length < 2) return null; const k = rnd(0, L.length - 1); return L.filter((_, j) => j !== k); },
+            L => { const i = rnd(0, L.length - 1); if (!L[i].v.length) return null; const v = L[i].v.map((x, k) => k === 0 ? { l: x.l, e: Math.max(1, x.e + pickR([-1, 1])) } : x); return L.map((q, j) => j === i ? { c: q.c, v } : q); },
+            L => { if (L.length < 2) return null; const tot = L.reduce((a, t) => qAdd(a, t.c), Q(0)); return tot.n === 0 ? null : [{ c: tot, v: L[0].v }]; },
+            L => { const i = rnd(0, L.length - 1); return L.map((t, j) => j === i ? { c: qMul(t.c, Q(2)), v: t.v } : t); }
+        ];
+        for (let k = 0; k < 120 && out.length < 3; k++) { const L = pickR(muts)(base); if (L && L.length) push(L); }
+        for (let k = 2; out.length < 3 && k < 60; k++) push(base.map((t, j) => j === 0 ? { c: qAdd(t.c, Q(k)), v: t.v } : t));
+        return out.slice(0, 3);
+    }
+    function mkEx(o) {
+        const wr = o.wrongs.filter((s, i, a) => s !== o.correct && a.indexOf(s) === i).slice(0, 3), all = shuf([o.correct].concat(wr));
+        return { kind: o.kind, title: o.title.slice(0, 80), text: o.text, spec: Object.assign({ v: 2, kind: o.kind }, o.spec, { choices: all }), correct: all.indexOf(o.correct), points: o.points, meta: o.meta || {} };
+    }
+
+    function genAlgebra(level, ops) {
+        const L = lvIdx(level), op = pickR(ops && ops.length ? ops : ['add']);
+        const title = 'Random · ' + GEN_LABS.algebra + ' · ' + GEN_LEVELS[level] + ' · ' + GEN_OPS[op];
+        const T = (c, vs) => ({ c, v: vs ? tpTerm(vs).v : [] });
+        let toks = [], ans, text, tools = ['add'], pal = ['x', '1'], extra = [];
+        if (op === 'add') {
+            const pool = L === 0 ? ['x', ''] : L === 1 ? ['x', 'y', ''] : ['x^2', 'x', 'y', 'z', ''];
+            for (let tries = 0; tries < 60; tries++) {
+                const groups = L === 2 ? shuf(pool).slice(0, rnd(3, 4)) : pool, list = [];
+                groups.forEach(vs => { const n = L === 0 ? 2 : rnd(2, 3); for (let i = 0; i < n; i++) list.push({ c: L === 0 ? Q(rnd(1, 6)) : L === 1 ? Q(sgnR() * rnd(1, 9)) : (Math.random() < .3 ? Q(sgnR() * rnd(1, 5), pickR([2, 3, 4])) : Q(sgnR() * rnd(1, 12))), vs }); });
+                if (L >= 1 && Math.random() < .4) { const vs = pickR(groups), k = rnd(1, 9); list.push({ c: Q(k), vs }, { c: Q(-k), vs }); }   /* a zero pair on purpose */
+                const res = tpCanon(list.map(x => T(x.c, x.vs)));
+                if (res.length >= (L === 2 ? 2 : 1)) { toks = shuf(list).map(x => tok(x.c, x.vs)); ans = res; pal = groups.map(g => g || '1'); break; }
+            }
+            text = 'Combine the like tiles by dropping one tile on another. What is left on the board?' + (L >= 1 ? ' Opposite tiles cancel out.' : '');
+        } else if (op === 'mul') {
+            tools = ['add', 'mul']; let fs;
+            if (L === 0) fs = [{ c: Q(rnd(2, 5)), vs: '' }, { c: Q(rnd(2, 5)), vs: 'x' }];
+            else if (L === 1) fs = pickR([() => [{ c: Q(rnd(2, 6)), vs: 'x' }, { c: Q(rnd(2, 6)), vs: 'x' }], () => [{ c: Q(rnd(2, 6)), vs: 'x' }, { c: Q(rnd(2, 6)), vs: 'y' }], () => [{ c: Q(-rnd(2, 6)), vs: '' }, { c: Q(rnd(2, 6)), vs: 'x' }], () => [{ c: Q(-rnd(2, 5)), vs: 'x' }, { c: Q(rnd(2, 5)), vs: 'x' }]])();
+            else { const d = pickR([2, 3, 4]); fs = pickR([() => [{ c: Q(sgnR() * rnd(2, 5)), vs: 'x' }, { c: Q(sgnR() * rnd(2, 5)), vs: 'x' }, { c: Q(1), vs: 'y' }], () => [{ c: Q(rnd(1, 3), d), vs: 'x' }, { c: Q(d * rnd(1, 4)), vs: 'x' }], () => [{ c: Q(-rnd(1, 3), d), vs: 'x^2' }, { c: Q(d * rnd(2, 4)), vs: 'y' }], () => [{ c: Q(sgnR() * rnd(2, 4)), vs: 'x^2' }, { c: Q(rnd(2, 4)), vs: 'x' }, { c: Q(sgnR() * rnd(2, 3)), vs: '' }]])(); }
+            fs = shuf(fs); toks = fs.map(f => tok(f.c, f.vs)); let acc = null; fs.forEach(f => { const t = T(f.c, f.vs); acc = acc ? tpMulT(acc, t) : t; }); ans = [acc];
+            text = fs.length === 2 ? 'Switch to the × tool and drop one tile on the other to multiply them. What is the product?' : 'Switch to the × tool and multiply the three tiles, two at a time. What is the final product?';
+            pal = ['x', 'y', '1'];
+            extra = [exprAscii([{ c: fs.reduce((a, f) => qAdd(a, f.c), Q(0)), v: acc.v }])].filter(s => s !== '0');
+        } else if (op === 'div') {
+            tools = ['add', 'div']; let a, b, r;
+            for (let tries = 0; tries < 60; tries++) {
+                if (L === 0) { const k = rnd(2, 6), q = rnd(2, 6); a = { c: Q(q * k), vs: Math.random() < .5 ? 'x' : '' }; b = { c: Q(q), vs: '' }; }
+                else if (L === 1) { const kind = rnd(0, 2); if (kind === 0) { a = { c: Q(rnd(3, 9)), vs: '' }; b = { c: Q(rnd(2, 8)), vs: '' }; } else if (kind === 1) { a = { c: Q(rnd(3, 9)), vs: 'x' }; b = { c: Q(rnd(2, 8)), vs: '' }; } else { const k = rnd(2, 5), q = rnd(2, 4); a = { c: Q(q * k), vs: 'x^2' }; b = { c: Q(q), vs: 'x' }; } }
+                else { const m = sgnR() * rnd(2, 12), n = sgnR() * rnd(2, 9), kind = rnd(0, 2); if (kind === 0) { a = { c: Q(m), vs: 'x^2y' }; b = { c: Q(n), vs: 'xy' }; } else if (kind === 1) { a = { c: Q(m), vs: 'x^3' }; b = { c: Q(Math.abs(n)), vs: 'x' }; } else { a = { c: Q(m, rnd(2, 4)), vs: 'xy' }; b = { c: Q(n), vs: 'y' }; } }
+                const d = tpDivT(T(a.c, a.vs), T(b.c, b.vs)); if (d.t && (L !== 1 || a.vs || a.c.n % b.c.n !== 0 || tries > 40)) { r = d.t; break; }
+            }
+            toks = [tok(a.c, a.vs), tok(b.c, b.vs)]; ans = [r]; pal = ['x', 'y', '1'];
+            text = 'Switch to the ÷ tool and drop ' + dispTok(toks[0]) + ' on ' + dispTok(toks[1]) + ' to divide ' + dispTok(toks[0]) + ' by ' + dispTok(toks[1]) + '. What is the result?';
+            if (r.c.n !== 0) extra = [exprAscii([{ c: qNeg(r.c), v: r.v }])];
+        } else {
+            tools = ['add', 'pow']; let base, k, r;
+            for (let tries = 0; tries < 60; tries++) {
+                if (L === 0) { k = 2; base = Math.random() < .5 ? { c: Q(rnd(2, 6)), vs: '' } : { c: Q(1), vs: 'x' }; }
+                else if (L === 1) { k = pickR([2, 2, 3]); base = pickR([{ c: Q(rnd(2, 4)), vs: 'x' }, { c: Q(-rnd(2, 5)), vs: '' }, { c: Q(1), vs: 'x' }]); }
+                else { k = pickR([2, 3, 3]); base = pickR([{ c: Q(-rnd(2, 3)), vs: 'x' }, { c: Q(rnd(2, 3)), vs: 'xy' }, { c: Q(1, 2), vs: 'x' }, { c: Q(-1), vs: 'x^2' }, { c: Q(rnd(2, 3)), vs: 'x^2y' }]); }
+                r = tpPowT(T(base.c, base.vs), k); if (r) break;
+            }
+            toks = [tok(base.c, base.vs)]; ans = [r]; pal = ['x', 'y', '1'];
+            text = 'Select the tile ' + dispTok(toks[0]) + ', switch to the xⁿ tool, choose the power ' + k + ' and press Apply. What do you get?';
+            extra = [exprAscii([{ c: tpTerm(toks[0]).c, v: r.v }]), exprAscii([{ c: qMul(tpTerm(toks[0]).c, Q(k)), v: r.v }])];
+        }
+        const correct = exprAscii(ans);
+        return mkEx({ kind: 'algebra', title, text, spec: { given: toks, palette: pal, tools }, correct, wrongs: distractors(ans, extra), points: L + 1, meta: { op, toks } });
+    }
+
+    function genEquation(level, ops, etype) {
+        const L = lvIdx(level), op = pickR(ops && ops.length ? ops : ['add']);
+        const ineq = etype === 'ineq' ? true : etype === 'both' ? Math.random() < .5 : false, rel = ineq ? pickR(['<', '≤', '>', '≥']) : '=';
+        const title = 'Random · ' + (ineq ? 'Inequality' : 'Equation') + ' · ' + GEN_LEVELS[level] + ' · ' + GEN_OPS[op];
+        const how = 'Move tiles across the ' + (ineq ? 'inequality' : 'equal') + ' sign (they change sign), combine like tiles and use “Do the same on both sides”. Then choose the solution.' + (ineq ? ' Remember: multiplying or dividing by a negative number flips the sign.' : '');
+        if (op === 'pow') {
+            const k = rnd(2, L === 0 ? 9 : 12); let left, right;
+            const useRel = L === 0 ? '=' : rel;
+            if (L === 0) { left = ['+x^2']; right = [tok(Q(k * k), '')]; }
+            else if (L === 1) { const bb = rnd(1, 20); left = ['+x^2', tok(Q(bb), '')]; right = [tok(Q(k * k + bb), '')]; }
+            else { const m = rnd(2, 5), bb = sgnR() * rnd(1, 15); left = [tok(Q(m), 'x^2'), tok(Q(bb), '')]; right = [tok(Q(m * k * k + bb), '')]; }
+            let correct, wrongs;
+            if (useRel === '=') { correct = 'x = ±' + k; wrongs = ['x = ' + k, 'x = -' + k, 'x = ' + (k * k), 'x = ±' + (k * k)]; }
+            else {
+                const lt = useRel === '<' || useRel === '≤', eqs = useRel === '≤' || useRel === '≥';
+                const sym = lt ? (eqs ? '≤' : '<') : (eqs ? '≥' : '>'), f = tpFlipRel(sym);
+                if (lt) {
+                    correct = '-' + k + ' ' + sym + ' x ' + sym + ' ' + k;
+                    wrongs = ['x ' + sym + ' ' + k, 'x ' + f + ' ' + k, '-' + k + ' ' + sym + ' x ' + sym + ' ' + (k * k), 'x ' + sym + ' -' + k + ' or x ' + f + ' ' + k];
+                } else {
+                    correct = 'x ' + f + ' -' + k + ' or x ' + sym + ' ' + k;
+                    wrongs = ['x ' + sym + ' ' + k, 'x ' + f + ' ' + k, 'x ' + sym + ' ' + (k * k), '-' + k + ' ' + f + ' x ' + f + ' ' + k];
+                }
+            }
+            return mkEx({ kind: 'equation', title, text: 'Solve ' + joinToks(left) + ' ' + useRel + ' ' + joinToks(right) + '. ' + how.replace('Then choose', 'Isolate x² and then choose'), spec: { left, right, rel: useRel, palette: ['x^2', 'x', '1'] }, correct, wrongs, points: L + 1, meta: { op, k, rel: useRel } });
+        }
+        let a, b, c, d, left, right;
+        for (let tries = 0; tries < 80; tries++) {
+            c = Q(0); b = Q(0);
+            if (op === 'add') {
+                if (L === 0) { const s = rnd(1, 12), p = rnd(1, 9); a = Q(1); b = Q(p); d = Q(s + p); }
+                else if (L === 1) { const s = sgnR() * rnd(1, 12), p = sgnR() * rnd(1, 9); a = Q(1); b = Q(p); d = Q(s + p); }
+                else { const cc = rnd(1, 5), s = sgnR() * rnd(1, 10), p = sgnR() * rnd(1, 9); a = Q(cc + 1); c = Q(cc); b = Q(p); d = Q(s + p); }
+            } else if (op === 'mul') {
+                if (L === 0) { a = Q(1, rnd(2, 6)); d = Q(rnd(2, 9)); }
+                else if (L === 1) { const bb = sgnR() * rnd(1, 9); a = Q(1, rnd(2, 6)); b = Q(bb); d = Q(rnd(1, 8) + bb); }
+                else { const p = rnd(2, 6), n = rnd(2, 5), m = sgnR() * rnd(1, 6), bb = Math.random() < .5 ? sgnR() * rnd(1, 9) : 0; a = Q(n, p); b = Q(bb); d = Q(n * m + bb); }
+            } else {
+                if (L === 0) { const p = rnd(2, 9), s = rnd(1, 10); a = Q(p); d = Q(p * s); }
+                else if (L === 1) { const p = sgnR() * rnd(2, 9), s = sgnR() * rnd(1, 10), bb = sgnR() * rnd(1, 9); a = Q(p); b = Q(bb); d = Q(p * s + bb); }
+                else { const p = sgnR() * rnd(2, 9); let r; do { r = sgnR() * rnd(1, 20); } while (r % p === 0); const bb = Math.random() < .5 ? sgnR() * rnd(1, 9) : 0; a = Q(p); b = Q(bb); d = Q(r + bb); }
+            }
+            left = []; right = [];
+            if (a.n) left.push(tok(a, 'x')); if (b.n) left.push(tok(b, '')); if (c.n) right.push(tok(c, 'x')); if (d.n) right.push(tok(d, ''));
+            if (left.length && right.length) break;
+        }
+        const den = qAdd(a, qNeg(c)), s = qDiv(qAdd(d, qNeg(b)), den), sRel = (ineq && den.n < 0) ? tpFlipRel(rel) : rel;
+        const sol = (r, q) => 'x ' + r + ' ' + qStr(q), correct = sol(sRel, s);
+        const pool = [sol(sRel, qNeg(s)), sol(sRel, qAdd(s, Q(1))), sol(sRel, qAdd(s, Q(-1))), sol(sRel, qDiv(qAdd(d, b), den))];
+        if (s.n) pool.push(sol(sRel, Q(s.d, s.n)));
+        let wrongs = shuf(pool.filter((x, i, arr) => x !== correct && arr.indexOf(x) === i));
+        if (ineq) wrongs = [sol(den.n < 0 ? rel : tpFlipRel(rel), s)].concat(wrongs);
+        return mkEx({ kind: 'equation', title, text: 'Solve ' + joinToks(left) + ' ' + rel + ' ' + joinToks(right) + '. ' + how, spec: { left, right, rel, palette: ['x', '1'] }, correct, wrongs, points: L + 1, meta: { op, a, b, c, d, s, rel, sRel, left, right } });
+    }
+
+    function genFunction(level, ops) {
+        const L = lvIdx(level); let use = (ops && ops.length ? ops : ['add', 'mul']).slice();
+        const n = L === 0 ? 1 : L === 1 ? Math.min(2, use.length) : use.length; use = shuf(use).slice(0, n);
+        const has = o => use.includes(o);
+        for (let tries = 0; tries < 150; tries++) {
+            let e = 'x';
+            if (has('pow')) { const k = L === 0 ? 2 : pickR(L === 1 ? [2, 2, 3] : [2, 3]); e = (L === 2 && Math.random() < .5) ? '(x' + (sgnR() > 0 ? '+' : '-') + rnd(1, 4) + ')^' + k : 'x^' + k; }
+            if (has('mul')) { const a = L === 0 ? rnd(2, 5) : sgnR() * rnd(2, L === 1 ? 6 : 9); e = (a < 0 ? '-' : '') + Math.abs(a) + e; }
+            if (has('div')) e = e + '/' + rnd(2, L === 2 ? 5 : 4);
+            if (has('add')) { const bb = L === 0 ? rnd(1, 9) : sgnR() * rnd(1, L === 1 ? 9 : 15); e = e + (bb > 0 ? ' + ' : ' - ') + Math.abs(bb); }
+            const f = fnCompile(e); if (!f) continue;
+            const nice = v => isFinite(v) && Math.abs(v) <= 99 && Math.abs(v * 100 - Math.round(v * 100)) < 1e-6;
+            const xs = shuf(Array.from({ length: 13 }, (_, i) => i - 6).filter(x => L === 0 ? x >= -2 && x <= 5 : L === 1 ? Math.abs(x) <= 5 : true));
+            const x0 = xs.find(x => x !== 0 && nice(f(x))); if (x0 === undefined) continue;
+            const v = f(x0), inverse = !has('pow') && Math.random() < .5, title = 'Random · Functions · ' + GEN_LEVELS[level] + ' · ' + use.map(o => GEN_OPS[o].split(' ')[0]).join(' + ');
+            let text, correct, cands;
+            if (inverse) { text = 'Given f(x) = ' + e + ', for which x is f(x) = ' + fmtNum(v) + '? Use the graph and the slider.'; correct = fmtNum(x0); cands = [x0 + 1, x0 - 1, -x0, v, x0 * 2, x0 + 2]; }
+            else { text = 'Given f(x) = ' + e + ', find f(' + x0 + '). Use the graph and the slider.'; correct = fmtNum(v); cands = [f(x0 + 1), f(x0 - 1), f(-x0), v + 1, v - 1, -v, v * 2]; }
+            const wrongs = shuf(cands.filter(nice).map(fmtNum).filter((s, i, a) => s !== correct && a.indexOf(s) === i));
+            for (let k = 2; wrongs.length < 3 && k < 30; k++) { const s = fmtNum((inverse ? x0 : v) + k); if (s !== correct && !wrongs.includes(s)) wrongs.push(s); }
+            return mkEx({ kind: 'function', title, text, spec: { fn: { expr: e } }, correct, wrongs, points: L + 1, meta: { e, x0, v, inverse } });
+        }
+        return genFunction('easy', ['add', 'mul']);
+    }
+
+    function genExercise(lab, cfg) {
+        cfg = cfg || {}; const lv = cfg.level || 'easy', ops = (cfg.ops && cfg.ops.length) ? cfg.ops : ['add'];
+        return lab === 'equation' ? genEquation(lv, ops, cfg.etype || 'eq') : lab === 'function' ? genFunction(lv, ops) : genAlgebra(lv, ops);
+    }
+    function genBatch(lab, cfg, n) {
+        const out = [], seen = new Set();
+        for (let i = 0; i < n * 6 && out.length < n; i++) { const ex = genExercise(lab, cfg), k = ex.text + '|' + ex.spec.choices.join('|'); if (!seen.has(k)) { seen.add(k); out.push(ex); } }
+        return out;
+    }
+
+    /* ==========================================================================
+       Teacher: exercise generator panel, the tile-activity form and the “Random exercises” window
+       ========================================================================== */
+    function genPanel(getLab) {
+        const lvl = h('select', {}, Object.entries(GEN_LEVELS).map(([k, v]) => h('option', { value: k }, v)));
+        const boxes = Object.entries(GEN_OPS).map(([k, v]) => h('label', { class: 'ol-chk' }, h('input', { type: 'checkbox', checked: (k === 'add' || k === 'mul') ? true : null, 'data-op': k }), v));
+        const etype = h('select', {}, [['eq', 'Equations'], ['ineq', 'Inequalities'], ['both', 'Both']].map(([k, v]) => h('option', { value: k }, v)));
+        const etL = h('label', { class: 'ol-field' }, 'Type of problem', etype);
+        const el = h('div', { class: 'ol-gen' }, h('div', { class: 'ol-grid2' }, h('label', { class: 'ol-field' }, 'Level', lvl), etL), h('div', { class: 'ol-field' }, 'Operations (choose one or more)', h('div', { class: 'ol-chks' }, boxes)));
+        return {
+            el, cfg: () => ({ level: lvl.value, etype: etype.value, ops: boxes.map(b => b.querySelector('input')).filter(cb => cb.checked).map(cb => cb.dataset.op) }),
+            sync: () => { etL.style.display = getLab() === 'equation' ? '' : 'none'; }
+        };
+    }
+    const exToAct = ex => ({ type: 'tiles', title: ex.title, text: ex.text, options: ex.spec, correct: ex.correct, points: ex.points });
+    async function addRandomBatch(lab, cfg, n) {
+        const c = curClass(); if (!c) { toast('Create a class first'); return false; }
+        if (!(cfg.ops && cfg.ops.length)) { toast('Choose at least one operation'); return false; }
+        try {
+            const list = genBatch(lab, cfg, n); if (!list.length) { toast('Could not generate exercises. Try other options.'); return false; }
+            const rows = await insertActivities(c, list.map(exToAct)); S.curAct = rows[0].id; snd('correct'); toast(rows.length + ' random exercise' + (rows.length > 1 ? 's' : '') + ' added'); renderAll(); return true;
+        } catch (e) { fail(e, 'addRandomBatch'); return false; }
+    }
+    function tilesForm(hooks) {
+        const kind = h('select', {}, [['algebra', '🧱 Algebra tiles (combine, multiply, divide, powers)'], ['equation', '⚖️ Equation or inequality balance'], ['function', '📈 Function graph']].map(([k, v]) => h('option', { value: k }, v)));
+        const gp = genPanel(() => kind.value);
+        const given = h('input', { type: 'text', placeholder: 'e.g. 2x, 3, -x, 4   (or  2x + 3 - x + 4)' }), palette = h('input', { type: 'text', value: 'x^2, x, y, z, 1', placeholder: 'x^2, x, y, z, 1' });
+        const tools = [['mul', '× Multiply'], ['div', '÷ Divide'], ['pow', 'xⁿ Powers']].map(([m, t]) => ({ m, cb: h('input', { type: 'checkbox' }), t }));
+        const left = h('input', { type: 'text', placeholder: 'e.g. 2x, 3   (or  2x + 3)' }), right = h('input', { type: 'text', placeholder: 'e.g. 11' }), rel = h('select', {}, TP_RELS.map(r => h('option', { value: r }, r)));
+        const fn = h('input', { type: 'text', placeholder: 'e.g. 2x + 3  ·  x^2 - 4  ·  x/2 + 1  ·  (x+1)^2  ·  3/x' });
+        const secAlg = h('div', { class: 'ol-form', style: 'margin:0' }, h('label', { class: 'ol-field' }, 'Tiles already on the board (optional)', given), h('div', { class: 'ol-field' }, 'Extra tools for the students (combining is always there)', h('div', { class: 'ol-chks' }, tools.map(o => h('label', { class: 'ol-chk' }, o.cb, o.t)))));
+        const secEq = h('div', { class: 'ol-form', style: 'margin:0' }, h('div', { class: 'ol-grid2' }, h('label', { class: 'ol-field' }, 'Left side tiles', left), h('label', { class: 'ol-field' }, 'Right side tiles', right)), h('label', { class: 'ol-field' }, 'Sign between the sides', rel));
+        const secFn = h('div', { class: 'ol-form', style: 'margin:0' }, h('label', { class: 'ol-field' }, 'Function f(x)', fn), h('p', { class: 'ol-hint', style: 'margin:0' }, 'Students see the graph, a slider for x and a table of values. Use x, numbers, + − * / ^ and parentheses.'));
+        const palL = h('label', { class: 'ol-field' }, 'Tiles the student can insert (the letters y and z are always available)', palette);
+        const sync = () => { const k = kind.value; secAlg.style.display = k === 'algebra' ? '' : 'none'; secEq.style.display = k === 'equation' ? '' : 'none'; secFn.style.display = k === 'function' ? '' : 'none'; palL.style.display = k === 'function' ? 'none' : ''; gp.sync(); };
+        kind.addEventListener('change', sync);
+        function fill(ex) {
+            kind.value = ex.kind; const s = ex.spec;
+            if (ex.kind === 'algebra') { given.value = (s.given || []).join(', '); tools.forEach(o => { o.cb.checked = (s.tools || []).includes(o.m); }); }
+            if (ex.kind === 'equation') { left.value = (s.left || []).join(', '); right.value = (s.right || []).join(', '); rel.value = s.rel || '='; }
+            if (ex.kind === 'function') fn.value = (s.fn && s.fn.expr) || '';
+            if (ex.kind !== 'function') palette.value = (s.palette || []).join(', ');
+            sync(); hooks.setTitle(ex.title); hooks.setText(ex.text); hooks.setChoices(s.choices || [], ex.correct); hooks.setPoints(ex.points);
+        }
+        const nIn = h('input', { type: 'number', min: 1, max: 20, value: 5, 'aria-label': 'How many exercises' });
+        const bGen = h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Fills title, text, tiles and answer options below. You can edit them.', onclick: () => { const c = gp.cfg(); if (!c.ops.length) { toast('Choose at least one operation'); return; } fill(genExercise(kind.value, c)); snd('pop'); } }, '🎲 Generate one (fills the form)');
+        const bBatch = h('button', { class: 'ol-btn sm', type: 'button', onclick: () => hooks.addMany(kind.value, gp.cfg(), clamp(Math.round(+nIn.value) || 5, 1, 20)) }, '＋ Add random exercises to the class');
+        const gen = h('details', { class: 'ol-det', open: true }, h('summary', {}, '🎲 Random exercises: pick the level and the operations'), h('p', { class: 'ol-hint', style: 'margin:6px 0' }, 'Choose the level and the operations, then generate one exercise to review and edit, or add several at once. Points: 1 easy · 2 intermediate · 3 advanced.'), gp.el, h('div', { class: 'ol-sa', style: 'align-items:center' }, bGen, h('label', { class: 'ol-inl' }, 'How many', nIn), bBatch));
+        function read() {
+            const k = kind.value, bad = x => !tpTerm(x);
+            if (k === 'function') { const e = fn.value.trim(); if (!e) return { error: 'Write the function, for example 2x + 3.' }; if (!fnCompile(e)) return { error: 'I cannot read the function “' + e + '”. Use x, numbers, + − * / ^ and parentheses.' }; return { spec: { v: 2, kind: k, fn: { expr: e } } }; }
+            const pal = tpSplit(palette.value || 'x^2, x, y, z, 1'), bp = pal.find(bad); if (bp) return { error: 'Cannot read the tile “' + bp + '”. Use forms like 3x, -2, x^2 or xy.' };
+            const palS = pal.map(x => tpNorm(x).replace(/^[+-]+/, ''));
+            if (k === 'algebra') { const g = tpSplit(given.value), bg = g.find(bad); if (bg) return { error: 'Cannot read the tile “' + bg + '”. Use forms like 3x, -2, x^2, xy or 6x/3.' }; return { spec: { v: 2, kind: k, given: g.map(tpNorm), palette: palS, tools: ['add'].concat(tools.filter(o => o.cb.checked).map(o => o.m)) } }; }
+            const l = tpSplit(left.value), r = tpSplit(right.value), bl = l.concat(r).find(bad); if (bl) return { error: 'Cannot read the tile “' + bl + '”. Use forms like 3x, -2, x^2 or 1/2.' };
+            if (!l.length && !r.length) return { error: 'Write the tiles of the left and right sides.' };
+            return { spec: { v: 2, kind: k, left: l.map(tpNorm), right: r.map(tpNorm), rel: rel.value, palette: palS } };
+        }
+        const el = h('div', { class: 'ol-form', style: 'margin:0' }, h('label', { class: 'ol-field' }, 'Kind of tile activity', kind), gen, secAlg, secEq, secFn, palL);
+        sync();
+        return { el, read, sync, kind, clear() { given.value = ''; left.value = ''; right.value = ''; fn.value = ''; } };
+    }
+    function randomDialog() {
+        if (!S.classes.length) { toast('Create a class first'); createClassDialog(); return; }
+        const lab = h('select', {}, Object.entries(GEN_LABS).map(([k, v]) => h('option', { value: k }, v)));
+        const gp = genPanel(() => lab.value); lab.addEventListener('change', () => { gp.sync(); showSample(); }); gp.sync();
+        const nIn = h('input', { type: 'number', min: 1, max: 20, value: 5 }), err = h('div', { class: 'ol-err' }), sample = h('div', { class: 'ol-sample' });
+        function showSample() {
+            const c = gp.cfg(); if (!c.ops.length) { sample.innerHTML = '<p class="ol-hint">Choose at least one operation.</p>'; return; }
+            const ex = genExercise(lab.value, c);
+            sample.innerHTML = '<small>Example</small><b>' + esc(ex.title) + '</b><p>' + pretty(ex.text) + '</p><ol>' + ex.spec.choices.map((x, i) => '<li' + (i === ex.correct ? ' class="ok"' : '') + '>' + pretty(x) + '</li>').join('') + '</ol>';
+        }
+        gp.el.addEventListener('change', showSample);
+        const bGo = h('button', { class: 'ol-btn', type: 'button', onclick: async () => { err.textContent = ''; const cfg = gp.cfg(); if (!cfg.ops.length) { err.textContent = 'Choose at least one operation.'; return; } busy(bGo, true, 'Adding…'); const ok = await addRandomBatch(lab.value, cfg, clamp(Math.round(+nIn.value) || 5, 1, 20)); busy(bGo, false); if (ok) closeLayer(); } }, 'Add to class');
+        openLayer(h('div', { class: 'ol-card ol-modal-in' }, xBtn(), h('div', { class: 'ol-kick' }, 'Random exercises · ' + esc(curClass().name)), h('h2', { class: 'ol-title' }, '🎲 Random tile exercises'),
+            h('div', { class: 'ol-form' }, h('label', { class: 'ol-field' }, 'Laboratory', lab), gp.el, h('label', { class: 'ol-field' }, 'How many exercises (1 to 20)', nIn),
+                h('div', { class: 'ol-sa' }, h('button', { class: 'ol-btn olg sm', type: 'button', onclick: showSample }, '🎲 Show another example')), sample, err,
+                h('div', { class: 'ol-sa' }, bGo, h('button', { class: 'ol-btn olg', type: 'button', onclick: closeLayer }, 'Cancel')))));
+        showSample();
+    }
+
+    /* ==========================================================================
+       Student: the tile activity (algebra · equation · function) with its answer choices
+       ========================================================================== */
     function tilesBlock(act, info, live, body) {
-        const spec = (act.options && !Array.isArray(act.options)) ? act.options : {}, choices = Array.isArray(spec.choices) ? spec.choices : [];
+        const spec = (act.options && !Array.isArray(act.options)) ? act.options : {}, choices = Array.isArray(spec.choices) ? spec.choices : [], kind = spec.kind || 'algebra';
         const prev = info.answered, has = prev !== undefined && prev !== null && typeof prev === 'object', key = (live ? 'L' : 'P') + act.id;
-        const tb = tileBoard({ key, given: spec.given || [], palette: (spec.palette && spec.palette.length) ? spec.palette : ['x^2', 'x', '1'], readOnly: has, saved: has ? prev.board : null });
+        const tb = kind === 'function' ? fnBoard({ key, expr: (spec.fn && spec.fn.expr) || '', readOnly: has })
+            : tileBoard({ key, kind, given: spec.given || [], left: spec.left || [], right: spec.right || [], rel: spec.rel || '=', palette: (spec.palette && spec.palette.length) ? spec.palette : ['x^2', 'x', '1'], tools: spec.tools || ['add'], readOnly: has, saved: has ? prev.board : null, savedRel: has ? prev.rel : null });
         body.append(tb.el);
         const work = tileWork[key]; let choice = has ? prev.choice : (work.choice == null ? null : work.choice);
         const fb = h('p', { style: 'font-weight:700' }), submit = h('button', { class: 'ol-btn sm', type: 'button' }, choices.length ? 'Send answer' : 'Send my tiles');
@@ -12057,9 +12627,9 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         if (has) { submit.disabled = true; fb.style.color = '#047857'; fb.textContent = '✓ Answer sent to your teacher.'; return; }
         submit.addEventListener('click', async () => {
             if (choices.length && choice == null) { fb.style.color = '#b91c1c'; fb.textContent = 'Choose an answer first.'; return; }
-            if (!choices.length && !tb.tiles().length) { fb.style.color = '#b91c1c'; fb.textContent = 'Put at least one tile on the board first.'; return; }
+            if (!choices.length && tb.isEmpty()) { fb.style.color = '#b91c1c'; fb.textContent = 'Put at least one tile on the board first.'; return; }
             if (!live || !info.onSend) { fb.style.color = '#64748b'; fb.textContent = '(Preview) In class this sends the answer to you.'; return; }
-            const value = { choice: choices.length ? choice : null, board: tb.tiles().map(t => ({ c: t.c, v: t.v, x: Math.round(t.x), y: Math.round(t.y) })), expr: tb.expr() };
+            const value = Object.assign({ kind, choice: choices.length ? choice : null }, tb.state());
             submit.disabled = true; fb.style.color = '#64748b'; fb.textContent = 'Sending…';
             const r = await info.onSend(act.id, value);
             if (r.ok) { fb.style.color = '#047857'; fb.textContent = '✓ Answer sent to your teacher.'; body.querySelectorAll('.ol-opt').forEach(x => { x.disabled = true; }); tb.lock(); snd('correct'); }
@@ -12069,11 +12639,13 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     const tilesChoices = a => (a && a.options && !Array.isArray(a.options) && Array.isArray(a.options.choices)) ? a.options.choices : [];
     function tilesAnswerText(a, v) {
         if (!v || typeof v !== 'object') return String(v ?? '');
-        const ch = tilesChoices(a)[v.choice]; return (ch != null ? String(ch) + ' · ' : '') + 'board: ' + (v.expr || '0');
+        const ch = tilesChoices(a)[v.choice], parts = []; if (ch != null) parts.push(String(ch));
+        parts.push(v.kind === 'function' ? (v.expr || '') + (v.x != null ? ' · x = ' + v.x : '') : 'board: ' + (v.expr || '0'));
+        return parts.join(' · ');
     }
 
     /* ==========================================================================
-       12 · DOWNLOADS — the student keeps the PDF on the phone and leaves to work in the laboratory
+       Downloads — the student keeps the PDF on the phone and leaves to work in the laboratory
        ========================================================================== */
     const fileName = t => (String(t || 'activity').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'activity') + '.pdf';
     async function fetchPdf(url) { const r = await fetch(url, { mode: 'cors' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }
@@ -12117,117 +12689,10 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         if (c.screen && c.screen.mode === 'pdf') { const screen = Object.assign({}, c.screen, { dl: on }); const { error } = await sbT.from('classes').update({ screen }).eq('id', c.id); if (error) return fail(error); c.screen = screen; }
         toast(on ? 'Students can download the PDF' : 'Download button hidden'); renderLeft();
     }
-
-    /* ==========================================================================
-       13 · LAB ON AIR — the teacher works in a laboratory and the students watch it.
-       The browser shares this tab (getDisplayMedia); a JPEG snapshot goes to the class
-       over the Realtime channel whenever the picture changes (a few times per second).
-       ========================================================================== */
-    const LABS = { algebra: ['🧮', 'Algebraic Expression'], equations: ['⚖️', 'Equations and Inequations'], functions: ['📈', 'Functions'] };
-    const labSend = payload => { if (chT) Promise.resolve(chT.send({ type: 'broadcast', event: 'lab', payload })).catch(() => { }); };
-    function labDialog() {
-        const c = curClass(); if (!c) { toast('Create a class first'); createClassDialog(); return; } if (!isLive(c)) { toast('Start the class first (▶ Start class)'); return; }
-        if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) { toast('This browser cannot share the screen. Use Chrome or Edge on a computer.'); return; }
-        const keep = h('input', { type: 'checkbox' });
-        const roles = h('div', { class: 'ol-roles' }, Object.entries(LABS).map(([k, [ic, nm]]) => h('button', { class: 'ol-role', type: 'button', onclick: () => { const sv = keep.checked; closeLayer(); startLab(k, sv); } }, h('span', { class: 'ri', style: 'font-size:1.6rem;display:grid;place-items:center' }, ic), h('b', {}, nm), h('span', {}, 'Open it and show your work to the class.'))));
-        openLayer(h('div', { class: 'ol-card' }, xBtn(), h('div', { class: 'ol-kick' }, 'Lab on air'), h('h2', { class: 'ol-title' }, '🔴 Record a laboratory'),
-            h('p', { class: 'ol-sub' }, 'Pick a laboratory. Your browser will ask what to share: choose <b>This tab</b>. Students see what you do in real time (a snapshot a few times per second) on their own screens.'),
-            roles, h('label', { class: 'ol-tgl', style: 'margin-top:12px' }, h('span', {}, 'Also save a video file on this computer', h('small', {}, 'A .webm file is downloaded when you stop.')), keep),
-            h('p', { class: 'ol-hint' }, 'Tip: use the small red dot (bottom-left) to return to the class panel or stop. While you are on the panel, students see a pause message.')));
-    }
-    async function startLab(key, saveVideo) {
-        const c = curClass(); if (!c || !isLive(c)) return; if (T.lab) stopLab({ db: false });
-        let stream;
-        try { stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 6 }, audio: false, preferCurrentTab: true, selfBrowserSurface: 'include' }); }
-        catch (e) { toast(e && e.name === 'NotAllowedError' ? 'Screen sharing was cancelled.' : friendly(e)); return; }
-        const video = h('video', { muted: true, playsinline: true, style: 'position:fixed;left:-9999px;width:2px;height:2px' }); video.muted = true; video.srcObject = stream; document.body.append(video);
-        try { await video.play(); } catch (e) { /* the metadata is enough */ }
-        const L = T.lab = { key, cls: c.id, stream, video, cv: document.createElement('canvas'), sm: document.createElement('canvas'), prev: null, dirty: false, lastChange: 0, lastSent: 0, seq: 0, last: null, paused: false, timer: null, rec: null, chunks: [] };
-        L.sm.width = 64; L.sm.height = 36; L.sg = L.sm.getContext('2d', { willReadFrequently: true });
-        const tr = stream.getVideoTracks()[0]; if (tr) tr.addEventListener('ended', () => { if (T && T.lab === L) { stopLab({ db: true }); toast('Screen sharing stopped.'); } });
-        if (saveVideo && window.MediaRecorder) {
-            try { const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)); L.rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2500000 } : undefined); L.rec.ondataavailable = e => { if (e.data && e.data.size) L.chunks.push(e.data); }; L.rec.start(1000); } catch (e) { L.rec = null; toast('Video saving is not available in this browser.'); }
-        }
-        const screen = { mode: 'lab', title: LABS[key][1] + ' laboratory', lab: key };
-        const { error } = await sbT.from('classes').update({ screen }).eq('id', c.id); if (error) { stopLab({ db: false }); return fail(error); }
-        c.screen = screen; closeStage(true); snd('exercise');
-        buildRecBar(L); T.root.style.display = 'none'; renderAll();
-        const go = document.querySelector('.topic-start[data-start="' + key + '"]'); if (go) go.click(); else toast('Open the laboratory from the home screen.');
-        L.timer = setInterval(() => labTick(L), 250); labTick(L, true);
-    }
-    function labEncode(L, big) {
-        const vw = L.video.videoWidth, vh = L.video.videoHeight; if (!vw || !vh) return null;
-        let width = Math.min(vw, big ? 1280 : 1100), q = big ? .72 : .58, url = '';
-        for (let i = 0; i < 5; i++) {
-            const sc = width / vw, w = Math.round(vw * sc), hh = Math.round(vh * sc); L.cv.width = w; L.cv.height = hh;
-            const g = L.cv.getContext('2d'); g.drawImage(L.video, 0, 0, w, hh); url = L.cv.toDataURL('image/jpeg', q);
-            if (url.length < 185000) return { w, h: hh, d: url };           /* the Realtime payload limit is 256 KB */
-            q = Math.max(.35, q - .1); width = Math.round(width * .82);
-        }
-        return null;
-    }
-    function labTick(L, force) {
-        if (!T || T.lab !== L || L.paused || !L.video.videoWidth) return; const now = Date.now();
-        L.sg.drawImage(L.video, 0, 0, 64, 36); const d = L.sg.getImageData(0, 0, 64, 36).data; let changed = false;
-        if (!L.prev) { L.prev = new Float32Array(64 * 36); changed = true; }
-        let sum = 0, big = 0; for (let i = 0; i < 64 * 36; i++) { const l = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11, df = Math.abs(l - L.prev[i]); sum += df; if (df > 18) big++; L.prev[i] = l; }
-        if (sum / (64 * 36) > .35 || big > 2) changed = true;
-        if (changed || force) { L.dirty = true; L.lastChange = now; }
-        const idle = now - L.lastChange > 500;
-        if ((force) || (changed && now - L.lastSent > 700) || (L.dirty && idle) || (now - L.lastSent > 15000)) {
-            const f = labEncode(L, idle || force); if (!f) return;
-            const m = { k: 'f', n: ++L.seq, w: f.w, h: f.h, d: f.d }; L.last = m; L.lastSent = now; if (idle || force) L.dirty = false; labSend(m);
-        }
-        if (T.recCount) T.recCount.textContent = [...S.students.values()].filter(s => s.online).length;
-    }
-    function labPause(on) { const L = T && T.lab; if (!L) return; L.paused = !!on; labSend({ k: 'p', on: !!on }); if (!on) { L.dirty = true; L.lastChange = 0; L.lastSent = 0; setTimeout(() => labTick(L, true), 700); } if (T.recBtnPanel) { T.recBtnPanel.style.display = on ? 'none' : ''; T.recBtnLab.style.display = on ? '' : 'none'; } }
-    function labShowPanel() { if (!T || !T.lab) return; T.root.style.display = ''; labPause(true); if (T.recBar) T.recBar.classList.add('open'); }
-    function labShowLab() { if (!T || !T.lab) return; T.root.style.display = 'none'; labPause(false); }
-    function buildRecBar(L) {
-        const cnt = h('b', {}, '0'); T.recCount = cnt;
-        const dot = h('button', { class: 'rdot', type: 'button', title: 'Recording controls', 'aria-label': 'Recording controls', onclick: () => T.recBar.classList.toggle('open') });
-        T.recBtnPanel = h('button', { class: 'ol-btn olg sm', type: 'button', onclick: labShowPanel }, '🏠 Class panel'); T.recBtnLab = h('button', { class: 'ol-btn sm', type: 'button', style: 'display:none', onclick: labShowLab }, '🔬 Back to the lab');
-        const sw = Object.entries(LABS).map(([k, [ic, nm]]) => h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Open: ' + nm, onclick: () => { const go = document.querySelector('.topic-start[data-start="' + k + '"]'); if (go) { L.key = k; go.click(); } } }, ic));
-        T.recBar = h('div', { class: 'ol-recbar', role: 'region', 'aria-label': 'Lab recording controls' }, dot,
-            h('div', { class: 'rb-more' }, h('b', {}, 'LIVE · ' + esc(LABS[L.key][1])), h('span', {}, '👥 '), cnt, sw, T.recBtnPanel, T.recBtnLab, h('button', { class: 'ol-btn sm', type: 'button', onclick: () => stopLab({ db: true }) }, '■ Stop')));
-        document.body.append(T.recBar);
-    }
-    function stopLab(o) {
-        o = o || {}; const L = T && T.lab; if (!L) return; T.lab = null; clearInterval(L.timer);
-        const finish = () => { try { L.stream.getTracks().forEach(t => t.stop()); } catch (e) { /* ignore */ } L.video.remove(); };
-        if (L.rec && L.rec.state !== 'inactive') { L.rec.onstop = () => { finish(); if (L.chunks.length) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(L.chunks, { type: 'video/webm' })); a.download = 'lab-' + slug(LABS[L.key][1]) + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.webm'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 8000); toast('Video saved on this computer'); } }; try { L.rec.stop(); } catch (e) { finish(); } } else finish();
-        if (T.recBar) { T.recBar.remove(); T.recBar = null; } T.recCount = null; if (T.root) T.root.style.display = '';
-        if (o.db) { const c = S.classes.find(x => x.id === L.cls); if (c && c.screen && c.screen.mode === 'lab') { c.screen = null; Promise.resolve(sbT.from('classes').update({ screen: null }).eq('id', c.id)).then(r => { if (r && r.error) console.warn(r.error); }).catch(() => { }); toast('Lab recording stopped: students are back to the activities'); } renderAll(); }
-    }
-
-    /* ----- student side: watching the laboratory ----- */
-    function onLabMsg(m) {
-        if (!M || !m) return; const L = M.lab || (M.lab = { last: null, paused: false, t: 0 });
-        if (m.k === 'f') { L.last = m; L.t = Date.now(); L.paused = false; if (M.labImg) M.labImg.src = m.d; }
-        else if (m.k === 'p') { L.paused = !!m.on; }
-        updLabStatus();
-    }
-    function updLabStatus() {
-        if (!M || !M.labSt) return; const L = M.lab || {}, age = L.t ? (Date.now() - L.t) / 1000 : null;
-        let txt = '⏳ Waiting for the teacher’s screen…', cls = '';
-        if (L.paused) { txt = '⏸ Your teacher is on the class panel'; cls = 'pz'; } else if (age != null) { txt = '● LIVE'; cls = 'lv'; }
-        M.labSt.textContent = txt; M.labSt.className = 'ol-labst ' + cls;
-    }
-    function clearLabTimer() { if (M && M.labTimer) { clearInterval(M.labTimer); M.labTimer = null; } if (M) { M.labImg = null; M.labSt = null; } }
-    function labView(sc) {
-        const L = M.lab || (M.lab = { last: null, paused: false, t: 0 });
-        const img = h('img', { class: 'ol-labimg', alt: 'Your teacher’s screen', draggable: 'false' }), st = h('div', { class: 'ol-labst' }), box = h('div', { class: 'ol-labbox' }, img, st);
-        M.labImg = img; M.labSt = st; if (L.last) img.src = L.last.d; updLabStatus();
-        clearInterval(M.labTimer); M.labTimer = setInterval(updLabStatus, 2000);
-        return box;
-    }
-    function saveLabImage() {
-        const L = M && M.lab; if (!L || !L.last) { toast('Nothing to save yet'); return; }
-        const a = document.createElement('a'); a.href = L.last.d; a.download = 'lab-' + slug(M.className || 'class') + '-' + new Date().toISOString().slice(11, 19).replace(/:/g, '-') + '.jpg'; document.body.append(a); a.click(); a.remove(); toast('Image saved');
-    }
+    if (document.body) installKbPill(); else document.addEventListener('DOMContentLoaded', installKbPill);
 
 
-    /* ===== 14 · start-up ===== */
+    /* ===== 12 · start-up ===== */
     const btn = document.getElementById('online-btn');
     if (btn) btn.addEventListener('click', openPicker);
     window.OnlineMode = { open: openPicker };
