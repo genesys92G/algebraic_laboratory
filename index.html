@@ -10983,6 +10983,119 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
 .ol-file .ic { font-size:1.3rem; }
 </style>
 
+<style id="online-v3-css">
+/* ===== Teacher workspace v3: dark-red panel on the right, light content on the left ===== */
+.ol-teacher { grid-template-columns:minmax(0,1fr) 352px; grid-template-rows:minmax(0,1fr); gap:12px; padding:12px; background:radial-gradient(ellipse at 100% 0%,rgba(185,28,28,.28),transparent 45%),#0a0d1c; }
+.ol-ic { width:1.25em; height:1.25em; flex:none; }
+.ol-teacher .sp { flex:1 1 8px; }
+
+/* side panel */
+.ol-side,.ol-main { min-width:0; }
+.ol-side { grid-column:2; grid-row:1; display:flex; flex-direction:column; gap:12px; min-height:0; padding:14px; border-radius:24px; color:#e2e8f0;
+    background:linear-gradient(170deg,#4a0d0d 0%,#2a0e18 42%,#14081a 100%); border:1px solid rgba(248,113,113,.38); box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08); }
+.ol-s-brand { display:flex; align-items:center; gap:12px; }
+.ol-s-t { flex:1; min-width:0; } .ol-s-t b { display:block; font-size:1.15rem; color:#fff; line-height:1.15; } .ol-s-t small { color:#fca5a5; font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; font-weight:800; }
+.ol-wifi { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; color:#fff; background:linear-gradient(150deg,#dc2626,#7f1d1d); box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.4); transition:background .4s,box-shadow .4s; }
+.ol-wifi svg { width:27px; height:27px; }
+.ol-wifi.connecting path,.ol-wifi.connecting circle { animation:ol-wf 1.25s ease-in-out infinite both; }
+.ol-wifi.connecting .a0 { animation-delay:0s; } .ol-wifi.connecting .a1 { animation-delay:.16s; } .ol-wifi.connecting .a2 { animation-delay:.32s; } .ol-wifi.connecting .a3 { animation-delay:.48s; }
+@keyframes ol-wf { 0%,100% { opacity:.2; } 40% { opacity:1; } }
+.ol-wifi.ok { background:linear-gradient(150deg,#22c55e,#15803d); box-shadow:0 0 0 4px rgba(34,197,94,.22),0 0 22px rgba(34,197,94,.55),inset 0 2px 0 rgba(255,255,255,.3); }
+.ol-wifi.bad { background:linear-gradient(150deg,#f59e0b,#b45309); animation:ol-wfb 1.4s ease-in-out infinite; } @keyframes ol-wfb { 50% { box-shadow:0 0 0 6px rgba(245,158,11,.3); } }
+.ol-ib { flex:none; width:36px; height:36px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); color:#fff; display:grid; place-items:center; cursor:pointer; transition:background .15s,transform .12s; }
+.ol-ib:hover { background:rgba(255,255,255,.2); transform:translateY(-1px); } .ol-ib svg { width:18px; height:18px; }
+.ol-exit { width:34px; height:34px; }
+
+/* quick actions strip (drag it or swipe it) */
+.ol-strip { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; cursor:grab; padding:2px 2px 8px; margin:0 -2px; user-select:none; -webkit-user-select:none; touch-action:pan-x; }
+.ol-strip::-webkit-scrollbar { display:none; } .ol-strip.drag { cursor:grabbing; scroll-snap-type:none; }
+.ol-act-b { flex:0 0 auto; width:142px; scroll-snap-align:start; display:flex; align-items:center; gap:10px; padding:11px 13px; border-radius:16px; border:1px solid rgba(255,255,255,.28); color:#fff; font:800 .86rem Inter,system-ui,sans-serif; text-align:left; cursor:pointer; box-shadow:0 7px 16px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.3); transition:transform .12s,filter .15s; }
+.ol-act-b:hover { filter:brightness(1.1); transform:translateY(-1px); } .ol-act-b:active { transform:translateY(1px); }
+.ol-act-b .ai { flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:rgba(255,255,255,.2); } .ol-act-b .ai svg { width:19px; height:19px; } .ol-act-b .al { line-height:1.15; }
+.a-create { background:linear-gradient(135deg,#3b82f6,#1e3a8a); } .a-add { background:linear-gradient(135deg,#14b8a6,#0f5f58); } .a-start { background:linear-gradient(135deg,#22c55e,#166534); } .a-end { background:linear-gradient(135deg,#ef4444,#7f1d1d); }
+
+/* categories */
+.ol-nav { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:3px; padding-right:2px; scrollbar-width:thin; scrollbar-color:rgba(248,113,113,.4) transparent; }
+.ol-nav-g { margin:8px 8px 3px; font:800 .62rem Inter,system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#fca5a5; opacity:.85; } .ol-nav-g:first-child { margin-top:0; }
+.ol-nv { display:flex; align-items:center; gap:11px; width:100%; padding:7px 10px; border:0; border-radius:13px; background:transparent; color:#e2e8f0; font:700 .9rem Inter,system-ui,sans-serif; text-align:left; cursor:pointer; transition:background .15s; }
+.ol-nv .ni { flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:rgba(255,255,255,.08); color:var(--c); transition:background .15s,color .15s; } .ol-nv .ni svg { width:18px; height:18px; }
+.ol-nv:hover { background:rgba(255,255,255,.08); } .ol-nv.on { background:rgba(255,255,255,.15); box-shadow:inset 3px 0 0 var(--c); } .ol-nv.on .ni { background:var(--c); color:#fff; }
+.ol-nv .nt { flex:1; } .ol-nv .nb { font-size:.66rem; font-weight:800; padding:2px 8px; border-radius:99px; background:rgba(34,197,94,.25); color:#86efac; }
+
+/* information carousel */
+.ol-car { flex:none; overflow:hidden; border-radius:18px; background:rgba(2,6,23,.6); border:1px solid rgba(248,113,113,.32); }
+.ol-car-scroll { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; cursor:grab; touch-action:pan-x; } .ol-car-scroll::-webkit-scrollbar { display:none; } .ol-car-scroll.drag { cursor:grabbing; scroll-snap-type:none; }
+.ol-car-slide { box-sizing:border-box; flex:0 0 100%; scroll-snap-align:start; padding:12px 16px 4px; min-height:70px; display:flex; align-items:center; }
+.ol-st { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; }
+.ol-sv small { display:block; font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:#fca5a5; font-weight:800; }
+.ol-sv b { font:800 1.5rem ui-monospace,Menlo,monospace; color:#fff; } .ol-sv .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#22c55e; margin-right:9px; box-shadow:0 0 9px #22c55e; }
+.ol-ibs { display:flex; gap:7px; flex:none; }
+.ol-car-dots { display:flex; justify-content:center; gap:7px; padding:2px 0 9px; } .ol-car-dot { width:7px; height:7px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.28); cursor:pointer; transition:width .2s,background .2s; } .ol-car-dot.on { width:20px; border-radius:99px; background:#f87171; }
+
+/* content area (light) */
+.ol-main { grid-column:1; grid-row:1; --cat:#2563eb; --cat-dk:#1d4ed8; --cat-soft:#dbeafe; display:flex; flex-direction:column; min-height:0; overflow:hidden; border-radius:24px; background:#f8fafc; color:#0f172a; box-shadow:0 18px 44px rgba(0,0,0,.4); font-family:Inter,system-ui,sans-serif; }
+.ol-mh { display:flex; align-items:center; gap:14px; padding:14px 22px; background:linear-gradient(110deg,var(--cat-soft),#fff 75%); border-bottom:1px solid #e2e8f0; box-shadow:inset 0 -3px 0 var(--cat); flex:none; }
+.ol-mh-ic { flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(150deg,var(--cat),var(--cat-dk)); color:#fff; box-shadow:0 6px 14px rgba(15,23,42,.25); } .ol-mh-ic svg { width:24px; height:24px; }
+.ol-mh-t h2 { margin:0; font-size:1.3rem; font-weight:900; color:#0f172a; } .ol-mh-t small { color:#475569; font-weight:600; }
+.ol-mh-cls { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:99px; background:#fff; border:1px solid #cbd5e1; font-weight:800; font-size:.85rem; color:#0f172a; }
+.ol-main .ol-body { flex:1; overflow:auto; padding:18px 22px 22px; min-height:0; }
+.ol-main .ol-empty { color:#64748b; } .ol-main .ol-empty b { color:#0f172a; }
+.ol-main .ol-class { background:#fff; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(15,23,42,.05); } .ol-main .ol-class.on { border-color:var(--cat); box-shadow:0 0 0 3px var(--cat-soft); }
+.ol-main .ol-class-h { background:var(--cat-soft); } .ol-main .ol-class-h b { color:#0f172a; }
+.ol-main .ol-act { border-top:1px solid #eef2f7; } .ol-main .ol-act.on { background:var(--cat-soft); } .ol-main .ol-act .ic { background:#f1f5f9; }
+.ol-main .ol-act .ol-tt b { color:#0f172a; } .ol-main .ol-act .ol-tt small { color:#64748b; } .ol-main .ol-selbar { background:#f8fafc; }
+.ol-main .ol-tbl th { color:var(--cat-dk); border-bottom:1px solid #e2e8f0; } .ol-main .ol-tbl td { border-bottom:1px solid #f1f5f9; color:#0f172a; }
+.ol-main .ol-pill.on,.ol-main .ol-pill.ok { background:#dcfce7; color:#166534; } .ol-main .ol-pill.off { background:#e2e8f0; color:#475569; } .ol-main .ol-pill.bad { background:#fee2e2; color:#991b1b; }
+.ol-main .ol-tgl { background:#fff; border:1px solid #e2e8f0; color:#0f172a; } .ol-main .ol-tgl span small { color:#64748b; }
+.ol-main .ol-num { background:#fff; color:#0f172a; border:1px solid #cbd5e1; } .ol-main .ol-hint { color:#64748b; }
+.ol-main .ol-btn { background:linear-gradient(180deg,var(--cat),var(--cat-dk)); border-color:transparent; color:#fff; box-shadow:0 3px 0 rgba(15,23,42,.28); }
+.ol-main .ol-btn.sm { box-shadow:0 2px 0 rgba(15,23,42,.28); } .ol-main .ol-btn:active { box-shadow:none; }
+.ol-main .ol-btn.olg { background:#fff; color:#334155; border:1px solid #cbd5e1; box-shadow:none; } .ol-main .ol-btn.olg:hover { background:#f1f5f9; }
+.ol-main .ol-btn.ok { background:linear-gradient(180deg,#10b981,#047857); }
+.ol-main .ol-btn:disabled { opacity:.45; cursor:default; }
+.ol-main .ol-field { color:#334155; } .ol-main .ol-field input,.ol-main .ol-field select,.ol-main .ol-field textarea { background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; }
+.ol-main .ol-field input:focus,.ol-main .ol-field select:focus,.ol-main .ol-field textarea:focus { border-color:var(--cat); box-shadow:0 0 0 3px var(--cat-soft); }
+.ol-main .ol-sw { border:3px solid #fff; box-shadow:0 0 0 1px #cbd5e1; } .ol-main .ol-sw.on { box-shadow:0 0 0 3px var(--cat); }
+.ol-main .ol-ck { accent-color:var(--cat); } .ol-main .ol-tgl input[type=checkbox] { accent-color:var(--cat); }
+.ol-card2 { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:16px 18px; box-shadow:0 2px 10px rgba(15,23,42,.05); margin-bottom:14px; }
+.ol-c2h { margin-bottom:10px; } .ol-c2h b { display:block; font-size:1rem; color:#0f172a; } .ol-c2h small { color:#64748b; font-weight:600; }
+.ol-split { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; align-items:start; } .ol-split.scr { grid-template-columns:minmax(0,1fr) 400px; }
+.ol-prev { display:flex; justify-content:center; } .ol-prev .ol-phone { max-width:360px; min-height:520px; box-shadow:0 18px 40px rgba(15,23,42,.35); }
+.ol-ts { height:36px; padding:0 8px; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#0f172a; font:700 .85rem Inter,system-ui,sans-serif; } .ol-ts.big { flex:1; min-width:180px; height:40px; font-size:.95rem; }
+.ol-now { display:flex; flex-direction:column; gap:6px; margin-top:14px; } .ol-now small { color:#64748b; font-weight:800; text-transform:uppercase; letter-spacing:.1em; font-size:.66rem; }
+.ol-chip2 { padding:7px 12px; border-radius:10px; background:var(--cat-soft); color:#0f172a; font-weight:700; font-size:.88rem; }
+.ol-tpls { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+.ol-main .ol-tpl { align-items:flex-start; padding:14px 16px; border-radius:16px; background:#fff; border:1.5px solid #e2e8f0; border-left:5px solid var(--cat); color:#0f172a; box-shadow:0 2px 8px rgba(15,23,42,.05); transition:transform .12s,box-shadow .15s; }
+.ol-main .ol-tpl:hover { background:var(--cat-soft); transform:translateY(-2px); box-shadow:0 8px 18px rgba(15,23,42,.12); } .ol-main .ol-tpl b { font-size:1.5rem; line-height:1; }
+.ol-tpl span { display:flex; flex-direction:column; gap:2px; } .ol-tpl i { font-style:normal; font-weight:800; } .ol-tpl small { color:#64748b; font-weight:600; font-size:.76rem; line-height:1.3; }
+
+/* Texts: the board */
+.ol-det2 { padding:10px 16px; } .ol-det2 summary { cursor:pointer; display:flex; align-items:baseline; gap:8px; list-style:none; } .ol-det2 summary::-webkit-details-marker { display:none; } .ol-det2 summary::before { content:'▸'; color:var(--cat); } .ol-det2[open] summary::before { content:'▾'; } .ol-det2 summary b { font-size:1rem; } .ol-det2 summary small { color:#64748b; font-weight:600; } .ol-det2[open] summary { margin-bottom:10px; }
+.ol-bd-h { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; } .ol-bd-h > b { font-size:1rem; }
+.ol-st-tools { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; padding:8px; border-radius:14px; background:#f1f5f9; border:1px solid #e2e8f0; }
+.ol-st-r { display:flex; align-items:center; gap:5px; flex-wrap:wrap; } .ol-tl { font:800 .62rem Inter,system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#64748b; margin:0 2px; }
+.ol-main .ol-tb { min-width:34px; height:34px; padding:0 8px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; color:#334155; font:800 .9rem Inter,system-ui,sans-serif; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.ol-main .ol-tb:hover:not(:disabled) { background:var(--cat-soft); } .ol-main .ol-tb.on { background:var(--cat); border-color:var(--cat-dk); color:#fff; } .ol-main .ol-tb:disabled { opacity:.35; cursor:default; }
+.ol-main .ol-tb.t-x2 { background:#3b82f6; color:#fff; } .ol-main .ol-tb.t-x { background:#22c55e; color:#fff; } .ol-main .ol-tb.t-u { background:#facc15; color:#1e293b; } .ol-main .ol-tb.t-nx2 { background:#ef4444; color:#fff; } .ol-main .ol-tb.t-nx { background:#f87171; color:#fff; } .ol-main .ol-tb.t-nu { background:#fb923c; color:#fff; }
+.ol-main .ol-tb[class*="t-"].on { outline:3px solid var(--cat-dk); } .ol-tb .ol-ic { width:18px; height:18px; } .ol-timg span { font-size:.8rem; }
+.ol-stage .ol-st-tools { margin:0; border-radius:0; background:#111527; border:0; border-bottom:1px solid rgba(248,113,113,.25); }
+.ol-stage .ol-tl { color:#fca5a5; } .ol-stage .ol-ts { background:#1b2038; color:#fff; border-color:rgba(255,255,255,.2); } .ol-stage .ol-turl { background:#1b2038; color:#fff; border-color:rgba(255,255,255,.2); } .ol-stage .ol-tcol { border-color:rgba(255,255,255,.3); }
+.ol-stage .ol-tb:disabled { opacity:.35; } .ol-stage .ol-hint { color:#94a3b8; }
+.ol-turl { height:34px; min-width:170px; flex:1; max-width:300px; padding:0 10px; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#0f172a; font:600 .85rem Inter,system-ui,sans-serif; }
+.ol-tcol { width:34px; height:34px; padding:2px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; } .ol-tpaste { font-size:.72rem; }
+.ol-st-tools .ol-sw { border:3px solid #fff; box-shadow:0 0 0 1px #cbd5e1; } .ol-st-tools .ol-sw.on { box-shadow:0 0 0 3px #3b82f6; }
+.ol-stage .ol-st-tools .ol-sw { border-color:rgba(255,255,255,.5); box-shadow:none; } .ol-stage .ol-st-tools .ol-sw.on { box-shadow:0 0 0 3px #fff; }
+.ol-bd-c .ol-cvwrap { max-width:100%; align-self:center; border:1px solid #cbd5e1; box-shadow:0 8px 24px rgba(15,23,42,.18); } .ol-bd-c { display:flex; }
+.ol-cvta { position:absolute; z-index:4; border:2px dashed #2563eb; border-radius:8px; outline:none; resize:none; overflow:hidden; box-sizing:border-box; margin:0; }
+
+@media (max-width:980px) {
+    .ol-teacher { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(520px,1fr); overflow:auto; }
+    .ol-side { grid-column:1; grid-row:1; } .ol-main { grid-column:1; grid-row:2; min-height:70vh; }
+    .ol-nav { flex-direction:row; flex:none; overflow-x:auto; overflow-y:hidden; padding-bottom:4px; } .ol-nav-g { display:none; } .ol-nv { flex:0 0 auto; width:auto; padding:6px 12px 6px 8px; } .ol-nv .nt { flex:none; white-space:nowrap; }
+    .ol-split,.ol-split.scr { grid-template-columns:1fr; } .ol-prev .ol-phone { min-height:420px; }
+}
+</style>
+
 <script id="online-mode">
 /* ==========================================================================
    Online mode — connected to Supabase.
@@ -11345,32 +11458,163 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             acts: (acts || []).map(a => Object.assign({}, a, { options: a.options || [], correct: kmap && kmap.has(a.id) ? kmap.get(a.id) : 0 })) });
     }
 
+    /* ===== 9b · teacher workspace: dark-red side panel (right) + light content area (left) ===== */
+    const SVGI = {
+        classes: '<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+        present: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+        live: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18.5 14.3c1.6.9 2.5 2.7 2.5 5.7"/>',
+        grade: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/>',
+        log: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+        opts: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+        texts: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+        design: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1.3-1-1.5-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.2" r="1"/><circle cx="14.5" cy="7.2" r="1"/>',
+        acts: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/>',
+        screen: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+        other: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>', copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+        qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/>',
+        refresh: '<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>',
+        stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>', play: '<path d="M8 5v14l11-7Z"/>',
+        exit: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+    };
+    const ico = (k, cls) => `<svg class="ol-ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVGI[k]}</svg>`;
+    const WIFI_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a3" d="M2 9a15 15 0 0 1 20 0"/><path class="a2" d="M5.5 12.5a10 10 0 0 1 13 0"/><path class="a1" d="M9 16a5 5 0 0 1 6 0"/><circle class="a0" cx="12" cy="19.5" r="1.1" fill="currentColor"/></svg>';
+    const CATS = [   /* key, label, icon, [accent, dark, soft], description — "g" starts a group in the side panel */
+        { g: 'Teach', k: 'class', t: 'Class & activities', ic: 'classes', c: ['#2563eb', '#1d4ed8', '#dbeafe'], d: 'Your classes, activities and publishing.' },
+        { k: 'acts', t: 'Activity panel', ic: 'acts', c: ['#ea580c', '#c2410c', '#ffedd5'], d: 'Create activities: types, random exercises and samples.' },
+        { k: 'present', t: 'Present', ic: 'present', c: ['#7c3aed', '#6d28d9', '#ede9fe'], d: 'Show a PDF, a presentation or a link on every student screen.' },
+        { k: 'texts', t: 'Texts', ic: 'texts', c: ['#db2777', '#be185d', '#fce7f3'], d: 'Messages, paragraphs, images and drawing on a live board.' },
+        { g: 'Students', k: 'live', t: 'Live students', ic: 'live', c: ['#059669', '#047857', '#d1fae5'], d: 'Who is in the class right now.' },
+        { k: 'grade', t: 'Grading', ic: 'grade', c: ['#d97706', '#b45309', '#fef3c7'], d: 'Answers, automatic marks and manual scores.' },
+        { k: 'log', t: 'Class log', ic: 'log', c: ['#475569', '#334155', '#e2e8f0'], d: 'Everything that happened in the class.' },
+        { k: 'screen', t: 'Student screen', ic: 'screen', c: ['#4f46e5', '#4338ca', '#e0e7ff'], d: 'Preview exactly what your students see.' },
+        { g: 'Setup', k: 'design', t: 'Design', ic: 'design', c: ['#c026d3', '#a21caf', '#fae8ff'], d: 'Colors and text size of the student screen.' },
+        { k: 'opts', t: 'Options', ic: 'opts', c: ['#0891b2', '#0e7490', '#cffafe'], d: 'Rules for answers, options and timers.' },
+        { k: 'other', t: 'Other settings', ic: 'other', c: ['#57534e', '#44403c', '#e7e5e4'], d: 'More settings (coming soon).' }
+    ];
+
+    /* mouse drag scrolling for strips and carousels (touch already scrolls natively) */
+    function dragScroll(el, onEnd) {
+        let down = false, sx = 0, sl = 0, moved = false;
+        const mv = e => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('drag'); } if (moved) el.scrollLeft = sl - dx; };
+        const end = () => { if (!down) return; down = false; el.classList.remove('drag'); if (moved && onEnd) onEnd(); };
+        el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; });
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+        el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+        return () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end); };
+    }
+    function makeCarousel(slides, clone, ms) {            /* rotates every few seconds; drag or swipe to move it by hand */
+        const n = slides.length, scr = h('div', { class: 'ol-car-scroll' }, slides.map(s => h('div', { class: 'ol-car-slide' }, s)), h('div', { class: 'ol-car-slide', 'aria-hidden': 'true' }, clone));
+        let idx = 0, last = 0, settle = 0;
+        const dots = slides.map((_, i) => h('button', { class: 'ol-car-dot', type: 'button', 'aria-label': 'Show panel ' + (i + 1), onclick: () => { last = Date.now(); go(i); } }));
+        const el = h('div', { class: 'ol-car', role: 'region', 'aria-label': 'Class information' }, scr, h('div', { class: 'ol-car-dots' }, dots));
+        const mark = () => dots.forEach((d, i) => d.classList.toggle('on', i === idx % n));
+        const go = i => { idx = i; scr.scrollTo({ left: i * scr.clientWidth, behavior: 'smooth' }); mark(); };
+        scr.addEventListener('scroll', () => {
+            clearTimeout(settle); settle = setTimeout(() => {
+                const i = Math.round(scr.scrollLeft / Math.max(1, scr.clientWidth));
+                if (i >= n) { scr.classList.add('drag'); scr.scrollLeft = 0; requestAnimationFrame(() => scr.classList.remove('drag')); idx = 0; } else idx = i; mark();
+            }, 110);
+        });
+        ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => scr.addEventListener(ev, () => { last = Date.now(); }, { passive: true }));
+        const off = dragScroll(scr, () => { last = Date.now(); go(Math.round(scr.scrollLeft / Math.max(1, scr.clientWidth))); });
+        const timer = setInterval(() => { if (document.hidden || Date.now() - last < 4500) return; go(idx + 1); }, ms);
+        mark(); return { el, go, stop: () => { clearInterval(timer); off(); } };
+    }
+
     function openTeacher() {
         snd('start'); S.classes = []; S.curClass = null; S.curAct = null; S.students = new Map(); S.log = []; S.texts = dc(DEF_TEXTS);
-        const root = h('div', { class: 'ol-teacher', role: 'main', 'aria-label': 'Teacher workspace' }); T = { root, leftTab: 'class', botTab: 'texts', sel: new Set(), stages: {} };
-        T.clock = h('b', {}, '--:--:--'); T.count = h('b', {}, '0'); T.code = h('b', {}, '------'); T.conn = h('b', { style: 'font-size:.85rem' }, 'Connecting…');
-        T.stateBtn = h('button', { class: 'ol-btn ok', type: 'button', onclick: toggleClass }, '▶ Start class');
-        const top = h('div', { class: 'ol-pan ol-top' }, h('div', { class: 'ol-brand' }, h('i', { html: ICON.wifi }), h('div', {}, h('b', {}, 'Online mode'), h('small', {}, 'Teacher · ' + esc(S.name)))),
-            h('div', { class: 'ol-chip' }, h('small', {}, 'Time'), T.clock), h('div', { class: 'ol-chip code' }, h('small', {}, 'Class code'), T.code),
-            h('div', { class: 'ol-chip' }, h('small', {}, 'Students online'), h('span', {}, h('span', { class: 'dot' }), T.count)), h('div', { class: 'ol-chip' }, h('small', {}, 'Server'), T.conn),
-            h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Copy the code', onclick: () => { const c = curClass(); if (!c) { toast('Create a class first'); return; } navigator.clipboard?.writeText(c.code).catch(() => { }); toast('Code ' + c.code + ' copied'); } }, '⧉ Copy'),
-            h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Link and QR code for phones', onclick: linkDialog }, '📲 Link / QR'),
-            h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Generate a new code', onclick: newCode }, '↻ New code'),
-            h('div', { class: 'sp' }),
-            h('button', { class: 'ol-btn', type: 'button', onclick: createClassDialog }, '＋ Create class'), h('button', { class: 'ol-btn', type: 'button', onclick: () => addActivityDialog() }, '＋ Add activity'), h('button', { class: 'ol-btn', type: 'button', title: 'Show a live whiteboard to your students', onclick: () => showScreen('board') }, '🖍 Whiteboard'), T.stateBtn,
-            h('button', { class: 'ol-btn olg', type: 'button', onclick: exitTeacher }, 'Exit'));
-        T.left = h('div', { class: 'ol-pan ol-left' }); T.right = h('div', { class: 'ol-pan ol-right' }); T.bottom = h('div', { class: 'ol-pan ol-bottom', style: 'grid-column:1/3' });
-        root.append(top, T.left, T.right, T.bottom); document.body.append(root);
-        const upd = () => { T.clock.textContent = fmtTime(Date.now()); }; upd(); clearInterval(clockT); clockT = setInterval(upd, 1000);
-        applyDesign(DEF_DESIGN); renderAll(); loadClasses();
+        const root = h('div', { class: 'ol-teacher', role: 'main', 'aria-label': 'Teacher workspace' }); T = { root, leftTab: 'class', sel: new Set(), stages: {}, nav: {}, cleanup: [] };
+        T.clock = h('b', {}, '--:--:--'); T.clock2 = h('b', {}, '--:--:--'); T.count = h('b', {}, '0'); T.code = h('b', { style: 'letter-spacing:.28em' }, '------');
+        T.stateBtn = h('button', { class: 'ol-act-b a-start', type: 'button', onclick: toggleClass });
+        /* brand: the Wi-Fi symbol animates while connecting and turns green when the server is reached */
+        T.wifi = h('div', { class: 'ol-wifi connecting', role: 'img', 'aria-label': 'Connecting to the server', title: 'Connecting to the server…', html: WIFI_SVG });
+        const brand = h('div', { class: 'ol-s-brand' }, T.wifi, h('div', { class: 'ol-s-t' }, h('b', {}, 'Online mode'), h('small', {}, 'Teacher · ' + esc(S.name))),
+            h('button', { class: 'ol-ib ol-exit', type: 'button', title: 'Exit online mode', 'aria-label': 'Exit online mode', onclick: exitTeacher, html: ico('exit') }));
+        const bAct = (cls, icon, label, tip, fn) => h('button', { class: 'ol-act-b ' + cls, type: 'button', title: tip, onclick: fn, html: '<span class="ai">' + ico(icon) + '</span><span class="al">' + label + '</span>' });
+        const strip = h('div', { class: 'ol-strip', role: 'group', 'aria-label': 'Quick actions' }, bAct('a-create', 'plus', 'Create class', 'Create a new class', createClassDialog), bAct('a-add', 'acts', 'Add activity', 'Add an activity to the selected class', () => addActivityDialog()), T.stateBtn);
+        T.cleanup.push(dragScroll(strip));
+        /* categories */
+        const nav = h('nav', { class: 'ol-nav', 'aria-label': 'Categories' });
+        CATS.forEach(cat => {
+            if (cat.g) nav.append(h('div', { class: 'ol-nav-g' }, cat.g));
+            const b = h('button', { class: 'ol-nv', type: 'button', style: '--c:' + cat.c[0], title: cat.d, onclick: () => { T.leftTab = cat.k; renderLeft(); } }, h('span', { class: 'ni', html: ico(cat.ic) }), h('span', { class: 'nt' }, cat.t), h('span', { class: 'nb', style: 'display:none' }));
+            T.nav[cat.k] = b; nav.append(b);
+        });
+        /* information carousel: time · class code (+ copy, link/QR, new code) · students online */
+        const copyCode = () => { const c = curClass(); if (!c) { toast('Create a class first'); return; } navigator.clipboard?.writeText(c.code).catch(() => { }); toast('Code ' + c.code + ' copied'); };
+        const ib = (k, tip, fn) => h('button', { class: 'ol-ib', type: 'button', title: tip, 'aria-label': tip, onclick: fn, html: ico(k) });
+        const slide = (label, val, extra) => h('div', { class: 'ol-st' }, h('div', { class: 'ol-sv' }, h('small', {}, label), val), extra || null);
+        const car = makeCarousel([slide('Time', T.clock), slide('Class code', T.code, h('div', { class: 'ol-ibs' }, ib('copy', 'Copy the class code', copyCode), ib('qr', 'Link and QR code for phones', linkDialog), ib('refresh', 'Generate a new code', newCode))), slide('Students online', h('span', {}, h('span', { class: 'dot' }), T.count))], slide('Time', T.clock2), 3000);
+        T.cleanup.push(car.stop);
+        T.main = h('section', { class: 'ol-main', 'aria-label': 'Content' }); T.side = h('aside', { class: 'ol-side', 'aria-label': 'Teacher panel' }, brand, strip, nav, car.el);
+        root.append(T.main, T.side); document.body.append(root);
+        const upd = () => { const t = fmtTime(Date.now()); T.clock.textContent = t; T.clock2.textContent = t; }; upd(); clearInterval(clockT); clockT = setInterval(upd, 1000);
+        applyDesign(DEF_DESIGN); updStateBtn(); renderAll(); loadClasses();
     }
+    function markNav() {
+        if (!T) return; const c = curClass(), on = [...S.students.values()].filter(s => s.online).length, sc = c && isLive(c) && c.screen;
+        CATS.forEach(cat => {
+            const b = T.nav[cat.k]; if (!b) return; b.classList.toggle('on', T.leftTab === cat.k); const nb = b.querySelector('.nb'); let t = '';
+            if (cat.k === 'live' && on) t = String(on); else if (cat.k === 'present' && sc && (sc.mode === 'pdf' || sc.mode === 'link')) t = 'LIVE'; else if (cat.k === 'texts' && sc && sc.mode === 'board') t = 'LIVE'; else if (cat.k === 'class' && c && isLive(c)) t = 'LIVE';
+            nb.textContent = t; nb.style.display = t ? '' : 'none';
+        });
+    }
+    function mainHeader(cat, c0) {
+        return h('header', { class: 'ol-mh' }, h('span', { class: 'ol-mh-ic', html: ico(cat.ic) }), h('div', { class: 'ol-mh-t' }, h('h2', {}, cat.t), h('small', {}, cat.d)), h('div', { class: 'sp' }),
+            c0 ? h('span', { class: 'ol-mh-cls' }, h('span', {}, esc(c0.name)), isLive(c0) ? h('i', { class: 'ol-pill on' }, 'LIVE') : null) : null);
+    }
+
+    /* ----- Texts: messages + the live board (paragraphs, images, drawing, every Whiteboard tool) ----- */
+    function textsPanel(c) {
+        if (T.textsEl && T.textsFor === c.id) { T.updShare && T.updShare(); return T.textsEl; }
+        const st = ensureStage('board'), tools = stageToolbar(st), pushLook = () => { applyDesign(c.design); saveMeta(c); };
+        const msgs = h('details', { class: 'ol-card2 ol-det2' }, h('summary', {}, h('b', {}, 'Messages'), h('small', {}, ' Welcome line and footer line around every activity on the student screen')),
+            h('div', { class: 'ol-grid2' }, h('label', { class: 'ol-field' }, 'Welcome message', h('input', { type: 'text', maxlength: 120, value: c.texts.welcome, oninput: e => { c.texts.welcome = e.target.value; pushLook(); } })),
+                h('label', { class: 'ol-field' }, 'Footer text', h('input', { type: 'text', maxlength: 120, value: c.texts.footer, placeholder: 'e.g. Good luck!', oninput: e => { c.texts.footer = e.target.value; pushLook(); } }))));
+        const pill = h('span', { class: 'ol-pill off' }, 'Only you can see this'), shareBtn = h('button', { class: 'ol-btn sm', type: 'button' }, '📡 Show to students');
+        const fullBtn = h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Open the board full screen', onclick: () => openStage(st, 'Board') }, '⛶ Full screen'), pngBtn = h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Download the board as an image', onclick: () => st.exportPng() }, '💾 Save PNG');
+        const upd = () => { const sh = isSharing(st); pill.className = 'ol-pill ' + (sh ? 'on' : 'off'); pill.textContent = sh ? 'LIVE to students' : 'Only you can see this'; shareBtn.textContent = sh ? '⏹ Stop sharing' : '📡 Show to students'; shareBtn.onclick = sh ? stopShare : () => showScreen('board', null, { inline: true }); };
+        const home = h('div', { class: 'ol-bd-c' }, st.el); T.boardHome = home;
+        const head = h('div', { class: 'ol-bd-h' }, h('b', {}, 'Board'), pill, h('div', { class: 'sp' }), pngBtn, fullBtn, shareBtn);
+        const wrap = h('div', { class: 'ol-texts' }, msgs, h('div', { class: 'ol-card2 ol-board' }, head, tools.el, home, h('p', { class: 'ol-hint', style: 'margin:8px 2px 0' }, 'Pencil, shapes, algebra tiles, text paragraphs (font, size, style, card) and images. Select an object to move it, resize it from the blue corner, or edit its text with a double click. Your board is kept in this browser for each class.')));
+        T.textsEl = wrap; T.textsFor = c.id; T.updShare = upd; T.reboundTools = () => { st.onSel = tools.sync; st.onTool = tools.setTool; tools.sync(); tools.setTool(st.tool); }; upd(); return wrap;
+    }
+    function designPanel(body, c) {
+        const prev = h('div', { class: 'ol-prev' }), drawPrev = () => { prev.innerHTML = ''; prev.append(phone({ className: c.name }, actById(S.curAct), false)); }; T.drawPrev = drawPrev;
+        const pushLook = () => { applyDesign(c.design); saveMeta(c); drawPrev(); };
+        const sw = (key, list) => h('div', { class: 'ol-swatches' }, list.map(col => h('button', { class: 'ol-sw' + (c.design[key] === col ? ' on' : ''), type: 'button', style: 'background:' + col, title: col, 'aria-label': col, onclick: e => { c.design[key] = col; pushLook(); e.currentTarget.parentNode.querySelectorAll('.ol-sw').forEach(b => b.classList.toggle('on', b === e.currentTarget)); } })));
+        body.append(h('div', { class: 'ol-split' }, h('div', { class: 'ol-card2' }, h('div', { class: 'ol-c2h' }, h('b', {}, 'Student screen look'), h('small', {}, 'Saved with the class. The preview updates as you choose.')),
+            h('div', { class: 'ol-form', style: 'margin:0' }, h('div', { class: 'ol-field' }, 'Accent color', sw('ac', ['#b91c1c', '#2563eb', '#059669', '#7c3aed', '#ea580c', '#0891b2'])), h('div', { class: 'ol-field' }, 'Background', sw('bg', ['#f8fafc', '#fef3c7', '#ecfdf5', '#eff6ff', '#fdf2f8', '#0f172a'])),
+                h('label', { class: 'ol-field' }, 'Text size (' + c.design.fs + ' px)', h('input', { type: 'range', min: 12, max: 22, value: c.design.fs, oninput: e => { c.design.fs = +e.target.value; pushLook(); e.target.parentNode.firstChild.textContent = 'Text size (' + c.design.fs + ' px)'; } })))), prev)); drawPrev();
+    }
+    function screenPanel(body, c) {
+        const acts = c.acts.filter(a => a.type !== 'pdf' && a.type !== 'link'), a = actById(S.curAct), idx = acts.findIndex(x => x.id === S.curAct);
+        const go = d => { if (!acts.length) return; S.curAct = acts[(Math.max(0, idx) + d + acts.length) % acts.length].id; renderLeft(); };
+        const sel = h('select', { class: 'ol-ts big', 'aria-label': 'Activity to preview', onchange: e => { S.curAct = e.target.value; renderLeft(); } }, acts.length ? acts.map(x => h('option', { value: x.id }, TYPES[x.type][0] + '  ' + esc(x.title))) : h('option', {}, 'No activities yet'));
+        if (idx >= 0) sel.value = S.curAct;
+        const live = liveIds(c).map(id => actById(id)).filter(Boolean), sc = c.screen && isLive(c) ? c.screen : null;
+        body.append(h('div', { class: 'ol-split scr' }, h('div', { class: 'ol-card2' }, h('div', { class: 'ol-c2h' }, h('b', {}, 'Preview'), h('small', {}, 'Choose an activity to see it as your students will.')),
+            h('div', { class: 'ol-sa' }, h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => go(-1), 'aria-label': 'Previous activity' }, '‹'), sel, h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => go(1), 'aria-label': 'Next activity' }, '›')),
+            h('div', { class: 'ol-now' }, h('small', {}, 'Right now on student screens'), sc ? h('div', { class: 'ol-chip2' }, '🖥 Sharing: ' + esc(sc.title || sc.mode)) : null,
+                live.length ? live.map(x => h('div', { class: 'ol-chip2' }, TYPES[x.type][0] + ' ' + esc(x.title))) : (sc ? null : h('div', { class: 'ol-hint' }, isLive(c) ? 'No activity published yet.' : 'The class is not live. Press “Start class”.')))),
+            h('div', { class: 'ol-prev' }, phone({ className: c.name }, a, false))));
+    }
+    const TYPE_DESC = { mc: 'One correct answer among several options.', tf: 'True or false.', open: 'A written answer that you grade by hand.', info: 'A text or instructions, with no answer.', tiles: 'Algebra tiles, equation balance or function graph.', pdf: 'Upload a PDF (or a presentation exported as PDF).', link: 'Show a presentation or web page link.' };
+    function actsPanel(body) {
+        body.append(h('div', { class: 'ol-tpls' }, Object.entries(TYPES).map(([k, [ic, nm]]) => h('button', { class: 'ol-tpl', type: 'button', onclick: () => addActivityDialog(k) }, h('b', {}, ic), h('span', {}, h('i', {}, nm), h('small', {}, TYPE_DESC[k] || '')))),
+            h('button', { class: 'ol-tpl', type: 'button', title: 'Random tile exercises by level and operation', onclick: randomDialog }, h('b', {}, '🎲'), h('span', {}, h('i', {}, 'Random exercises'), h('small', {}, 'Tiles, equations and functions by level and operation.'))),
+            h('button', { class: 'ol-tpl', type: 'button', onclick: addSamples }, h('b', {}, '🧪'), h('span', {}, h('i', {}, 'Add ' + SAMPLES.length + ' sample activities'), h('small', {}, 'Ready-made activities to test the class.')))));
+    }
+    function otherPanel(body) { body.append(h('div', { class: 'ol-card2' }, h('p', { class: 'ol-hint', style: 'margin:0' }, 'Reserved for future settings: rooms, groups, time limits and saved class templates. Class data is stored in your Supabase project.'))); }
+
     async function exitTeacher() {
-        closeStage(); clearInterval(clockT); clearTimeout(metaT); unsubT(); T?.root.remove(); T = null; S.role = null; snd('close');
+        closeStage(); (T ? T.cleanup : []).forEach(f => { try { f(); } catch (e) { /* ignore */ } }); clearInterval(clockT); clearTimeout(metaT); unsubT(); T?.root.remove(); T = null; S.role = null; snd('close');
         try { if (sbT) await sbT.auth.signOut(); } catch (e) { /* ignore */ } sbT = null;
     }
     function unsubT() { if (chT && sbT) sbT.removeChannel(chT); chT = null; }
-    function setConnT(ok) { if (T) { T.conn.textContent = ok ? 'Connected' : 'Reconnecting…'; T.conn.style.color = ok ? '#86efac' : '#fde68a'; } }
-    function updStateBtn() { if (!T) return; const live = isLive(curClass()); T.stateBtn.textContent = live ? '■ End class' : '▶ Start class'; T.stateBtn.classList.toggle('ok', !live); }
+    function setConnT(ok) { if (!T || !T.wifi) return; T.wifi.className = 'ol-wifi ' + (ok ? 'ok' : 'bad'); const m = ok ? 'Connected to the server' : 'Reconnecting to the server…'; T.wifi.title = m; T.wifi.setAttribute('aria-label', m); }
+    function updStateBtn() { if (!T) return; const live = isLive(curClass()); T.stateBtn.className = 'ol-act-b ' + (live ? 'a-end' : 'a-start'); T.stateBtn.title = live ? 'End the class' : 'Start the class'; T.stateBtn.innerHTML = '<span class="ai">' + ico(live ? 'stop' : 'play') + '</span><span class="al">' + (live ? 'End class' : 'Start class') + '</span>'; }
 
     async function loadClasses() {
         try {
@@ -11388,7 +11632,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     async function selectClass(id, act) {
         const c = S.classes.find(x => x.id === id); if (!c || !T) return;
-        if (S.curClass !== id) { T.stages = {}; T.sel = new Set(); closeStage(); }
+        if (S.curClass !== id) { T.stages = {}; T.sel = new Set(); T.textsEl = null; T.boardHome = null; closeStage(); }
         S.curClass = id; S.curAct = act !== undefined ? act : (c.acts.some(a => a.id === S.curAct) ? S.curAct : (c.acts[0] ? c.acts[0].id : null));
         S.texts = c.texts; applyDesign(c.design); T.code.textContent = c.code; updStateBtn();
         S.students = new Map(); S.log = []; renderAll();
@@ -11459,8 +11703,8 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     }
     function saveMeta(c) { clearTimeout(metaT); metaT = setTimeout(async () => { const { error } = await sbT.from('classes').update({ texts: c.texts, design: c.design, opts: c.opts }).eq('id', c.id); if (error) fail(error); }, 600); }
 
-    function refresh() { if (!T) return; T.count.textContent = [...S.students.values()].filter(s => s.online).length; renderLeft(); }
-    function renderAll() { if (!T) return; refresh(); renderRight(); renderBottom(); }
+    function refresh() { if (!T) return; T.count.textContent = [...S.students.values()].filter(s => s.online).length; markNav(); if (T.leftTab === 'texts' && T.textsEl && T.textsFor === S.curClass) { if (T.updShare) T.updShare(); } else renderLeft(); }
+    function renderAll() { if (!T) return; refresh(); }
 
     const answerText = (a, v) => !a ? String(v) : (a.type === 'mc' ? (a.options[v] ?? v) : a.type === 'tf' ? (v === 0 ? 'True' : 'False') : a.type === 'tiles' ? tilesAnswerText(a, v) : String(v));
     const isAuto = a => a && (a.type === 'mc' || a.type === 'tf' || (a.type === 'tiles' && tilesChoices(a).length >= 2));
@@ -11490,18 +11734,17 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     /* ----- left: teacher zone ----- */
     function renderLeft() {
         if (!T) return;
-        const tabs = [['class', '📚 Class & activities'], ['present', '🖥 Present'], ['live', '👥 Live students'], ['grade', '📝 Grading'], ['log', '🧾 Class log'], ['opts', '⚙️ Options']];
-        const keepScroll = T.left.querySelector('.ol-body')?.scrollTop || 0;
-        T.left.innerHTML = ''; T.left.append(h('div', { class: 'ol-tabs', role: 'tablist' }, tabs.map(([k, t]) => h('button', { class: 'ol-tab' + (T.leftTab === k ? ' on' : ''), type: 'button', role: 'tab', onclick: () => { T.leftTab = k; renderLeft(); } }, t))));
-        const body = h('div', { class: 'ol-body' }); T.left.append(body);
-        const c0 = curClass();
+        const cat = CATS.find(x => x.k === T.leftTab) || CATS[0]; T.leftTab = cat.k; T.drawPrev = null; const c0 = curClass();
+        const keepScroll = T.main.querySelector('.ol-body')?.scrollTop || 0;
+        T.main.style.setProperty('--cat', cat.c[0]); T.main.style.setProperty('--cat-dk', cat.c[1]); T.main.style.setProperty('--cat-soft', cat.c[2]); T.main.dataset.cat = cat.k;
+        T.main.innerHTML = ''; T.main.append(mainHeader(cat, c0)); const body = h('div', { class: 'ol-body' }); T.main.append(body); markNav();
         if (T.leftTab === 'class') {
             if (!S.classes.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'No classes yet'), 'Press “＋ Create class” to create a space where you can show activities. Your classes, students and answers are saved in your Supabase database.',
                 h('div', { class: 'ol-sa', style: 'justify-content:center;margin-top:14px' }, h('button', { class: 'ol-btn sm', type: 'button', onclick: createClassDialog }, '＋ Create class'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: addSamples }, '🧪 Create a demo class with sample activities'))));
-            else body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:12px' }, h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Adds ' + SAMPLES.length + ' ready-made test activities to the selected class', onclick: addSamples }, '🧪 Add sample activities')));
+            else body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:12px' }, h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Adds ' + SAMPLES.length + ' ready-made test activities to the selected class', onclick: addSamples }, '🧪 Add sample activities'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: randomDialog }, '🎲 Random exercises')));
             S.classes.forEach(c => {
                 const box = h('div', { class: 'ol-class' + (c.id === S.curClass ? ' on' : '') });
-                box.append(h('div', { class: 'ol-class-h', onclick: () => selectClass(c.id) }, h('span', {}, '📚'), h('b', {}, esc(c.name)), isLive(c) && h('span', { class: 'ol-pill on' }, 'LIVE'), h('small', { style: 'color:#fca5a5;font-family:ui-monospace,monospace;letter-spacing:.15em' }, c.code), h('small', { style: 'color:#94a3b8' }, c.acts.length + ' activit' + (c.acts.length === 1 ? 'y' : 'ies')),
+                box.append(h('div', { class: 'ol-class-h', onclick: () => selectClass(c.id) }, h('span', {}, '📚'), h('b', {}, esc(c.name)), isLive(c) && h('span', { class: 'ol-pill on' }, 'LIVE'), h('small', { style: 'color:var(--cat-dk);font-family:ui-monospace,monospace;letter-spacing:.15em;font-weight:800' }, c.code), h('small', { style: 'color:#64748b' }, c.acts.length + ' activit' + (c.acts.length === 1 ? 'y' : 'ies')),
                     h('button', { class: 'ol-btn sm', type: 'button', onclick: e => { e.stopPropagation(); selectClass(c.id).then(() => addActivityDialog()); } }, '＋ Activity'),
                     h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Delete class', onclick: e => { e.stopPropagation(); deleteClass(c); } }, '🗑')));
                 const qs = c.acts.filter(a => a.type !== 'pdf' && a.type !== 'link');
@@ -11515,7 +11758,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                     box.append(h('div', { class: 'ol-act' + (S.curAct === a.id ? ' on' : '') + ((live || shown) ? ' live' : '') },
                         res ? h('span', { style: 'width:18px;flex:none' }) : h('input', { type: 'checkbox', class: 'ol-ck', title: 'Tick several activities and press “Publish selected”', checked: T.sel.has(a.id) ? true : null, onchange: e => { if (e.target.checked) T.sel.add(a.id); else T.sel.delete(a.id); renderLeft(); } }),
                         h('span', { class: 'ic' }, TYPES[a.type][0]), h('div', { class: 'ol-tt' }, h('b', {}, esc(a.title)), h('small', {}, TYPES[a.type][1] + (res ? '' : ' · ' + a.points + ' pt') + (live ? ' · LIVE' : '') + (shown ? ' · SHOWING' : ''))),
-                        res ? null : h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => selectClass(c.id, a.id) }, '👁 Preview'),
+                        res ? null : h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => { T.leftTab = 'screen'; selectClass(c.id, a.id); } }, '👁 Preview'),
                         res ? h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen(a.type, a) }, shown ? '📺 Showing' : '📺 Show') : h('button', { class: 'ol-btn sm', type: 'button', onclick: () => publish(a, c) }, live ? '⏹ Stop' : '📡 Publish'),
                         h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Delete', onclick: () => deleteActivity(c, a) }, '🗑')));
                 });
@@ -11525,17 +11768,17 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'No class selected'), 'Create or select a class first.'));
         } else if (T.leftTab === 'present') {
             const sc = c0.screen, res = c0.acts.filter(a => a.type === 'pdf' || a.type === 'link');
-            body.append(h('p', { class: 'ol-hint', style: 'margin:0 0 10px' }, 'Show a PDF, a presentation link or a whiteboard on every student screen. They see what you do in real time. For PowerPoint: File ▸ Export ▸ PDF, then upload that PDF.'));
+            body.append(h('p', { class: 'ol-hint', style: 'margin:0 0 10px' }, 'Show a PDF or a presentation link on every student screen. They see what you do in real time. For PowerPoint: File ▸ Export ▸ PDF, then upload that PDF. The board for writing, images and drawing is now in “Texts”.'));
             if (sc && sc.mode && isLive(c0)) body.append(h('div', { class: 'ol-act live', style: 'border:1px solid rgba(34,197,94,.45);border-radius:12px;margin-bottom:12px' }, h('span', { class: 'ic' }, '🖥'), h('div', { class: 'ol-tt' }, h('b', {}, 'Sharing now: ' + esc(sc.title || sc.mode)), h('small', {}, 'Your students are seeing this')),
                 sc.mode !== 'link' ? h('button', { class: 'ol-btn sm', type: 'button', onclick: resumeStage }, '↗ Open') : null, h('button', { class: 'ol-btn olg sm', type: 'button', onclick: stopShare }, '⏹ Stop sharing')));
-            body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:12px' }, h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen('board') }, '🖍 Whiteboard'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('pdf') }, '＋ PDF / presentation'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('link') }, '＋ Link')));
+            body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:12px' }, h('button', { class: 'ol-btn sm', type: 'button', onclick: () => addActivityDialog('pdf') }, '＋ PDF / presentation'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: () => addActivityDialog('link') }, '＋ Link')));
             body.append(h('label', { class: 'ol-tgl', style: 'margin-bottom:12px' }, h('span', {}, 'Let students download PDFs', h('small', {}, 'They keep the PDF on their phone and can work in the laboratory. This shows or hides the button.')), h('input', { type: 'checkbox', checked: c0.opts.allowDownload !== false ? true : null, onchange: e => setDownloadAllowed(c0, e.target.checked) })));
             if (!res.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'No PDFs or links yet'), 'Upload a PDF or paste a presentation link. They stay saved in this class.'));
             res.forEach(a => body.append(h('div', { class: 'ol-act' }, h('span', { class: 'ic' }, TYPES[a.type][0]), h('div', { class: 'ol-tt' }, h('b', {}, esc(a.title)), h('small', {}, TYPES[a.type][1])),
                 h('button', { class: 'ol-btn sm', type: 'button', onclick: () => showScreen(a.type, a) }, '📺 Show'), h('button', { class: 'ol-btn olg sm', type: 'button', title: 'Delete', onclick: () => deleteActivity(c0, a) }, '🗑'))));
         } else if (T.leftTab === 'live') {
             const rows = [...S.students.values()];
-            if (!rows.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'Waiting for students'), 'Share the code ', h('b', { style: 'display:inline;color:#fecaca;letter-spacing:.2em' }, c0.code), ' (or the link / QR from “📲 Link / QR”). Their names and answers appear here in real time.'));
+            if (!rows.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'Waiting for students'), 'Share the code ', h('b', { style: 'display:inline;color:var(--cat-dk);letter-spacing:.2em' }, c0.code), ' (or the link / QR from “📲 Link / QR”). Their names and answers appear here in real time.'));
             else body.append(h('table', { class: 'ol-tbl' }, h('thead', {}, h('tr', {}, ['Student', 'Status', 'Joined', 'Answers', 'Points', 'Last answer'].map(x => h('th', {}, x)))),
                 h('tbody', {}, rows.map(s => h('tr', {}, h('td', {}, '<b>' + esc(s.name) + '</b>'), h('td', {}, h('span', { class: 'ol-pill ' + (s.online ? 'on' : 'off') }, s.online ? 'Online' : 'Offline')), h('td', {}, fmtTime(s.joined)), h('td', {}, Object.keys(s.answers).length), h('td', {}, points(s)), h('td', {}, esc(lastAnswer(s))))))));
         } else if (T.leftTab === 'grade') {
@@ -11552,12 +11795,16 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             body.append(h('div', { class: 'ol-sa', style: 'margin-bottom:10px' }, h('button', { class: 'ol-btn olg sm', type: 'button', onclick: exportLog }, '⬇ Export log (CSV)'), h('button', { class: 'ol-btn olg sm', type: 'button', onclick: exportAnswers }, '⬇ Export answers (CSV)'), h('span', { class: 'ol-hint' }, 'Everything that happens in “' + esc(c0.name) + '” is recorded here automatically.')));
             if (!S.log.length) body.append(h('div', { class: 'ol-empty' }, h('b', {}, 'No events yet'), 'Joins, published activities, answers and scores will be listed here.'));
             else body.append(h('table', { class: 'ol-tbl' }, h('thead', {}, h('tr', {}, ['Time', 'Who', 'Event'].map(x => h('th', {}, x)))), h('tbody', {}, S.log.map(e => h('tr', {}, h('td', {}, fmtDT(e.created_at)), h('td', {}, esc(e.actor_name || '—') + (e.actor_role ? ' <small style="color:#94a3b8">(' + esc(e.actor_role) + ')</small>' : '')), h('td', {}, esc(evText(e))))))));
-        } else {
+        } else if (T.leftTab === 'opts') {
             const tg = (key, label, hint) => h('label', { class: 'ol-tgl' }, h('span', {}, label, h('small', {}, hint)), h('input', { type: 'checkbox', checked: c0.opts[key] ? true : null, onchange: e => { c0.opts[key] = e.target.checked; saveMeta(c0); } }));
             body.append(tg('showAnswers', 'Show correct answers after grading', 'Students see the solution once you close an activity.'), tg('late', 'Allow late answers', 'Students can answer after the activity changes.'), tg('shuffle', 'Shuffle the options', 'Different order for each student.'),
                 h('label', { class: 'ol-tgl' }, h('span', {}, 'Timer per activity (minutes)', h('small', {}, '0 means no limit.')), h('input', { class: 'ol-num', type: 'number', min: 0, max: 120, value: c0.opts.timer, onchange: e => { c0.opts.timer = +e.target.value || 0; saveMeta(c0); } })),
                 h('p', { class: 'ol-hint' }, 'These options are saved with the class in the database but are not applied to students yet.'));
-        }
+        } else if (T.leftTab === 'texts') { body.append(textsPanel(c0));
+        } else if (T.leftTab === 'design') { designPanel(body, c0);
+        } else if (T.leftTab === 'screen') { screenPanel(body, c0);
+        } else if (T.leftTab === 'acts') { actsPanel(body);
+        } else { otherPanel(body); }
         body.scrollTop = keepScroll;
     }
     async function saveScore(s, a, val) {
@@ -11565,31 +11812,9 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         const { error } = await sbT.from('answers').update({ score: n }).eq('student_id', s.sid).eq('activity_id', a.id); if (error) return fail(error); toast('Score saved'); refresh();
     }
 
-    /* ----- right: student screen simulator ----- */
-    function renderRight() {
-        if (!T) return; T.right.innerHTML = ''; const a = actById(S.curAct), c = curClass();
-        T.right.append(h('div', { class: 'ol-tabs' }, h('span', { class: 'ol-tab on' }, '📱 Student screen')), h('div', { class: 'ol-body' }, phone({ className: c ? c.name : 'Class' }, a, false), h('p', { class: 'ol-hint', style: 'margin-top:10px;text-align:center' }, 'This is a preview of what your students will see.')));
-    }
-
-    /* ----- bottom panel ----- */
-    function renderBottom() {
-        if (!T) return;
-        const tabs = [['texts', '🔤 Texts'], ['design', '🎨 Design'], ['acts', '🧩 Activity panel'], ['other', '🛠 Other settings']], c = curClass();
-        T.bottom.innerHTML = ''; T.bottom.append(h('div', { class: 'ol-tabs' }, tabs.map(([k, t]) => h('button', { class: 'ol-tab' + (T.botTab === k ? ' on' : ''), type: 'button', onclick: () => { T.botTab = k; renderBottom(); } }, t))));
-        const body = h('div', { class: 'ol-body' }); T.bottom.append(body);
-        if (!c && (T.botTab === 'texts' || T.botTab === 'design' || T.botTab === 'acts')) { body.append(h('p', { class: 'ol-hint' }, 'Create a class first: texts, design and activities are saved per class.')); return; }
-        const pushLook = () => { applyDesign(c.design); saveMeta(c); renderRight(); };
-        if (T.botTab === 'texts') {
-            body.append(h('div', { class: 'ol-grid2' }, h('label', { class: 'ol-field' }, 'Welcome message', h('input', { type: 'text', maxlength: 120, value: c.texts.welcome, oninput: e => { c.texts.welcome = e.target.value; pushLook(); } })), h('label', { class: 'ol-field' }, 'Footer text', h('input', { type: 'text', maxlength: 120, value: c.texts.footer, placeholder: 'e.g. Good luck!', oninput: e => { c.texts.footer = e.target.value; pushLook(); } }))));
-        } else if (T.botTab === 'design') {
-            const sw = (key, list) => h('div', { class: 'ol-swatches' }, list.map(col => h('button', { class: 'ol-sw' + (c.design[key] === col ? ' on' : ''), type: 'button', style: 'background:' + col, title: col, onclick: () => { c.design[key] = col; pushLook(); renderBottom(); } })));
-            body.append(h('div', { class: 'ol-grid2' }, h('div', { class: 'ol-field' }, 'Accent color', sw('ac', ['#b91c1c', '#2563eb', '#059669', '#7c3aed', '#ea580c', '#0891b2'])), h('div', { class: 'ol-field' }, 'Background', sw('bg', ['#f8fafc', '#fef3c7', '#ecfdf5', '#eff6ff', '#fdf2f8', '#0f172a'])), h('label', { class: 'ol-field' }, 'Text size (' + c.design.fs + ' px)', h('input', { type: 'range', min: 12, max: 22, value: c.design.fs, oninput: e => { c.design.fs = +e.target.value; pushLook(); e.target.parentNode.firstChild.textContent = 'Text size (' + c.design.fs + ' px)'; } }))));
-        } else if (T.botTab === 'acts') {
-            body.append(h('div', { class: 'ol-grid2' }, Object.entries(TYPES).map(([k, [ic, nm]]) => h('button', { class: 'ol-tpl', type: 'button', onclick: () => addActivityDialog(k) }, h('b', {}, ic), nm)), h('button', { class: 'ol-tpl', type: 'button', title: 'Random tile exercises by level and operation', onclick: randomDialog }, h('b', {}, '🎲'), 'Random exercises'), h('button', { class: 'ol-tpl', type: 'button', onclick: addSamples }, h('b', {}, '🧪'), 'Add ' + SAMPLES.length + ' sample activities')));
-        } else {
-            body.append(h('p', { class: 'ol-hint' }, 'Reserved for future settings: rooms, groups, time limits and saved class templates. Class data is stored in your Supabase project.'));
-        }
-    }
+    /* the student screen, texts, design and activity panels are categories of the main area (see renderLeft) */
+    function renderRight() { if (T && T.drawPrev) T.drawPrev(); }
+    function renderBottom() { /* kept for compatibility */ }
 
     /* ----- dialogs & data actions ----- */
     async function createClassRow(name) {
@@ -11689,9 +11914,37 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         openLayer(h('div', { class: 'ol-card ol-modal-in' }, xBtn(), h('div', { class: 'ol-kick' }, 'New activity · ' + esc(curClass().name)), h('h2', { class: 'ol-title' }, 'Add activity'), h('div', { class: 'ol-form' }, h('label', { class: 'ol-field' }, 'Type', typ), h('label', { class: 'ol-field' }, 'Title', title), textL, tilesBox, optBox, tfBox, fileBox, urlBox, ptsL, err, h('div', { class: 'ol-sa' }, bGo, bMore, h('button', { class: 'ol-btn olg', type: 'button', onclick: closeLayer }, 'Cancel'))))); title.focus();
     }
 
-    /* ===== 10 · stage: whiteboard / PDF shared live with the students ===== */
+    /* ===== 10 · stage: board / PDF shared live with the students ===== */
     const SW = 1600, SH = 900;
     const TILE = { x2: [150, 150, '#3b82f6', 'x²'], x: [150, 50, '#22c55e', 'x'], u: [50, 50, '#facc15', '1'], nx2: [150, 150, '#ef4444', '−x²'], nx: [150, 50, '#f87171', '−x'], nu: [50, 50, '#fb923c', '−1'] };
+    const PARA_FONTS = { sans: 'Inter,system-ui,sans-serif', serif: "Georgia,'Times New Roman',serif", mono: "'Courier New',ui-monospace,monospace", hand: "'Comic Sans MS','Comic Neue','Segoe Print',cursive", display: "Impact,'Arial Black',sans-serif", round: "'Trebuchet MS',Verdana,sans-serif" };
+    const PARA_FONT_NAMES = { sans: 'Sans', serif: 'Serif', mono: 'Mono', hand: 'Handwriting', display: 'Display', round: 'Rounded' };
+    const PARA_BGS = [['', 'No card'], ['#fef9c3', 'Yellow'], ['#dcfce7', 'Mint'], ['#e0f2fe', 'Sky'], ['#fce7f3', 'Rose'], ['#ffffff', 'White'], ['#1e293b', 'Dark']];
+    const PARA_SIZES = [24, 32, 40, 52, 64, 80, 100, 130];
+    const imgCache = new Map(), imgSubs = new Set();
+    function imgOf(o) {                                   /* images are loaded once and cached; stages redraw when they arrive */
+        const k = o.id + ':' + String(o.src || '').length; let r = imgCache.get(k);
+        if (!r) { r = { im: new Image(), ok: false, bad: false }; r.im.onload = () => { r.ok = true; imgSubs.forEach(f => f()); }; r.im.onerror = () => { r.bad = true; imgSubs.forEach(f => f()); }; r.im.src = o.src || ''; imgCache.set(k, r); }
+        return r;
+    }
+    const rrect = (g, x, y, w, hh, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, hh, r); else g.rect(x, y, w, hh); };
+    const paraFont = o => (o.i ? 'italic ' : '') + (o.b ? '700 ' : '500 ') + o.s + 'px ' + (PARA_FONTS[o.f] || PARA_FONTS.sans);
+    function paraLayout(g, o) {                           /* word wrap inside the paragraph width */
+        const pad = o.bg ? Math.round(o.s * .35) : 0, lh = Math.round(o.s * 1.3), w = Math.max(80, o.w || 760), inner = w - pad * 2, lines = [];
+        g.save(); g.font = paraFont(o);
+        String(o.txt || '').split('\n').forEach(par => {
+            if (!par.trim()) { lines.push(''); return; } let cur = '';
+            const put = word => {
+                for (;;) {
+                    const t = cur ? cur + ' ' + word : word; if (g.measureText(t).width <= inner) { cur = t; return; }
+                    if (cur) { lines.push(cur); cur = ''; continue; }
+                    let piece = ''; for (const ch of word) { if (piece && g.measureText(piece + ch).width > inner) { lines.push(piece); piece = ch; } else piece += ch; } cur = piece; return;
+                }
+            };
+            par.split(' ').forEach(put); lines.push(cur);
+        });
+        g.restore(); return { lines, pad, lh, w, h: Math.max(1, lines.length) * lh + pad * 2 };
+    }
     function drawObj(g, o) {
         g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = o.c || '#111827'; g.lineWidth = o.w || 4;
         const t = o.t, a = o.a;
@@ -11705,7 +11958,20 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         else if (t === 'ellipse') { g.beginPath(); g.ellipse((a[0] + a[2]) / 2, (a[1] + a[3]) / 2, Math.abs(a[2] - a[0]) / 2, Math.abs(a[3] - a[1]) / 2, 0, 0, 7); g.stroke(); }
         else if (t === 'tri') { g.beginPath(); g.moveTo((a[0] + a[2]) / 2, a[1]); g.lineTo(a[2], a[3]); g.lineTo(a[0], a[3]); g.closePath(); g.stroke(); }
         else if (t === 'text') { g.font = '700 ' + o.s + 'px Inter,system-ui,sans-serif'; g.fillText(o.txt, o.x, o.y); }
-        else if (t === 'tile') {
+        else if (t === 'para') {
+            const L = paraLayout(g, o); g.font = paraFont(o); g.textBaseline = 'top'; g.textAlign = 'left';
+            if (o.bg) { g.fillStyle = o.bg; rrect(g, o.x, o.y, L.w, L.h, 18); g.fill(); g.fillStyle = o.c || '#111827'; }
+            const al = o.al || 'left';
+            L.lines.forEach((ln, i) => {
+                const y = o.y + L.pad + i * L.lh + (L.lh - o.s) / 2 - o.s * .06, w = g.measureText(ln).width;
+                const x = al === 'center' ? o.x + (L.w - w) / 2 : al === 'right' ? o.x + L.w - L.pad - w : o.x + L.pad;
+                g.fillText(ln, x, y); if (o.u && ln) g.fillRect(x, y + o.s * 1.04, w, Math.max(2, o.s * .06));
+            });
+        } else if (t === 'img') {
+            const r = imgOf(o);
+            if (r.ok) g.drawImage(r.im, o.x, o.y, o.w, o.h);
+            else { g.fillStyle = '#e2e8f0'; g.fillRect(o.x, o.y, o.w, o.h); g.fillStyle = '#64748b'; g.font = '600 30px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(r.bad ? 'Image unavailable' : 'Loading image…', o.x + o.w / 2, o.y + o.h / 2); }
+        } else if (t === 'tile') {
             const d = TILE[o.k]; if (d) {
                 g.fillStyle = d[2]; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); if (g.roundRect) g.roundRect(o.x - d[0] / 2, o.y - d[1] / 2, d[0], d[1], 8); else g.rect(o.x - d[0] / 2, o.y - d[1] / 2, d[0], d[1]); g.fill(); g.stroke();
                 g.fillStyle = o.k === 'u' ? '#1e293b' : '#fff'; g.font = '800 ' + Math.round(Math.min(d[0], d[1]) * .5) + 'px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(d[3], o.x, o.y + 2);
@@ -11717,20 +11983,42 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         if (o.p) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < o.p.length; i += 2) { x0 = Math.min(x0, o.p[i]); x1 = Math.max(x1, o.p[i]); y0 = Math.min(y0, o.p[i + 1]); y1 = Math.max(y1, o.p[i + 1]); } return [x0, y0, x1, y1]; }
         if (o.a) return [Math.min(o.a[0], o.a[2]), Math.min(o.a[1], o.a[3]), Math.max(o.a[0], o.a[2]), Math.max(o.a[1], o.a[3])];
         if (o.t === 'text') { g.font = '700 ' + o.s + 'px Inter,system-ui,sans-serif'; return [o.x, o.y - o.s, o.x + g.measureText(o.txt).width, o.y + o.s * .25]; }
+        if (o.t === 'para') { const L = paraLayout(g, o); return [o.x, o.y, o.x + L.w, o.y + L.h]; }
+        if (o.t === 'img') return [o.x, o.y, o.x + o.w, o.y + o.h];
         const d = TILE[o.k] || [50, 50]; return [o.x - d[0] / 2, o.y - d[1] / 2, o.x + d[0] / 2, o.y + d[1] / 2];
+    }
+    const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('image')); im.src = src; });
+    async function imageFromFile(file) {                  /* shrink and compress so that the message fits the Realtime limit (256 KB) */
+        const url = URL.createObjectURL(file); let im; try { im = await loadImg(url); } finally { URL.revokeObjectURL(url); }
+        const nw = im.naturalWidth || 800, nh = im.naturalHeight || 600; let side = 1100, q = .82;
+        for (let i = 0; i < 7; i++) {
+            const k = Math.min(1, side / Math.max(nw, nh)), cw = Math.max(1, Math.round(nw * k)), ch = Math.max(1, Math.round(nh * k)), cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+            const g = cv.getContext('2d'), png = i === 0 && file.type === 'image/png'; if (!png) { g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); } g.drawImage(im, 0, 0, cw, ch);
+            const d = cv.toDataURL(png ? 'image/png' : 'image/jpeg', q); if (d.length < 175000) return { src: d, w: cw, h: ch };
+            side *= .8; q = Math.max(.5, q - .07);
+        }
+        throw new Error('too big');
     }
 
     /* One stage = a 16:9 board. Mode "board": plain / grid / dark background. Mode "pdf": a PDF page as background (objects belong to a page).
        The teacher's stage is editable and broadcasts every change; the students' stage only applies the messages. */
     function makeStage(edit, send) {
-        const st = { edit, mode: 'board', bg: 'white', page: 1, pages: 0, url: null, doc: null, err: false, objs: [], tool: 'pen', color: '#111827', size: 4, undo: [] };
+        const st = { edit, mode: 'board', bg: 'white', page: 1, pages: 0, url: null, doc: null, err: false, objs: [], tool: 'pen', color: '#111827', size: 4, undo: [], sel: null, fmt: { f: 'sans', s: 52, b: 0, i: 0, u: 0, al: 'left', bg: '', w: 760 } };
         const cvB = h('canvas', { width: SW, height: SH }), cvF = h('canvas', { width: SW, height: SH }), wrap = h('div', { class: 'ol-cvwrap' }, cvB, cvF);
         const gB = cvB.getContext('2d'), gF = cvF.getContext('2d'); st.el = wrap; st.cv = cvF;
         let rF = 0, rB = 0, tok = 0, cur = null, drag = null, lastSend = 0;
         const pg = () => st.mode === 'pdf' ? st.page : 0, vis = o => (o.g || 0) === pg();
+        const selObj = () => st.sel ? (st.objs.find(z => z.id === st.sel && vis(z)) || null) : null; st.selObj = selObj;
 
-        st.drawF = () => { if (!rF) rF = requestAnimationFrame(() => { rF = 0; gF.clearRect(0, 0, SW, SH); st.objs.forEach(o => { if (vis(o)) drawObj(gF, o); }); }); };
+        const drawSel = () => {
+            const o = edit && selObj(); if (!o) return; const b = bbox(o, gF), big = o.t === 'img' || o.t === 'para';
+            gF.save(); gF.strokeStyle = '#3b82f6'; gF.lineWidth = 3; gF.setLineDash([12, 7]); gF.strokeRect(b[0] - 6, b[1] - 6, b[2] - b[0] + 12, b[3] - b[1] + 12); gF.setLineDash([]);
+            if (big) { gF.fillStyle = '#3b82f6'; gF.strokeStyle = '#fff'; gF.lineWidth = 3; gF.beginPath(); gF.rect(b[2] - 4, b[3] - 4, 24, 24); gF.fill(); gF.stroke(); }
+            gF.restore();
+        };
+        st.drawF = () => { if (!rF) rF = requestAnimationFrame(() => { rF = 0; gF.clearRect(0, 0, SW, SH); st.objs.forEach(o => { if (vis(o)) drawObj(gF, o); }); drawSel(); }); };
         st.drawB = () => { if (!rB) rB = requestAnimationFrame(() => { rB = 0; paintB(); }); };
+        imgSubs.add(() => st.drawF());
         async function paintB() {
             const my = ++tok; gB.fillStyle = st.mode === 'board' && st.bg === 'dark' ? '#0f172a' : '#ffffff'; gB.fillRect(0, 0, SW, SH);
             if (st.mode === 'board') { if (st.bg === 'grid') { gB.strokeStyle = '#cbd5e1'; gB.lineWidth = 1; gB.beginPath(); for (let x = 0; x <= SW; x += 50) { gB.moveTo(x, 0); gB.lineTo(x, SH); } for (let y = 0; y <= SH; y += 50) { gB.moveTo(0, y); gB.lineTo(SW, y); } gB.stroke(); } return; }
@@ -11748,21 +12036,29 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                 .catch(e => { console.error('[stage] pdf', e); st.err = true; st.drawB(); });
         };
         st.setZoom = z => { wrap.style.width = (z * 100) + '%'; wrap.style.maxWidth = z === 1 ? '' : 'none'; };
-        const up = o => { const i = st.objs.findIndex(z => z.id === o.id); if (i < 0) st.objs.push(o); else st.objs[i] = o; };
+        const move = (o, g) => Object.assign({}, o, { x: g.x, y: g.y, w: g.w, h: g.h });
+        const up = o => {                                  /* "ref" objects carry only the geometry of an image that is already known */
+            const i = st.objs.findIndex(z => z.id === o.id);
+            if (o.ref) { if (i >= 0) st.objs[i] = move(st.objs[i], o); else if (st._old && st._old.get(o.id)) st.objs.push(move(st._old.get(o.id), o)); return; }
+            if (i < 0) st.objs.push(o); else st.objs[i] = o;
+        };
         st.apply = m => {
             switch (m.k) {
-                case 'full': st.mode = m.m || 'board'; st.bg = m.bg || 'white'; st.page = m.page || 1; st.objs = (m.os || []).slice(); st.drawB(); if (st.onPage) st.onPage(); break;
+                case 'full': st._old = new Map(st.objs.map(o => [o.id, o])); setTimeout(() => { st._old = null; }, 4000); st.mode = m.m || 'board'; st.bg = m.bg || 'white'; st.page = m.page || 1; st.objs = []; (m.os || []).forEach(up); st.drawB(); if (st.onPage) st.onPage(); break;
                 case 'more': case 'sets': (m.os || []).forEach(up); break;
-                case 'del': st.objs = st.objs.filter(o => !(m.ids || []).includes(o.id)); break;
-                case 'clr': st.objs = st.objs.filter(o => (o.g || 0) !== m.g); break;
+                case 'del': st.objs = st.objs.filter(o => !(m.ids || []).includes(o.id)); if (st.sel && (m.ids || []).includes(st.sel)) st.sel = null; break;
+                case 'clr': st.objs = st.objs.filter(o => (o.g || 0) !== m.g); st.sel = null; break;
                 case 'pg': st.page = m.page; st.drawB(); if (st.onPage) st.onPage(); break;
                 case 'bg': st.bg = m.bg; st.drawB(); break;
+                case 'ord': { const ids = m.ids || [], by = new Map(st.objs.map(o => [o.id, o])), out = ids.map(id => by.get(id)).filter(Boolean); st.objs.forEach(o => { if (!ids.includes(o.id)) out.push(o); }); st.objs = out; break; }
             } st.drawF();
         };
-        st.fullMsgs = () => { /* everything a late joiner needs; split in chunks only when it is big */
-            const base = { k: 'full', m: st.mode, bg: st.bg, page: st.page }, os = st.objs.filter(o => o !== cur);
-            if (JSON.stringify(os).length < 150000) return [Object.assign(base, { os })];
-            const out = []; for (let i = 0; i < os.length; i += 30) out.push(i ? { k: 'more', os: os.slice(i, i + 30) } : Object.assign(base, { os: os.slice(0, 30) })); return out;
+        st.fullMsgs = light => {                           /* everything a late joiner needs, in messages under the size limit; "light" leaves the picture data out */
+            const base = { k: 'full', m: st.mode, bg: st.bg, page: st.page };
+            const os = st.objs.filter(o => o !== cur).map(o => (light && o.t === 'img') ? { id: o.id, t: 'img', x: o.x, y: o.y, w: o.w, h: o.h, g: o.g, ref: 1 } : o);
+            const chunks = []; let ch = [], size = 0;
+            os.forEach(o => { const n = JSON.stringify(o).length; if (ch.length && size + n > 170000) { chunks.push(ch); ch = []; size = 0; } ch.push(o); size += n; }); chunks.push(ch);
+            return chunks.map((c, i) => i ? { k: 'more', os: c } : Object.assign(base, { os: c }));
         };
 
         if (edit) {
@@ -11770,22 +12066,51 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             const pt = e => { const r = cvF.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * SW / r.width), Math.round((e.clientY - r.top) * SH / r.height)]; };
             const hit = (x, y) => { for (let i = st.objs.length - 1; i >= 0; i--) { const o = st.objs[i]; if (!vis(o) || o === cur) continue; const b = bbox(o, gF); if (x >= b[0] - 10 && x <= b[2] + 10 && y >= b[1] - 10 && y <= b[3] + 10) return o; } return null; };
             const erase = (x, y) => { const o = hit(x, y); if (o) { emit({ k: 'del', ids: [o.id] }); edited(); } };
-            const thr = o => { const n = performance.now(); if (n - lastSend > 130) { lastSend = n; send({ k: 'sets', os: [o] }); } };
-            const final = o => { send({ k: 'sets', os: [o] }); setTimeout(() => { if (st.objs.includes(o)) send({ k: 'sets', os: [o] }); }, 450); edited(); }; /* second copy covers a dropped message (never for an object deleted meanwhile) */
+            const lite = o => o.t === 'img' ? { id: o.id, t: 'img', x: o.x, y: o.y, w: o.w, h: o.h, g: o.g, ref: 1 } : o;
+            const thr = o => { const n = performance.now(); if (n - lastSend > 130) { lastSend = n; send({ k: 'sets', os: [lite(o)] }); } };
+            const final = o => { send({ k: 'sets', os: [o] }); setTimeout(() => { if (st.objs.includes(o)) send({ k: 'sets', os: [lite(o)] }); }, 450); edited(); }; /* a second copy covers a dropped message (never for an object deleted meanwhile) */
+            const clone = o => JSON.parse(JSON.stringify(o));
             cvF.style.touchAction = 'none';
-            const askText = (x, y) => {
-                const r = cvF.getBoundingClientRect(), sc = r.width / SW, size = st.size <= 3 ? 36 : st.size <= 6 ? 52 : 76; let done = false;
-                const inp = h('input', { type: 'text', class: 'ol-cvtxt', maxlength: 80, style: 'left:' + (x * sc) + 'px;top:' + ((y - size) * sc) + 'px;font-size:' + (size * sc) + 'px;color:' + st.color });
-                const fin = ok => { if (done) return; done = true; const v = inp.value.trim(); inp.remove(); if (ok && v) { const o = { id: uuid(), t: 'text', c: st.color, s: size, x, y, txt: v, g: pg() }; st.undo.push(o.id); emit({ k: 'sets', os: [o] }); edited(); } };
-                inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') fin(true); else if (ev.key === 'Escape') fin(false); }); inp.addEventListener('blur', () => fin(true));
-                wrap.append(inp); setTimeout(() => inp.focus(), 40);
+            st.setSel = id => { st.sel = id || null; st.drawF(); if (st.onSel) st.onSel(selObj()); };
+
+            /* text paragraphs: a textarea sits on top of the board while you type */
+            let ed = null;
+            const closeEditor = commit => { if (ed) { const f = ed; ed = null; f(commit); } };
+            st.closeEditor = closeEditor;
+            const openEditor = (o, x, y) => {
+                closeEditor(true);
+                const r = cvF.getBoundingClientRect(), sc = r.width / SW, f = o || Object.assign({}, st.fmt, { c: st.color }), ox = o ? o.x : x, oy = o ? o.y : y;
+                const ta = h('textarea', { class: 'ol-cvta', rows: 2, placeholder: 'Type your text…  (Ctrl+Enter to finish)', 'aria-label': 'Text paragraph', spellcheck: 'true' }); ta.value = o ? o.txt : '';
+                const style = () => { const pad = f.bg ? Math.round(f.s * .35) : 0; ta.style.cssText = `left:${ox * sc}px;top:${oy * sc}px;width:${Math.max(80, f.w || 760) * sc}px;font-size:${f.s * sc}px;font-family:${PARA_FONTS[f.f] || PARA_FONTS.sans};font-weight:${f.b ? 700 : 500};font-style:${f.i ? 'italic' : 'normal'};text-decoration:${f.u ? 'underline' : 'none'};color:${f.c || '#111827'};text-align:${f.al || 'left'};background:${f.bg || 'rgba(255,255,255,.94)'};line-height:1.3;padding:${pad * sc}px`; ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight, f.s * 1.4 * sc) + 'px'; };
+                style(); ta.addEventListener('input', style);
+                const fin = ok => {
+                    const v = ta.value.replace(/\s+$/, ''); ta.remove(); if (!ok) { st.drawF(); return; }
+                    if (o) { if (!v.trim()) { emit({ k: 'del', ids: [o.id] }); st.setSel(null); } else if (v !== o.txt) { o.txt = v; emit({ k: 'sets', os: [o] }); } edited(); }
+                    else if (v.trim()) { const n = Object.assign({ id: uuid(), t: 'para', x: ox, y: oy, txt: v, g: pg() }, { f: st.fmt.f, s: st.fmt.s, b: st.fmt.b, i: st.fmt.i, u: st.fmt.u, al: st.fmt.al, bg: st.fmt.bg, w: st.fmt.w, c: st.color }); st.undo.push(n.id); emit({ k: 'sets', os: [n] }); edited(); st.setSel(n.id); }
+                    st.drawF();
+                };
+                ta.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closeEditor(false); } else if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); closeEditor(true); } });
+                ta.addEventListener('blur', () => setTimeout(() => closeEditor(true), 120));
+                wrap.append(ta); ed = fin; setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 30);
             };
+            st.editSel = () => { const o = selObj(); if (o && o.t === 'para') openEditor(o); };
+
             cvF.addEventListener('pointerdown', e => {
-                if (e.button > 0) return; const [x, y] = pt(e), t = st.tool; try { cvF.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
-                if (t === 'text') { askText(x, y); return; }
+                if (e.button > 0) return; closeEditor(true); const [x, y] = pt(e), t = st.tool; try { cvF.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+                if (t === 'text') { const o = hit(x, y); if (o && o.t === 'para') { st.setSel(o.id); openEditor(o); } else { st.setSel(null); openEditor(null, x, y); } return; }
                 if (t.startsWith('tile:')) { const o = { id: uuid(), t: 'tile', k: t.slice(5), x, y, g: pg() }; st.undo.push(o.id); emit({ k: 'sets', os: [o] }); edited(); return; }
-                if (t === 'select') { const o = hit(x, y); if (o) drag = { o, x, y, base: JSON.parse(JSON.stringify(o)) }; return; }
+                if (t === 'select') {
+                    const s = selObj();
+                    if (s && (s.t === 'img' || s.t === 'para')) { const b = bbox(s, gF); if (Math.abs(x - (b[2] + 8)) < 30 && Math.abs(y - (b[3] + 8)) < 30) { drag = { rs: true, o: s, x, y, base: clone(s), asp: s.w ? s.h / s.w : 1 }; return; } }
+                    const o = hit(x, y); st.setSel(o ? o.id : null);
+                    if (o) {
+                        const now = Date.now(); if (o.t === 'para' && st.lastClick && st.lastClick.id === o.id && now - st.lastClick.t < 380) { st.lastClick = null; openEditor(o); return; }
+                        st.lastClick = { id: o.id, t: now }; drag = { o, x, y, base: clone(o) };
+                    }
+                    return;
+                }
                 if (t === 'eraser') { drag = { er: true }; erase(x, y); return; }
+                st.setSel(null);
                 cur = (t === 'pen' || t === 'hl') ? { id: uuid(), t, c: st.color, w: st.size, g: pg(), p: [x, y] } : { id: uuid(), t, c: st.color, w: st.size, g: pg(), a: [x, y, x, y] };
                 st.objs.push(cur); st.drawF();
             });
@@ -11793,6 +12118,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                 if (!cur && !drag) return; const [x, y] = pt(e);
                 if (cur) { if (cur.p) { const L = cur.p.length; if (Math.hypot(x - cur.p[L - 2], y - cur.p[L - 1]) < 3) return; cur.p.push(x, y); } else { cur.a[2] = x; cur.a[3] = y; } st.drawF(); thr(cur); }
                 else if (drag.er) erase(x, y);
+                else if (drag.rs) { const o = drag.o, b = drag.base, dx = x - drag.x; if (o.t === 'img') { o.w = Math.max(40, Math.round(b.w + dx)); o.h = Math.round(o.w * drag.asp); } else o.w = Math.max(120, Math.round(b.w + dx)); st.drawF(); thr(o); }
                 else { const o = drag.o, b = drag.base, dx = x - drag.x, dy = y - drag.y; if (o.p) o.p = b.p.map((v, i) => v + (i % 2 ? dy : dx)); else if (o.a) o.a = b.a.map((v, i) => v + (i % 2 ? dy : dx)); else { o.x = b.x + dx; o.y = b.y + dy; } st.drawF(); thr(o); }
             });
             const end = () => {
@@ -11800,22 +12126,68 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                 else if (drag && drag.o) { const o = drag.o; drag = null; final(o); } else drag = null;
             };
             cvF.addEventListener('pointerup', end); cvF.addEventListener('pointercancel', end);
-            st.undoLast = () => { while (st.undo.length) { const id = st.undo.pop(), o = st.objs.find(z => z.id === id); if (o && vis(o)) { emit({ k: 'del', ids: [id] }); edited(); return; } } toast('Nothing to undo here'); };
-            st.clear = () => { if (!confirm('Clear everything on this ' + (st.mode === 'pdf' ? 'page' : 'board') + '?')) return; emit({ k: 'clr', g: pg() }); edited(); };
+
+            st.undoLast = () => { while (st.undo.length) { const id = st.undo.pop(), o = st.objs.find(z => z.id === id); if (o && vis(o)) { emit({ k: 'del', ids: [id] }); if (st.sel === id) st.setSel(null); edited(); return; } } toast('Nothing to undo here'); };
+            st.clear = () => { if (!confirm('Clear everything on this ' + (st.mode === 'pdf' ? 'page' : 'board') + '?')) return; emit({ k: 'clr', g: pg() }); st.setSel(null); edited(); };
             st.goPage = n => { n = Math.max(1, Math.min(st.pages || 1, n)); if (n === st.page) return; emit({ k: 'pg', page: n }); edited(); };
             st.setBg = b => { emit({ k: 'bg', bg: b }); edited(); };
+
+            /* properties of what is selected (or of what you will create next) */
+            st.setFmt = p => { Object.assign(st.fmt, p); const o = selObj(); if (o && o.t === 'para') { Object.assign(o, p); emit({ k: 'sets', os: [o] }); edited(); } st.drawF(); if (st.onSel) st.onSel(selObj()); };
+            st.setColor = col => { st.color = col; const o = selObj(); if (o && o.c !== undefined && o.t !== 'img') { o.c = col; emit({ k: 'sets', os: [o] }); edited(); } if (st.onSel) st.onSel(selObj()); };
+            st.setSize = v => { st.size = v; const o = selObj(); if (o && (o.p || o.a)) { o.w = v; emit({ k: 'sets', os: [o] }); edited(); } if (st.onSel) st.onSel(selObj()); };
+            st.delSel = () => { const o = selObj(); if (!o) return; emit({ k: 'del', ids: [o.id] }); st.setSel(null); edited(); };
+            st.dupSel = () => { const o = selObj(); if (!o) return; const n = clone(o); n.id = uuid(); if (n.p) n.p = n.p.map(v => v + 40); else if (n.a) n.a = n.a.map(v => v + 40); else { n.x += 40; n.y += 40; } st.undo.push(n.id); emit({ k: 'sets', os: [n] }); st.setSel(n.id); edited(); };
+            st.order = front => { const o = selObj(); if (!o) return; st.objs = st.objs.filter(z => z !== o); if (front) st.objs.push(o); else st.objs.unshift(o); emit({ k: 'ord', ids: st.objs.map(z => z.id) }); edited(); };
+
+            /* images: upload, paste, drop or web address */
+            st.addImage = (src, nw, nh, at) => {
+                const k = Math.min(1, 900 / nw, 620 / nh), w = Math.max(40, Math.round(nw * k)), hh = Math.max(40, Math.round(nh * k));
+                const o = { id: uuid(), t: 'img', src, x: at ? Math.round(at[0] - w / 2) : Math.round((SW - w) / 2), y: at ? Math.round(at[1] - hh / 2) : Math.round((SH - hh) / 2), w, h: hh, g: pg() };
+                if (JSON.stringify(o).length > 230000) { toast('That image is too big to send. Try a smaller one.'); return null; }
+                st.undo.push(o.id); emit({ k: 'sets', os: [o] }); edited(); st.setSel(o.id); if (st.tool !== 'select') { if (st.onTool) st.onTool('select'); } return o;
+            };
+            st.addImageFile = async (file, at) => {
+                if (!file || !/^image\//.test(file.type)) { toast('That file is not an image'); return; }
+                try { const r = await imageFromFile(file); st.addImage(r.src, r.w, r.h, at); snd('pop'); } catch (e) { toast('Could not use that image' + (e && e.message === 'too big' ? ': it is too big.' : '.')); }
+            };
+            st.addImageUrl = async (url, at) => {
+                url = String(url || '').trim(); if (!/^(https?:\/\/|data:image\/)/i.test(url)) { toast('Paste a web address that starts with https://'); return; }
+                try {
+                    if (url.startsWith('data:')) { const blob = await (await fetch(url)).blob(); await st.addImageFile(new File([blob], 'pasted', { type: blob.type || 'image/png' }), at); return; }
+                    const im = await loadImg(url); st.addImage(url, im.naturalWidth || 800, im.naturalHeight || 600, at); snd('pop');
+                } catch (e) { toast('That address did not load as an image. Try downloading it and uploading the file.'); }
+            };
+            st.exportPng = () => {
+                const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH; const g = cv.getContext('2d'); g.drawImage(cvB, 0, 0); st.objs.forEach(o => { if (vis(o)) drawObj(g, o); });
+                try { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'board-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.png'; document.body.append(a); a.click(); a.remove(); toast('Board saved as an image'); }
+                catch (e) { toast('Cannot save: a picture from another website blocks it. Upload that picture as a file instead.'); }
+            };
+            document.addEventListener('keydown', e => {
+                if (!wrap.offsetParent || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+                if ((e.key === 'Delete' || e.key === 'Backspace') && st.sel) { e.preventDefault(); st.delSel(); } else if (e.key === 'Escape' && st.sel) st.setSel(null);
+            });
         }
         st.drawB(); st.drawF(); return st;
     }
 
     /* ----- teacher: show / stop / stage window ----- */
     const sendMsg = m => { if (chT) Promise.resolve(chT.send({ type: 'broadcast', event: 'wb', payload: m })).catch(() => { }); };
-    const sendFull = st => st.fullMsgs().forEach(sendMsg);
+    const sendFull = (st, light) => st.fullMsgs(light).forEach(sendMsg);
+    const isSharing = st => { const c = curClass(); return !!(c && isLive(c) && c.screen && c.screen.mode === st.mode && (st.mode === 'board' || c.screen.id === st.itemId)); };
+    const boardKey = c => 'algebra-lab-board-' + c.id;
+    function saveBoard(st) {                                /* the board of each class survives a page reload (in this browser) */
+        const c = curClass(); if (!c || st.key !== 'board') return; clearTimeout(st.pt);
+        st.pt = setTimeout(() => { try { localStorage.setItem(boardKey(c), JSON.stringify({ bg: st.bg, objs: st.objs })); } catch (e) { if (!st.warned) { st.warned = true; toast('The board is too big to be remembered after you close this page. Use “Save PNG” to keep a copy.'); } } }, 900);
+    }
+    function loadBoard(st, c) { try { const d = JSON.parse(localStorage.getItem(boardKey(c)) || 'null'); if (d && Array.isArray(d.objs)) { st.objs = d.objs; st.bg = d.bg || 'white'; } } catch (e) { /* ignore */ } }
     function ensureStage(kind, item) {
         const key = kind === 'board' ? 'board' : item.id; let st = T.stages[key];
         if (!st) {
-            st = makeStage(true, sendMsg); st.mode = kind; st.key = key; st.onEdited = () => { clearTimeout(st.rt); st.rt = setTimeout(() => sendFull(st), 1500); }; /* a full copy after each pause keeps late or lossy students in sync */
-            if (kind === 'pdf') st.setPdf(item.options[0]); st.drawB(); T.stages[key] = st;
+            st = makeStage(true, m => { if (isSharing(st)) sendMsg(m); }); st.mode = kind; st.key = key; st.itemId = item ? item.id : null;
+            st.onEdited = () => { clearTimeout(st.rt); st.rt = setTimeout(() => { if (isSharing(st)) sendFull(st, true); }, 1500); saveBoard(st); }; /* a light copy after each pause keeps late or lossy students in sync */
+            if (kind === 'pdf') st.setPdf(item.options[0]); else { const c = curClass(); if (c) loadBoard(st, c); }
+            st.drawB(); st.drawF(); T.stages[key] = st;
         }
         return st;
     }
@@ -11823,12 +12195,12 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         if (!T) return; clearTimeout(T.helloT);
         T.helloT = setTimeout(() => { const c = curClass(), sc = c && c.screen; if (!sc || !isLive(c) || (sc.mode !== 'board' && sc.mode !== 'pdf')) return; const item = sc.mode === 'pdf' ? actById(sc.id) : null; if (sc.mode === 'pdf' && !item) return; sendFull(ensureStage(sc.mode, item)); }, 350);
     }
-    async function showScreen(kind, item) {
-        const c = curClass(); if (!c) { toast('Create a class first'); return; } if (!isLive(c)) { toast('Start the class first (▶ Start class)'); return; }
-        const screen = kind === 'board' ? { mode: 'board', title: 'Whiteboard' } : { mode: kind, title: item.title, url: item.options[0], id: item.id, dl: c.opts.allowDownload !== false };
+    async function showScreen(kind, item, opts) {
+        const c = curClass(); if (!c) { toast('Create a class first'); return; } if (!isLive(c)) { toast('Start the class first (Start class)'); return; }
+        const screen = kind === 'board' ? { mode: 'board', title: 'Board' } : { mode: kind, title: item.title, url: item.options[0], id: item.id, dl: c.opts.allowDownload !== false };
         const { error } = await sbT.from('classes').update({ screen }).eq('id', c.id); if (error) return fail(error);
         c.screen = screen; snd('exercise');
-        if (kind === 'link') { closeStage(); toast('Showing the link to your students'); } else { const st = ensureStage(kind, item); openStage(st, screen.title); sendFull(st); }
+        if (kind === 'link') { closeStage(); toast('Showing the link to your students'); } else { const st = ensureStage(kind, item); if (!(opts && opts.inline)) openStage(st, screen.title); sendFull(st); }
         renderAll();
     }
     async function stopShare() {
@@ -11840,26 +12212,84 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         const st = ensureStage(sc.mode, item); openStage(st, sc.title); sendFull(st);
     }
     function closeStage() {
-        if (!T) return; if (T.stageOff) { T.stageOff(); T.stageOff = null; } if (T.stageSt) { T.stageSt.onPage = T.stageSt.onPages = null; T.stageSt = null; }
+        if (!T) return; if (T.stageOff) { T.stageOff(); T.stageOff = null; }
+        const st = T.stageSt; if (st) { st.onPage = st.onPages = st.onSel = st.onTool = null; if (st.closeEditor) st.closeEditor(true); T.stageSt = null; }
         if (T.stageEl) { T.stageEl.remove(); T.stageEl = null; }
+        if (st && st.key === 'board' && T.boardHome) { T.boardHome.append(st.el); st.drawB(); st.drawF(); T.reboundTools && T.reboundTools(); }
+    }
+
+    /* ----- the toolbar (shared by the Texts board and the full-screen stage) ----- */
+    const TB_ICO = {
+        left: '<path d="M4 6h16M4 12h10M4 18h14"/>', center: '<path d="M4 6h16M7 12h10M5 18h14"/>', right: '<path d="M4 6h16M10 12h10M6 18h14"/>',
+        img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/>', front: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>', back: '<rect x="4" y="4" width="12" height="12" rx="2"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/>',
+        dup: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', clear: '<path d="M19 14 10 5 3 12l7 7h6"/><path d="m10 19 9-9"/>'
+    };
+    const tbIco = k => `<svg class="ol-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TB_ICO[k]}</svg>`;
+    function stageToolbar(st) {
+        const tb = [];
+        const setTool = t => { st.tool = t; tb.forEach(b => b.classList.toggle('on', b.dataset.t === t)); st.cv.style.cursor = t === 'select' ? 'default' : t === 'text' ? 'text' : 'crosshair'; if (t !== 'select' && t !== 'text' && st.setSel) st.setSel(null); };
+        st.onTool = setTool;
+        const tbtn = (t, label, tip, cls) => { const b = h('button', { class: 'ol-tb' + (cls ? ' ' + cls : ''), type: 'button', title: tip, 'aria-label': tip, 'data-t': t, onclick: () => setTool(t) }, label); tb.push(b); return b; };
+        const tools = [['select', '↖', 'Select: move, resize (corner square) and edit text (double click)'], ['pen', '✏️', 'Pencil: draw freely'], ['hl', '🖍', 'Highlighter'], ['eraser', '🧽', 'Eraser (click objects)'], ['line', '╱', 'Line'], ['arrow', '➜', 'Arrow'], ['rect', '▭', 'Rectangle'], ['ellipse', '◯', 'Circle / ellipse'], ['tri', '△', 'Triangle'], ['text', 'T', 'Text paragraph: click on the board and type']].map(([t, l, tip]) => tbtn(t, l, tip));
+        const tiles = [['tile:x2', 'x²', 't-x2'], ['tile:x', 'x', 't-x'], ['tile:u', '1', 't-u'], ['tile:nx2', '−x²', 't-nx2'], ['tile:nx', '−x', 't-nx'], ['tile:nu', '−1', 't-nu']].map(([t, l, cls]) => tbtn(t, l, 'Place an algebra tile: ' + l, cls));
+        const mkb = (label, tip, fn, cls) => h('button', { class: 'ol-tb' + (cls ? ' ' + cls : ''), type: 'button', title: tip, 'aria-label': tip, onclick: fn }, label);
+        const COLS = ['#111827', '#dc2626', '#2563eb', '#059669', '#ea580c', '#7c3aed', '#ffffff'];
+        const sws = COLS.map(col => h('button', { class: 'ol-sw', type: 'button', style: 'background:' + col + ';width:26px;height:26px', title: col, 'data-c': col, onclick: () => st.setColor(col) }));
+        const colIn = h('input', { type: 'color', class: 'ol-tcol', value: '#111827', title: 'Any colour', 'aria-label': 'Custom colour', oninput: e => st.setColor(e.target.value) });
+        const szs = [[3, 'S'], [6, 'M'], [11, 'L']].map(([v, l]) => h('button', { class: 'ol-tb', type: 'button', 'data-v': v, title: 'Line size ' + l, onclick: () => st.setSize(v) }, l));
+        const fontSel = h('select', { class: 'ol-ts', title: 'Font', 'aria-label': 'Font', onchange: e => st.setFmt({ f: e.target.value }) }, Object.entries(PARA_FONT_NAMES).map(([k, n]) => h('option', { value: k, style: 'font-family:' + PARA_FONTS[k] }, n)));
+        const sizeSel = h('select', { class: 'ol-ts', title: 'Text size', 'aria-label': 'Text size', onchange: e => st.setFmt({ s: +e.target.value }) }, PARA_SIZES.map(v => h('option', { value: v }, v)));
+        const bB = mkb('<b>B</b>', 'Bold', () => st.setFmt({ b: (st.selObj() && st.selObj().t === 'para' ? st.selObj() : st.fmt).b ? 0 : 1 })), bI = mkb('<i>I</i>', 'Italic', () => st.setFmt({ i: (st.selObj() && st.selObj().t === 'para' ? st.selObj() : st.fmt).i ? 0 : 1 })), bU = mkb('<u>U</u>', 'Underline', () => st.setFmt({ u: (st.selObj() && st.selObj().t === 'para' ? st.selObj() : st.fmt).u ? 0 : 1 }));
+        const als = ['left', 'center', 'right'].map(a => h('button', { class: 'ol-tb', type: 'button', 'data-a': a, title: 'Align ' + a, 'aria-label': 'Align ' + a, onclick: () => st.setFmt({ al: a }), html: tbIco(a) }));
+        const bgSel = h('select', { class: 'ol-ts', title: 'Card behind the text', 'aria-label': 'Card behind the text', onchange: e => st.setFmt({ bg: e.target.value }) }, PARA_BGS.map(([v, n]) => h('option', { value: v }, n)));
+        const fileIn = h('input', { type: 'file', accept: 'image/*', multiple: true, style: 'display:none', onchange: async e => { const fs = [...e.target.files]; e.target.value = ''; for (const f of fs) await st.addImageFile(f); } });
+        const urlIn = h('input', { type: 'text', class: 'ol-turl', placeholder: 'Image web address (https://…)', 'aria-label': 'Image web address', autocomplete: 'off', onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); addUrl(); } } });
+        const addUrl = () => { const v = urlIn.value.trim(); if (!v) return; urlIn.value = ''; st.addImageUrl(v); };
+        const sync = () => {
+            const o = st.selObj && st.selObj(), p = o && o.t === 'para' ? o : st.fmt;
+            fontSel.value = p.f; if (![...sizeSel.options].some(x => +x.value === p.s)) sizeSel.append(h('option', { value: p.s }, p.s)); sizeSel.value = String(p.s);
+            bB.classList.toggle('on', !!p.b); bI.classList.toggle('on', !!p.i); bU.classList.toggle('on', !!p.u); als.forEach(b => b.classList.toggle('on', b.dataset.a === (p.al || 'left'))); bgSel.value = p.bg || '';
+            const col = o && o.c !== undefined && o.t !== 'img' ? o.c : st.color; sws.forEach(s => s.classList.toggle('on', s.dataset.c === col)); if (/^#[0-9a-f]{6}$/i.test(col)) colIn.value = col;
+            const sz = o && (o.p || o.a) ? o.w : st.size; szs.forEach(b => b.classList.toggle('on', +b.dataset.v === sz));
+            [bDup, bDel, bFront, bBack].forEach(b => { b.disabled = !o; });
+        };
+        const bDup = mkb('', 'Duplicate the selected object', () => st.dupSel()), bDel = mkb('', 'Delete the selected object', () => st.delSel()), bFront = mkb('', 'Bring to front', () => st.order(true)), bBack = mkb('', 'Send to back', () => st.order(false));
+        bDup.innerHTML = tbIco('dup'); bDel.innerHTML = tbIco('trash'); bFront.innerHTML = tbIco('front'); bBack.innerHTML = tbIco('back');
+        const bgb = st.mode === 'board' ? [['white', '⬜', 'White'], ['grid', '▦', 'Grid (1 square = 1 unit tile)'], ['dark', '⬛', 'Dark']].map(([b, l, tip]) => h('button', { class: 'ol-tb', type: 'button', title: 'Background: ' + tip, onclick: () => { st.setBg(b); if (b === 'dark' && st.color === '#111827') st.setColor('#ffffff'); if (b !== 'dark' && st.color === '#ffffff') st.setColor('#111827'); } }, l)) : [];
+        const sep = () => h('i', { class: 'ol-tsep' });
+        const bUndo = mkb('', 'Undo the last object you added', () => st.undoLast()), bClear = mkb('', 'Clear this ' + (st.mode === 'pdf' ? 'page' : 'board'), () => st.clear());
+        bUndo.innerHTML = tbIco('undo'); bClear.innerHTML = tbIco('clear');
+        const imgBtn = mkb('', 'Add an image from this device', () => fileIn.click(), 'ol-timg'); imgBtn.innerHTML = tbIco('img') + '<span>Image</span>';
+        const r1 = h('div', { class: 'ol-st-r' }, tools, sep(), tiles, sep(), imgBtn, fileIn);
+        const r2 = h('div', { class: 'ol-st-r' }, h('span', { class: 'ol-tl' }, 'Text'), fontSel, sizeSel, bB, bI, bU, als, bgSel, sep(), h('span', { class: 'ol-tl' }, 'Image'), urlIn, mkb('＋', 'Add the image from the web address', addUrl), h('span', { class: 'ol-hint ol-tpaste' }, 'or paste (Ctrl+V) / drop a file on the board'));
+        const r3 = h('div', { class: 'ol-st-r' }, h('span', { class: 'ol-tl' }, 'Style'), sws, colIn, sep(), szs, bgb.length ? sep() : null, bgb, bgb.length ? sep() : null, h('span', { class: 'ol-tl' }, 'Object'), bDup, bFront, bBack, bDel, sep(), bUndo, bClear);
+        st.onSel = sync; sync(); setTool(st.tool);
+        /* drop files and paste pictures: works while this board is on screen */
+        if (!st._dropOn) { st._dropOn = true;
+        st.el.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+        st.el.addEventListener('drop', e => { const fs = [...(e.dataTransfer?.files || [])].filter(f => /^image\//.test(f.type)); if (!fs.length) return; e.preventDefault(); const r = st.cv.getBoundingClientRect(), at = [(e.clientX - r.left) * SW / r.width, (e.clientY - r.top) * SH / r.height]; fs.forEach((f, i) => st.addImageFile(f, [at[0] + i * 40, at[1] + i * 40])); }); }
+        if (!st._pasteOn) {
+            st._pasteOn = true;
+            document.addEventListener('paste', e => {
+                if (!st.el.offsetParent) return; const cd = e.clipboardData; if (!cd) return; const typing = /INPUT|TEXTAREA/.test(e.target.tagName);
+                const fs = [...(cd.files || [])].filter(f => /^image\//.test(f.type));
+                if (fs.length) { e.preventDefault(); fs.forEach(f => st.addImageFile(f)); return; }
+                if (typing) return;
+                const html = cd.getData('text/html') || '', txt = (cd.getData('text/plain') || '').trim(), m = /<img[^>]+src=["']([^"']+)["']/i.exec(html);
+                const u = m ? m[1] : (/^https?:\/\/\S+\.(png|jpe?g|gif|webp|svg|avif)(\?\S*)?$/i.test(txt) ? txt : null);
+                if (u) { e.preventDefault(); st.addImageUrl(u); }
+            });
+        }
+        return { el: h('div', { class: 'ol-st-tools' }, r1, r2, r3), setTool, sync };
     }
     function openStage(st, title) {
-        closeStage(); const tb = [];
-        const setTool = t => { st.tool = t; tb.forEach(b => b.classList.toggle('on', b.dataset.t === t)); st.cv.style.cursor = t === 'select' ? 'default' : t === 'text' ? 'text' : 'crosshair'; };
-        const tbtn = (t, label, tip, cls) => { const b = h('button', { class: 'ol-tb' + (cls ? ' ' + cls : ''), type: 'button', title: tip, 'data-t': t, onclick: () => setTool(t) }, label); tb.push(b); return b; };
-        const tools = [['select', '↖', 'Move objects'], ['pen', '✏️', 'Pen'], ['hl', '🖍', 'Highlighter'], ['eraser', '🧽', 'Eraser (click objects)'], ['line', '╱', 'Line'], ['arrow', '➜', 'Arrow'], ['rect', '▭', 'Rectangle'], ['ellipse', '◯', 'Circle / ellipse'], ['tri', '△', 'Triangle'], ['text', 'T', 'Text']].map(([t, l, tip]) => tbtn(t, l, tip));
-        const tiles = [['tile:x2', 'x²', 't-x2'], ['tile:x', 'x', 't-x'], ['tile:u', '1', 't-u'], ['tile:nx2', '−x²', 't-nx2'], ['tile:nx', '−x', 't-nx'], ['tile:nu', '−1', 't-nu']].map(([t, l, cls]) => tbtn(t, l, 'Place an algebra tile: ' + l, cls));
-        const sws = ['#111827', '#dc2626', '#2563eb', '#059669', '#ea580c', '#7c3aed', '#ffffff'].map(col => h('button', { class: 'ol-sw' + (st.color === col ? ' on' : ''), type: 'button', style: 'background:' + col + ';width:26px;height:26px', title: col, onclick: () => { st.color = col; sws.forEach(s => s.classList.toggle('on', s.title === col)); } }));
-        const szs = [[3, 'S'], [6, 'M'], [11, 'L']].map(([v, l]) => h('button', { class: 'ol-tb' + (st.size === v ? ' on' : ''), type: 'button', title: 'Size ' + l + ' (also text size)', onclick: () => { st.size = v; szs.forEach((b, i) => b.classList.toggle('on', [3, 6, 11][i] === v)); } }, l));
+        closeStage();
         const lbl = h('b', { style: 'min-width:70px;text-align:center' }, ''), upd = () => { lbl.textContent = st.page + ' / ' + (st.pages || '…'); }; upd(); st.onPage = st.onPages = upd;
         const nav = st.mode === 'pdf' ? [h('button', { class: 'ol-tb', type: 'button', title: 'Previous page (←)', onclick: () => st.goPage(st.page - 1) }, '‹'), lbl, h('button', { class: 'ol-tb', type: 'button', title: 'Next page (→)', onclick: () => st.goPage(st.page + 1) }, '›')] : [];
-        const bgb = st.mode === 'board' ? [['white', '⬜', 'White'], ['grid', '▦', 'Grid (1 square = 1 unit tile)'], ['dark', '⬛', 'Dark']].map(([b, l, tip]) => h('button', { class: 'ol-tb', type: 'button', title: tip, onclick: () => { st.setBg(b); if (b === 'dark' && st.color === '#111827') { st.color = '#ffffff'; } if (b !== 'dark' && st.color === '#ffffff') { st.color = '#111827'; } sws.forEach(s => s.classList.toggle('on', s.title === st.color)); } }, l)) : [];
-        const sep = () => h('i', { class: 'ol-tsep' });
         const head = h('div', { class: 'ol-stage-h' }, h('b', {}, '🖥 ' + esc(title || 'Presenting')), h('span', { class: 'ol-pill on' }, 'LIVE to students'), nav, h('div', { class: 'sp' }),
             h('button', { class: 'ol-btn olg sm', type: 'button', onclick: closeStage }, '▾ Hide (keep sharing)'), h('button', { class: 'ol-btn sm', type: 'button', onclick: stopShare }, '⏹ Stop sharing'));
-        const bar = h('div', { class: 'ol-stage-t' }, tools, sep(), tiles, sep(), sws, sep(), szs, sep(), bgb, bgb.length ? sep() : null,
-            h('button', { class: 'ol-tb', type: 'button', title: 'Undo the last object', onclick: () => st.undoLast() }, '↶'), h('button', { class: 'ol-tb', type: 'button', title: 'Clear this ' + (st.mode === 'pdf' ? 'page' : 'board'), onclick: () => st.clear() }, '🗑'));
-        T.stageEl = h('div', { class: 'ol-stage', role: 'dialog', 'aria-label': 'Presentation stage' }, head, bar, h('div', { class: 'ol-stage-b' }, st.el)); document.body.append(T.stageEl); T.stageSt = st; setTool(st.tool); st.drawB(); st.drawF();
+        const tools = stageToolbar(st);
+        T.stageEl = h('div', { class: 'ol-stage', role: 'dialog', 'aria-label': 'Presentation stage' }, head, tools.el, h('div', { class: 'ol-stage-b' }, st.el)); document.body.append(T.stageEl); T.stageSt = st; st.drawB(); st.drawF();
         const kh = e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || st.mode !== 'pdf') return; if (e.key === 'ArrowRight' || e.key === 'PageDown') st.goPage(st.page + 1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') st.goPage(st.page - 1); };
         document.addEventListener('keydown', kh); T.stageOff = () => document.removeEventListener('keydown', kh);
     }
