@@ -11096,6 +11096,19 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
 }
 </style>
 
+<style id="online-v4-css">
+.ol-pin-dots { display:flex; justify-content:center; gap:16px; margin:16px 0 8px; }
+.ol-pin-dots i { width:18px; height:18px; border-radius:50%; border:2px solid rgba(252,165,165,.75); transition:background .15s,transform .15s,box-shadow .15s; }
+.ol-pin-dots i.on { background:#f87171; transform:scale(1.18); box-shadow:0 0 12px rgba(248,113,113,.65); }
+.ol-pin-dots.bad { animation:ol-shake .45s; } .ol-pin-dots.bad i.on { background:#ef4444; border-color:#ef4444; }
+.ol-pin-dots.ok i.on { background:#22c55e; border-color:#22c55e; box-shadow:0 0 12px rgba(34,197,94,.7); }
+@keyframes ol-shake { 20% { transform:translateX(-9px); } 40% { transform:translateX(9px); } 60% { transform:translateX(-6px); } 80% { transform:translateX(6px); } }
+.ol-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:300px; margin:8px auto 4px; }
+.ol-key { height:64px; border-radius:18px; border:1px solid rgba(255,255,255,.2); background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)); color:#fff; font:800 1.7rem Inter,system-ui,sans-serif; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.4); touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform .06s,box-shadow .06s,background .15s; }
+.ol-key:hover:not(:disabled) { background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08)); } .ol-key:active:not(:disabled) { transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.4); }
+.ol-key:disabled { opacity:.35; cursor:default; } .ol-key.fn { background:linear-gradient(180deg,rgba(220,38,38,.5),rgba(127,29,29,.4)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+.ol-key.fn span { font-size:1.35rem; line-height:1; } .ol-key.fn small { font:800 .62rem Inter,system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; opacity:.85; }
+</style>
 <script id="online-mode">
 /* ==========================================================================
    Online mode — connected to Supabase.
@@ -11192,13 +11205,13 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
     function friendly(e) {
         const m = String((e && (e.message || e.error_description)) || e || 'Unknown error');
         if (/Invalid login credentials/i.test(m)) return 'Wrong e-mail or password.';
-        if (/Email not confirmed/i.test(m)) return 'Please confirm your e-mail first (check your inbox), then try again.';
+        if (/Email not confirmed/i.test(m)) return 'This account is waiting for e-mail confirmation. Run supabase_update_v4.sql in the Supabase SQL Editor (it confirms accounts automatically), then try again.';
         if (/already registered/i.test(m)) return 'This e-mail already has an account. Press “Enter” to sign in.';
         if (/Anonymous sign-ins are disabled/i.test(m)) return 'Anonymous sign-ins are disabled in Supabase (Authentication ▸ Sign In / Providers ▸ Anonymous).';
         if (/Failed to fetch|NetworkError|Load failed|Could not load/i.test(m)) return 'No connection to the server. Check your internet and try again.';
         if (/bucket not found/i.test(m)) return 'File storage is not set up. Run supabase_update_v2.sql in the Supabase SQL Editor.';
         if (/schema cache|does not exist|activities_type_check/i.test(m)) return 'The database is not set up or not updated yet. Run supabase_setup.sql and supabase_update_v2.sql in the Supabase SQL Editor.';
-        if (/row-level security|permission denied/i.test(m)) return 'The database rules refused this action. Make sure supabase_setup.sql was run and your e-mail is in the teachers table.';
+        if (/row-level security|permission denied/i.test(m)) return 'The database rules refused this action. Make sure supabase_setup.sql and supabase_update_v4.sql were run.';
         if (/rate limit|too many/i.test(m)) return 'Too many attempts. Wait a moment and try again.';
         return m;
     }
@@ -11222,14 +11235,51 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
             h('div', { class: 'ol-kick' }, 'Online mode'), h('h2', { class: 'ol-title' }, 'Are you a …?'), h('p', { class: 'ol-sub' }, 'Choose how you want to join the online classroom.'),
             !configured() && h('p', { class: 'ol-err' }, '⚠ ' + esc(configMsg())),
             h('div', { class: 'ol-roles' },
-                h('button', { class: 'ol-role', type: 'button', onclick: openTeacherLogin }, h('span', { class: 'ri', html: ICON.teacher }), h('b', {}, 'Teacher'), h('span', {}, 'Create a class, share a code and follow your students live.')),
+                h('button', { class: 'ol-role', type: 'button', onclick: openPinGate }, h('span', { class: 'ri', html: ICON.teacher }), h('b', {}, 'Teacher'), h('span', {}, 'Create a class, share a code and follow your students live.')),
                 h('button', { class: 'ol-role', type: 'button', onclick: () => openStudentLogin() }, h('span', { class: 'ri', html: ICON.student }), h('b', {}, 'Student'), h('span', {}, 'Join a class with the 6-character code from your teacher.'))));
         openLayer(card);
     }
 
+    /* ===== 6b · password pad shown before the teacher login (4 digits, keys in a new order every time) ===== */
+    const PIN_HASH = 2459579798;
+    const pinHash = p => { let x = 2166136261; const s = 'ol|' + p + '|lab-2026'; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x >>> 0; };
+    const PIN_LOCK_KEY = 'algebra-lab-pin-lock';
+    function openPinGate() {
+        snd('open'); let pin = '', tries = 0, timer = 0, busyUntil = 0;
+        const dots = h('div', { class: 'ol-pin-dots', role: 'img', 'aria-label': '0 of 4 digits typed' }, [0, 1, 2, 3].map(() => h('i', {})));
+        const err = h('div', { class: 'ol-err', role: 'alert', style: 'min-height:1.4em;text-align:center' }), pad = h('div', { class: 'ol-pad', role: 'group', 'aria-label': 'Number pad' });
+        const lockLeft = () => { let u = 0; try { u = +(localStorage.getItem(PIN_LOCK_KEY) || 0); } catch (e) { /* ignore */ } return Math.max(0, Math.ceil((u - Date.now()) / 1000)); };
+        const paint = () => { [...dots.children].forEach((d, i) => d.classList.toggle('on', i < pin.length)); dots.setAttribute('aria-label', pin.length + ' of 4 digits typed'); };
+        const setKeys = off => pad.querySelectorAll('button').forEach(b => { b.disabled = off; });
+        function build() {                                  /* the ten digits are shuffled every time the pad is shown */
+            const d = shuf([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), key = n => h('button', { class: 'ol-key', type: 'button', 'aria-label': 'Digit ' + n, onclick: () => press(n) }, String(n));
+            pad.innerHTML = ''; d.slice(0, 9).forEach(n => pad.append(key(n)));
+            pad.append(h('button', { class: 'ol-key fn', type: 'button', 'aria-label': 'Delete the last digit', title: 'Delete one digit', onclick: del, html: '<span>⌫</span><small>Delete</small>' }), key(d[9]),
+                h('button', { class: 'ol-key fn', type: 'button', 'aria-label': 'Clear all digits', title: 'Clear everything', onclick: clr, html: '<span>✕</span><small>Clear all</small>' }));
+        }
+        function press(n) { if (busyUntil > Date.now() || lockLeft() || pin.length >= 4) return; pin += n; err.textContent = ''; snd('click'); paint(); if (pin.length === 4) { busyUntil = Date.now() + 400; setTimeout(check, 170); } }
+        function del() { if (busyUntil > Date.now() || lockLeft()) return; pin = pin.slice(0, -1); paint(); snd('click'); }
+        function clr() { if (busyUntil > Date.now() || lockLeft()) return; pin = ''; err.textContent = ''; paint(); snd('click'); }
+        function countdown() {
+            clearInterval(timer); const tick = () => { const s = lockLeft(); if (!card.isConnected) { clearInterval(timer); return; } if (s > 0) { err.textContent = 'Too many attempts. Try again in ' + s + ' s.'; setKeys(true); } else { clearInterval(timer); err.textContent = ''; setKeys(false); tries = 0; } };
+            tick(); timer = setInterval(tick, 500);
+        }
+        function check() {
+            if (pinHash(pin) === PIN_HASH) { dots.classList.add('ok'); snd('correct'); try { localStorage.removeItem(PIN_LOCK_KEY); } catch (e) { /* ignore */ } setTimeout(openTeacherLogin, 260); return; }
+            tries++; snd('wrong'); dots.classList.add('bad'); err.style.color = ''; err.textContent = 'Wrong password.';
+            if (tries >= 5) { try { localStorage.setItem(PIN_LOCK_KEY, String(Date.now() + 30000)); } catch (e) { /* ignore */ } setTimeout(() => { pin = ''; paint(); dots.classList.remove('bad'); build(); countdown(); }, 450); return; }
+            setTimeout(() => { pin = ''; paint(); dots.classList.remove('bad'); build(); busyUntil = 0; }, 450);
+        }
+        const card = h('div', { class: 'ol-card sm', tabindex: -1 }, xBtn(), h('div', { class: 'ol-kick' }, 'Teacher access'), h('h2', { class: 'ol-title' }, 'Teacher password'), h('p', { class: 'ol-sub' }, 'Type the 4-digit password with the number pad.'), dots, err, pad,
+            h('div', { class: 'ol-sa', style: 'justify-content:center;margin-top:6px' }, h('button', { class: 'ol-btn olg', type: 'button', onclick: openPicker }, '‹ Back')));
+        const kd = e => { if (!card.isConnected) { document.removeEventListener('keydown', kd); return; } if (/^[0-9]$/.test(e.key)) { e.preventDefault(); press(+e.key); } else if (e.key === 'Backspace') { e.preventDefault(); del(); } };
+        document.addEventListener('keydown', kd);
+        build(); openLayer(card); card.focus(); if (lockLeft()) countdown();
+    }
+
     async function enterAsTeacher(sb, u, nm) {
         const { data: ok, error } = await sb.rpc('is_teacher'); if (error) throw error;
-        if (!ok) { await sb.auth.signOut(); throw new Error('This account is not authorised as a teacher yet. Add your e-mail to the “teachers” table (see the end of supabase_setup.sql).'); }
+        if (!ok) { await sb.auth.signOut(); throw new Error('Teacher accounts are not enabled in the database yet. Run supabase_update_v4.sql in the Supabase SQL Editor.'); }
         sbT = sb; S.role = 'teacher'; S.userId = u.id; S.name = (u.user_metadata && u.user_metadata.name) || nm || (u.email || '').split('@')[0];
         closeLayer(); openTeacher();
     }
@@ -11251,7 +11301,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
                 const sb = await client('teacher'); let res;
                 if (signup) {
                     res = await sb.auth.signUp({ email: em, password: pw, options: { data: { name: user.value.trim() } } }); if (res.error) throw res.error;
-                    if (!res.data.session) { err.style.color = '#fde68a'; err.textContent = 'Account created. Confirm it from the e-mail we sent, then press “Enter”.'; return; }
+                    if (!res.data.session) { const r2 = await sb.auth.signInWithPassword({ email: em, password: pw }); if (r2.error) { if (/Email not confirmed/i.test(r2.error.message || '')) { err.style.color = '#fde68a'; err.textContent = 'Account created, but Supabase still asks to confirm the e-mail. Run supabase_update_v4.sql once (or turn off “Confirm email” in Authentication ▸ Sign In / Providers ▸ Email), then press “Enter”.'; return; } throw r2.error; } res = r2; }
                 } else { res = await sb.auth.signInWithPassword({ email: em, password: pw }); if (res.error) throw res.error; }
                 await enterAsTeacher(sb, res.data.user, user.value.trim());
             } catch (e) { err.textContent = friendly(e); snd('wrong'); } finally { busy(bEnter, false); bNew.disabled = false; }
@@ -11262,7 +11312,7 @@ T[15].practice=[['Guided practice',arGuided],['Quick-fire game',arGame],['Exerci
         const card = h('div', { class: 'ol-card sm' }, xBtn(), h('div', { class: 'ol-kick' }, 'Teacher access'), h('h2', { class: 'ol-title' }, 'Teacher login'), resume,
             h('div', { class: 'ol-form' }, h('label', { class: 'ol-field' }, 'E-mail', email), h('label', { class: 'ol-field' }, 'Password', pass), h('label', { class: 'ol-field' }, 'Name', user), err,
                 h('div', { class: 'ol-sa' }, bEnter, bNew, h('button', { class: 'ol-btn olg', type: 'button', onclick: openPicker }, '‹ Back')),
-                h('p', { class: 'ol-hint' }, 'Only e-mails authorised by the administrator can create classes.')));
+                h('p', { class: 'ol-hint' }, 'Create your account or sign in. Any teacher account can create classes.')));
         openLayer(card); email.focus();
         (async () => { /* offer to continue a saved teacher session */
             if (!configured()) return;
